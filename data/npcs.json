@@ -49,6 +49,39 @@
             "contraband_meds": 2
           }
         }
+      },
+      {
+        "id": "gun_permit_1",
+        "name": "Weapon Permit Class I",
+        "cost_cash": 250.0,
+        "cost_favor": 2.0,
+        "one_time": true,
+        "min_security_rep": 20.0,
+        "effects": {
+          "set_gun_permit_level": 1
+        }
+      },
+      {
+        "id": "gun_permit_2",
+        "name": "Weapon Permit Class II",
+        "cost_cash": 450.0,
+        "cost_favor": 3.0,
+        "one_time": true,
+        "min_security_rep": 50.0,
+        "effects": {
+          "set_gun_permit_level": 2
+        }
+      },
+      {
+        "id": "gun_permit_3",
+        "name": "Weapon Permit Class III",
+        "cost_cash": 700.0,
+        "cost_favor": 4.0,
+        "one_time": true,
+        "min_security_rep": 80.0,
+        "effects": {
+          "set_gun_permit_level": 3
+        }
       }
     ]
   },

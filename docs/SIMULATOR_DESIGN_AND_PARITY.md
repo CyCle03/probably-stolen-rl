@@ -69,7 +69,7 @@
 | **현상수배 NPC (9명)** | `Lou`(1,500), `The Butcher`(450), `Li Bei Wen`(400), `James Bailey`(300), `Odin Haraldsson`(300), `Leroy`(300), `John Smith`(125), `Juan`(125), `Arthur Lafleur`(100) | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
 | **은퇴한 NPC (8종)** | `RetiredAquafarmer`, `RetiredChemist`, `RetiredFarmer`, `RetiredGunsmith`, `RetiredJunker`, `RetiredRancher`, `RetiredWaterMerchant`, `RetiredWinemaker` (분야별 해금 + 7일 주기) | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
 | **잭슨 박사 (Dr. Jackson)** | 투자 1~2단계, 토요일 85% 특가, 최대 투자 시 월요일 오픈 및 150% 고급 품목 매입 | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
-| **품질/수사 시스템** | 정수 순도 6단계(`Gutterflow`~`Pure Water`), 화학 등급 4단계(`Trash`~`Pharma`), 수사 진행도(0~100), 매력도 티어, 진열대 350+ 고가 구매자 | [config.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/config.json) |
+| **품질/수사/허가** | 정수 순도 6단계(`Gutterflow`~`Pure Water`), 화학 등급 4단계(`Trash`~`Pharma`), 밀수품 4등급(`low`/`mid`/`high`/`critical`), **사건 가치(`Case Value`) `<300` 벌금 / `300~1499` 체포 / `1500+` 처형**, **총기 허가증 I/II/III(Security 20/50/80+조 와일드 해금 → 순차 합법화)**, 매력도 티어, 진열대 350+ 고가 구매자 | [config.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/config.json) |
 
 ---
 

@@ -165,6 +165,7 @@ class ProbablyStolenEnv(gym.Env):
         self.high_value_buyer_price_mult = float(cfg.get("high_value_buyer_price_mult", 1.25))
         self.attractiveness_demand_per_tier = float(cfg.get("attractiveness_demand_per_tier", 0.05))
         self.breeding_cfg: Dict[str, Any] = dict(cfg.get("breeding", {}))
+        self.investigation_cfg: Dict[str, Any] = dict(cfg.get("investigation", {}))
 
     def _aggregate_modifiers(self) -> Dict[str, float]:
         mods: Dict[str, float] = {
@@ -290,8 +291,8 @@ class ProbablyStolenEnv(gym.Env):
         assert self.ACTION_SUNDAY_DEFAULT == self.n_actions - 1
 
     def _build_observation_layout(self) -> None:
-        # 30 scalar features + n_factions + n_items * 4 + n_equip
-        self.obs_scalar_count = 30
+        # 32 scalar features + n_factions + n_items * 4 + n_equip
+        self.obs_scalar_count = 32
         self.obs_rep_start = self.obs_scalar_count
         self.obs_item_start = self.obs_rep_start + self.n_factions
         self.obs_equip_start = self.obs_item_start + self.n_items * 4
@@ -345,6 +346,8 @@ class ProbablyStolenEnv(gym.Env):
         self.retired_npc_last_visit: Dict[str, int] = {}
         self.jackson_level = 0
         self.investigation_progress = 0.0
+        self.security_case_value = 0.0
+        self.gun_permit_level = 0
         self.water_purity = 0.985 if "water_purifier" in (self.specialization.get("starting_equipment", []) or []) else 0.96
         self.chem_grade_idx = 2 if self.mods["chem_grade_bonus"] >= 1.0 else 1
         self.next_day_customer_penalty = 0
@@ -565,6 +568,14 @@ class ProbablyStolenEnv(gym.Env):
             return True
         return False
 
+    def _is_item_illegal_now(self, item: Dict[str, Any]) -> bool:
+        if not item.get("is_illegal", False):
+            return False
+        ftier = item.get("firearm_tier")
+        if ftier is not None and self.gun_permit_level >= int(ftier):
+            return False
+        return True
+
     def _display_value(self) -> float:
         val = 0.0
         for i, item in enumerate(self.items):
@@ -632,6 +643,8 @@ class ProbablyStolenEnv(gym.Env):
         obs[27] = min(1.0, max(0.0, self.fish_population / max(1.0, float(self.breeding_cfg.get("fish_max_pop", 10.0)))))
         obs[28] = min(1.0, max(0.0, self.rat_avg_weight / max(1.0, float(self.breeding_cfg.get("rat_max_weight", 2.2)))))
         obs[29] = min(1.0, max(0.0, self.fish_avg_weight / max(1.0, float(self.breeding_cfg.get("fish_max_weight", 2.6)))))
+        obs[30] = min(1.0, max(0.0, self.security_case_value / 1500.0))
+        obs[31] = min(1.0, max(0.0, self.gun_permit_level / 3.0))
 
         for fi in range(self.n_factions):
             obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 100.0) / 200.0, 0.0, 1.0))
@@ -712,6 +725,10 @@ class ProbablyStolenEnv(gym.Env):
                             continue
                         if srv.get("one_time", False) and srv["id"] in self.used_joe_services:
                             continue
+                        min_sec = srv.get("min_security_rep")
+                        if min_sec is not None and "Security" in self.faction_index:
+                            if self.reputation[self.faction_index["Security"]] + 1e-9 < float(min_sec):
+                                continue
                         if (
                             self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0))
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
@@ -816,10 +833,6 @@ class ProbablyStolenEnv(gym.Env):
                 reward += self._advance_to_next_day()
                 day_completed = True
 
-        inv_after = self._inventory_cost_value()
-        self.last_step_accounting["inventory_value_delta"] = inv_after - inv_before
-        self.last_step_accounting["assets_after"] = float(self.cash) + inv_after
-
         if day_completed and not self.terminated and not self.truncated:
             nw = self._net_worth()
             reward += (nw - self._prev_net_worth) * SHAPING_REWARD_SCALE
@@ -827,6 +840,10 @@ class ProbablyStolenEnv(gym.Env):
 
         if not self.terminated and not self.truncated:
             reward += self._phase_check_termination()
+
+        inv_after = self._inventory_cost_value()
+        self.last_step_accounting["inventory_value_delta"] = inv_after - inv_before
+        self.last_step_accounting["assets_after"] = float(self.cash) + inv_after
 
         if self.record_metrics and (self.terminated or self.truncated):
             return self._obs(), float(reward), bool(self.terminated), bool(self.truncated), self._info(
@@ -894,8 +911,12 @@ class ProbablyStolenEnv(gym.Env):
                 eff = srv.get("effects", {}) or {}
                 if "suspicion_reduction" in eff:
                     self.suspicion = max(0.0, self.suspicion - float(eff["suspicion_reduction"]))
+                    self.investigation_progress = 0.0
+                    self.security_case_value = 0.0
                 if "heat_reduction" in eff:
                     self.item_heat = np.maximum(0.0, self.item_heat - float(eff["heat_reduction"]))
+                if "set_gun_permit_level" in eff:
+                    self.gun_permit_level = max(self.gun_permit_level, int(eff["set_gun_permit_level"]))
                 if "wholesale_discount_bonus" in eff:
                     self.buy_referral_days = max(self.buy_referral_days, int(eff.get("duration_days", 7)))
                 if "retail_price_bonus" in eff:
@@ -1048,15 +1069,18 @@ class ProbablyStolenEnv(gym.Env):
                         baseline_price = unit_price / max(0.1, market)
                         ev_rec["excess_profit"] += sold * (unit_price - baseline_price)
 
+            is_illegal_now = self._is_item_illegal_now(item)
             heat_factor = float(self.item_heat[i]) * 0.06
-            if item.get("is_illegal", False):
+            if is_illegal_now:
                 heat_factor *= 1.8
+                self.security_case_value += sold * float(item.get("case_value_per_unit", 40.0))
             suspicion_added += sold * heat_factor
 
             for fac in item.get("factions_liked", []) or []:
                 self._apply_rep(fac, 0.25 * sold)
-            for fac in item.get("factions_disliked", []) or []:
-                self._apply_rep(fac, -0.35 * sold)
+            if is_illegal_now:
+                for fac in item.get("factions_disliked", []) or []:
+                    self._apply_rep(fac, -0.35 * sold)
 
         self.cash += revenue
         self.last_step_accounting["revenue"] += revenue
@@ -1091,8 +1115,9 @@ class ProbablyStolenEnv(gym.Env):
                     if item["id"] in ev_rec["affected_items"]:
                         baseline = qty * base_price * BULK_FENCE_PRICE_MULT * fence_bonus
                         ev_rec["excess_profit"] += payout - baseline
-            if item.get("is_illegal", False):
+            if self._is_item_illegal_now(item):
                 self.suspicion = min(100.0, self.suspicion + 0.35 * qty * susp_mult)
+                self.security_case_value += qty * float(item.get("case_value_per_unit", 40.0)) * 0.5
         self.cash += revenue
         self.last_step_accounting["revenue"] += revenue
 
@@ -1381,11 +1406,14 @@ class ProbablyStolenEnv(gym.Env):
         elif self._has_equip("hidden_stash"):
             self.chem_grade_idx = max(self.chem_grade_idx, 2)  # Starch Grade
 
-        # Security Investigation Progress
-        if self.suspicion >= 40.0:
-            self.investigation_progress = min(100.0, self.investigation_progress + (self.suspicion - 35.0) * 0.25)
-        elif self.suspicion < 25.0:
-            self.investigation_progress = max(0.0, self.investigation_progress - 2.0)
+        # Security Investigation Progress (decays naturally below 80; Security rep 100 halts routine inspections)
+        sec_rep_val = self.reputation[self.faction_index["Security"]] if "Security" in self.faction_index else 0.0
+        if sec_rep_val < 100.0:
+            if self.suspicion >= 40.0:
+                self.investigation_progress = min(100.0, self.investigation_progress + (self.suspicion - 35.0) * 0.25)
+            elif self.investigation_progress < float(self.investigation_cfg.get("decay_threshold", 80.0)):
+                decay = float(self.investigation_cfg.get("nightly_decay", 4.0))
+                self.investigation_progress = max(0.0, self.investigation_progress - decay)
 
         if self.record_metrics:
             nw = self._net_worth()
@@ -1501,10 +1529,34 @@ class ProbablyStolenEnv(gym.Env):
         self.reputation[idx] = float(np.clip(self.reputation[idx] + adj, -100.0, 100.0))
 
     def _phase_check_termination(self) -> float:
-        if self.suspicion >= 100.0 or self.investigation_progress >= 100.0:
+        if self.suspicion >= 100.0:
             self.terminated = True
-            self.termination_reason = "arrested" if self.suspicion >= 100.0 else "investigation_complete"
+            self.termination_reason = "arrested"
             return -1000.0
+        if self.investigation_progress >= 100.0:
+            fine_limit = float(self.investigation_cfg.get("fine_case_limit", 300.0))
+            exec_limit = float(self.investigation_cfg.get("execution_case_limit", 1500.0))
+            if self.security_case_value < fine_limit:
+                fine = max(0.0, float(self.security_case_value))
+                if self.cash + 1e-9 >= fine:
+                    self.cash -= fine
+                    self.last_step_accounting["expenses"] += fine
+                    self._apply_rep("Security", float(self.investigation_cfg.get("fine_security_rep_penalty", -10.0)))
+                    self.investigation_progress = 0.0
+                    self.security_case_value = 0.0
+                    self.suspicion = max(0.0, self.suspicion - 30.0)
+                else:
+                    self.terminated = True
+                    self.termination_reason = "arrested_unpaid_fine"
+                    return -1000.0
+            elif self.security_case_value >= exec_limit:
+                self.terminated = True
+                self.termination_reason = "executed"
+                return -1000.0
+            else:
+                self.terminated = True
+                self.termination_reason = "arrested_investigation"
+                return -1000.0
         if np.any(self.reputation <= -100.0):
             self.terminated = True
             self.termination_reason = "faction_hostile"

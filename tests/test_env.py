@@ -221,3 +221,47 @@ def test_breeding_butcher_and_weight_aging():
     w_peak = rat.rat_avg_weight
     rat._phase_night_events_and_decay()
     assert rat.rat_avg_weight < w_peak
+
+
+def test_contraband_case_fines_and_gun_permits():
+    env = ProbablyStolenEnv(specialization="apprentice", seed=88)
+    env.day = 7
+    env.phase = 0
+    env.cash = 2000.0
+    env.wild_favor = 10.0
+
+    # Gun Permit II requires Security >= 50
+    p2_idx = next(i for i, s in enumerate(env.joe_services) if s["id"] == "gun_permit_2")
+    p2_act = env.ACTION_JOE_SERVICE_START + p2_idx
+    assert not env.action_masks()[p2_act]  # Apprentice starts with Security 10 < 50
+
+    env.reputation[env.faction_index["Security"]] = 55.0
+    assert env.action_masks()[p2_act]
+    env.step(p2_act)
+    assert env.gun_permit_level == 2
+
+    # Tier 1 & Tier 2 firearms are now legal; black_market_tech remains illegal
+    stinger = env.items[env.item_index["stinger_smg"]]
+    decker = env.items[env.item_index["decker_smg"]]
+    bmt = env.items[env.item_index["black_market_tech"]]
+    assert env._is_item_illegal_now(stinger) is False
+    assert env._is_item_illegal_now(decker) is False
+    assert env._is_item_illegal_now(bmt) is True
+
+    # Investigation Case Value < 300 -> Fine & reset
+    env.investigation_progress = 100.0
+    env.security_case_value = 200.0
+    cash_before = env.cash
+    rew = env._phase_check_termination()
+    assert rew == 0.0
+    assert env.terminated is False
+    assert env.cash == pytest.approx(cash_before - 200.0)
+    assert env.investigation_progress == 0.0
+
+    # Investigation Case Value >= 1500 -> Execution
+    env.investigation_progress = 100.0
+    env.security_case_value = 1600.0
+    rew = env._phase_check_termination()
+    assert rew == -1000.0
+    assert env.terminated is True
+    assert env.termination_reason == "executed"

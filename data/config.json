@@ -2,6 +2,13 @@
   "base_starting_cash": 600.0,
   "base_storage_capacity": 80.0,
   "stash_storage_bonus": 40.0,
+  "investigation": {
+    "decay_threshold": 80.0,
+    "nightly_decay": 4.0,
+    "fine_case_limit": 300.0,
+    "execution_case_limit": 1500.0,
+    "fine_security_rep_penalty": -10.0
+  },
   "breeding": {
     "rat_max_pop": 12.0,
     "fish_max_pop": 10.0,
