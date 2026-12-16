@@ -20,15 +20,20 @@ Headless Gymnasium simulator and Reinforcement Learning (`MaskablePPO` + `Optuna
 
 ### 2. Train Single Build (`MaskablePPO`)
 ```powershell
-.\.venv\Scripts\python.exe -m train.train_ppo --difficulty "Thin Margins" --specialization rat_wrangler --perks short_sleeper,savings --timesteps 200000
+.\.venv\Scripts\python.exe -m train.train_ppo --difficulty "Mark Up" --specialization apprentice --perks savings,silver_tongue --timesteps 200000
 ```
 
 ### 3. Optimize Starting Build (`Optuna` + `MaskablePPO`)
 ```powershell
-.\.venv\Scripts\python.exe -m train.optimize_build --difficulty "Thin Margins" --n-trials 20 --timesteps 100000
+.\.venv\Scripts\python.exe -m train.optimize_build --difficulty "Mark Up" --n-trials 20 --timesteps 100000
 ```
 
-### 4. Extract Day-by-Day Strategy Report
+### 4. Extract Day-by-Day Strategy & Deep Value Analysis
 ```powershell
 .\.venv\Scripts\python.exe -m evaluate.extract_strategy --build-json models/best_build.json
+.\.venv\Scripts\python.exe -m evaluate.analyze_value --results-csv models/build_search_results.csv --episodes-per-build 100 --difficulty "Mark Up"
 ```
+
+## Documentation
+- [SIMULATOR_DESIGN_AND_PARITY.md](file:///c:/Users/yechan/git/probably-stolen-rl/docs/SIMULATOR_DESIGN_AND_PARITY.md): 1일 6단계 흐름, 구현 콘텐츠, 실제 게임 대조표 및 요구 조건
+- [VALUE_ANALYSIS_BRIEFING.md](file:///c:/Users/yechan/git/probably-stolen-rl/docs/VALUE_ANALYSIS_BRIEFING.md): `Mark Up` 기준 1,200 에피소드 가치 분석 브리핑 및 실전 적용 가이드

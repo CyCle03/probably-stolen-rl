@@ -48,3 +48,17 @@
   3. `bought_aquaculture_tank` (중요도 0.104 — 초기 투자 회수가 느려 최단 클리어에는 불리)
   4. `week1_end_cash` (중요도 0.083)
   5. `ratio_night_rest` (중요도 0.056)
+
+---
+
+## 4. 실제 게임 적용 가이드 & 시뮬레이션 보정(Calibration) 방법
+
+### 실제 플레이 적용 포인트
+- **추천 시작 빌드 (`Mark Up` 기준):** 안정형 `Apprentice | Savings + Silver Tongue` (평균 16.03일) 또는 고수익 밀수형 `Fence | Vigilant + Bad Lease` (평균 18.41일)
+- **초반 설비 투자 순서:** `Water Purifier`(2~3일 차) → `Hydroponic System`(3일 차) → `Bottle Printer`(4일 차) → `Security Camera`(ROI 1,129%)
+- **운영 원칙:** 일괄 장물 처분(`BULK_SELL`) 최소화, 야간 외출은 꼭 필요한 경우만 진행(`NIGHT_REST` ~68%), 1주차 말 현금 5,700+ cr / 순자산 9,000+ cr 확보로 2~3주차 일요일 현금 인수 노리기
+
+### 시뮬레이션 피드백 & 보정 방법
+1. **체감 오차 피드백:** 특정 일차의 현금·수요·설비 효율 차이를 공유하면 `data/*.json` 및 수요/가격 계수를 즉시 보정 후 재학습
+2. **로컬 세이브(`AppData\LocalLow`) 비교:** 실제 플레이 세이브 JSON과 시뮬레이터 일차별 궤적을 1:1 대조해 오차 제거
+3. **바이너리(`Assembly-CSharp.dll`) 추가 매핑:** 특정 기계·흥정·모듈·손님 공식을 지정해 IL 코드에서 정확한 상수 추가 추출
