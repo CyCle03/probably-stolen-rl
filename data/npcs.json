@@ -144,13 +144,13 @@
     "special_items": ["black_market_tech", "contraband_meds", "stolen_jewelry"]
   },
   "retired_npcs": [
-    {"id": "retired_aquafarmer", "name": "Retired Aquafarmer", "item_id": "purified_water", "qty": 6, "cost_mult": 0.75, "rep_faction": "Lower Levels", "rep_gain": 3.0, "visit_prob": 0.03},
-    {"id": "retired_chemist", "name": "Retired Chemist", "item_id": "contraband_meds", "qty": 3, "cost_mult": 0.80, "rep_faction": "Revolution", "rep_gain": 3.0, "visit_prob": 0.025},
-    {"id": "retired_farmer", "name": "Retired Farmer", "item_id": "canned_food", "qty": 5, "cost_mult": 0.70, "rep_faction": "Lower Levels", "rep_gain": 3.0, "visit_prob": 0.03},
-    {"id": "retired_gunsmith", "name": "Retired Gunsmith", "item_id": "black_market_tech", "qty": 2, "cost_mult": 0.85, "rep_faction": "Revolution", "rep_gain": 4.0, "visit_prob": 0.02},
-    {"id": "retired_junker", "name": "Retired Junker", "item_id": "scrap_metal", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "visit_prob": 0.035},
-    {"id": "retired_rancher", "name": "Retired Rancher", "item_id": "rat_meat", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "visit_prob": 0.035},
-    {"id": "retired_water_merchant", "name": "Retired Water Merchant", "item_id": "purified_water", "qty": 8, "cost_mult": 0.70, "rep_faction": "Security", "rep_gain": 3.0, "visit_prob": 0.03},
-    {"id": "retired_winemaker", "name": "Retired Winemaker", "item_id": "canned_food", "qty": 4, "cost_mult": 0.75, "rep_faction": "Security", "rep_gain": 3.0, "visit_prob": 0.025}
+    {"id": "retired_aquafarmer", "name": "Retired Aquafarmer", "item_id": "purified_water", "qty": 6, "cost_mult": 0.75, "rep_faction": "Lower Levels", "rep_gain": 3.0, "weekly_cooldown_days": 7, "unlock": {"specializations": ["water_merchant"], "equipment": ["water_purifier"], "joe_services": ["buy_referral"]}},
+    {"id": "retired_chemist", "name": "Retired Chemist", "item_id": "contraband_meds", "qty": 3, "cost_mult": 0.80, "rep_faction": "Revolution", "rep_gain": 3.0, "weekly_cooldown_days": 7, "unlock": {"specializations": ["chemist"], "equipment": ["hidden_stash"], "joe_services": ["hypertech_smuggler"]}},
+    {"id": "retired_farmer", "name": "Retired Farmer", "item_id": "canned_food", "qty": 5, "cost_mult": 0.70, "rep_faction": "Lower Levels", "rep_gain": 3.0, "weekly_cooldown_days": 7, "unlock": {"specializations": ["apprentice"], "joe_services": ["buy_referral"]}},
+    {"id": "retired_gunsmith", "name": "Retired Gunsmith", "item_id": "black_market_tech", "qty": 2, "cost_mult": 0.85, "rep_faction": "Revolution", "rep_gain": 4.0, "weekly_cooldown_days": 7, "unlock": {"specializations": ["fence"], "joe_services": ["hypertech_smuggler"]}},
+    {"id": "retired_junker", "name": "Retired Junker", "item_id": "scrap_metal", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "weekly_cooldown_days": 7, "unlock": {"specializations": ["scavenger"], "perks": ["proficient_scavenger"]}},
+    {"id": "retired_rancher", "name": "Retired Rancher", "item_id": "rat_meat", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "weekly_cooldown_days": 7, "unlock": {"specializations": ["rat_wrangler"], "perks": ["short_sleeper"]}},
+    {"id": "retired_water_merchant", "name": "Retired Water Merchant", "item_id": "purified_water", "qty": 8, "cost_mult": 0.70, "rep_faction": "Security", "rep_gain": 3.0, "weekly_cooldown_days": 7, "unlock": {"specializations": ["water_merchant"], "equipment": ["bottle_printer"]}},
+    {"id": "retired_winemaker", "name": "Retired Winemaker", "item_id": "canned_food", "qty": 4, "cost_mult": 0.75, "rep_faction": "Security", "rep_gain": 3.0, "weekly_cooldown_days": 7, "unlock": {"joe_services": ["sell_referral"], "perks": ["diplomatic"]}}
   ]
 }

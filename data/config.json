@@ -1,5 +1,7 @@
 {
   "base_starting_cash": 600.0,
+  "base_storage_capacity": 80.0,
+  "stash_storage_bonus": 40.0,
   "factions": ["Security", "Lower Levels", "Revolution"],
   "display_high_value_threshold": 350.0,
   "high_value_buyer_price_mult": 1.25,
@@ -30,28 +32,31 @@
   },
   "difficulties": {
     "Mark Up": {
-      "base_weekly_rent": 280.0,
-      "weekly_rent_growth": 15.0,
+      "base_weekly_rent": 150.0,
+      "weekly_rent_growth": 40.0,
+      "daily_upkeep": 0.0,
       "wholesale_price_mult": 0.90,
       "retail_price_mult": 1.15,
-      "suspicion_gain_mult": 0.80,
-      "customer_demand_mult": 1.15
+      "suspicion_gain_mult": 0.85,
+      "customer_demand_mult": 1.05
     },
     "Thin Margins": {
-      "base_weekly_rent": 350.0,
-      "weekly_rent_growth": 25.0,
+      "base_weekly_rent": 200.0,
+      "weekly_rent_growth": 50.0,
+      "daily_upkeep": 0.0,
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.00,
-      "suspicion_gain_mult": 1.00,
-      "customer_demand_mult": 1.00
+      "suspicion_gain_mult": 1.35,
+      "customer_demand_mult": 0.95
     },
     "Red Ink": {
-      "base_weekly_rent": 440.0,
-      "weekly_rent_growth": 35.0,
+      "base_weekly_rent": 250.0,
+      "weekly_rent_growth": 65.0,
+      "daily_upkeep": 0.0,
       "wholesale_price_mult": 1.12,
       "retail_price_mult": 0.90,
-      "suspicion_gain_mult": 1.25,
-      "customer_demand_mult": 0.90
+      "suspicion_gain_mult": 1.55,
+      "customer_demand_mult": 0.85
     }
   },
   "equipment": [
