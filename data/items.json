@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "id": "toilet_paper",
+      "name": "Roll of Toilet Paper",
+      "category": "household",
+      "base_wholesale_price": 4.0,
+      "base_retail_price": 7.0,
+      "base_heat": 0.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": false,
+      "daily_demand": 8.0,
+      "scarcity_volatility": 0.15,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels"],
+      "factions_disliked": []
+    },
+    {
+      "id": "toothpaste",
+      "name": "Tube of Toothpaste",
+      "category": "household",
+      "base_wholesale_price": 6.0,
+      "base_retail_price": 10.0,
+      "base_heat": 0.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": false,
+      "daily_demand": 7.0,
+      "scarcity_volatility": 0.15,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Upper Levels"],
+      "factions_disliked": []
+    },
+    {
       "id": "purified_water",
       "name": "Purified Water",
       "category": "water",
@@ -29,6 +59,36 @@
       "min_day_available": 1,
       "factions_liked": ["Lower Levels"],
       "factions_disliked": ["Security"]
+    },
+    {
+      "id": "nutrifruit",
+      "name": "Nutrifruit",
+      "category": "consumable",
+      "base_wholesale_price": 10.0,
+      "base_retail_price": 18.0,
+      "base_heat": 0.0,
+      "spoilage_rate": 0.08,
+      "is_illegal": false,
+      "daily_demand": 6.5,
+      "scarcity_volatility": 0.18,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Upper Levels"],
+      "factions_disliked": []
+    },
+    {
+      "id": "beer_case",
+      "name": "Red Imp Beer",
+      "category": "consumable",
+      "base_wholesale_price": 14.0,
+      "base_retail_price": 26.0,
+      "base_heat": 0.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": false,
+      "daily_demand": 5.5,
+      "scarcity_volatility": 0.20,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Revolution"],
+      "factions_disliked": []
     },
     {
       "id": "scrap_metal",
@@ -61,6 +121,21 @@
       "factions_disliked": []
     },
     {
+      "id": "bandage",
+      "name": "Basic Bandage",
+      "category": "medical",
+      "base_wholesale_price": 12.0,
+      "base_retail_price": 22.0,
+      "base_heat": 0.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": false,
+      "daily_demand": 5.0,
+      "scarcity_volatility": 0.20,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Security"],
+      "factions_disliked": []
+    },
+    {
       "id": "electronics_scrap",
       "name": "Electronics Scrap",
       "category": "scrap",
@@ -74,6 +149,38 @@
       "min_day_available": 1,
       "factions_liked": ["Revolution"],
       "factions_disliked": []
+    },
+    {
+      "id": "metal_ingot",
+      "name": "Refined Metal Ingot",
+      "category": "material",
+      "base_wholesale_price": 45.0,
+      "base_retail_price": 82.0,
+      "base_heat": 2.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": false,
+      "daily_demand": 3.0,
+      "scarcity_volatility": 0.25,
+      "min_day_available": 2,
+      "factions_liked": ["Upper Levels", "Revolution"],
+      "factions_disliked": []
+    },
+    {
+      "id": "dream_dust",
+      "name": "Vial of Dream Dust",
+      "category": "contraband",
+      "contraband_level": "mid",
+      "case_value_per_unit": 50.0,
+      "base_wholesale_price": 42.0,
+      "base_retail_price": 85.0,
+      "base_heat": 14.0,
+      "spoilage_rate": 0.0,
+      "is_illegal": true,
+      "daily_demand": 3.2,
+      "scarcity_volatility": 0.38,
+      "min_day_available": 2,
+      "factions_liked": ["Black Market", "Lower Levels"],
+      "factions_disliked": ["Security"]
     },
     {
       "id": "contraband_meds",
@@ -106,7 +213,7 @@
       "daily_demand": 2.0,
       "scarcity_volatility": 0.45,
       "min_day_available": 5,
-      "factions_liked": [],
+      "factions_liked": ["Upper Levels", "Black Market"],
       "factions_disliked": ["Security"]
     },
     {
@@ -123,7 +230,7 @@
       "daily_demand": 1.6,
       "scarcity_volatility": 0.50,
       "min_day_available": 7,
-      "factions_liked": ["Revolution"],
+      "factions_liked": ["Revolution", "Black Market"],
       "factions_disliked": ["Security"]
     },
     {
@@ -153,7 +260,7 @@
       "daily_demand": 1.8,
       "scarcity_volatility": 0.30,
       "min_day_available": 3,
-      "factions_liked": ["Security"],
+      "factions_liked": ["Upper Levels", "Security"],
       "factions_disliked": []
     },
     {
@@ -186,7 +293,7 @@
       "daily_demand": 1.8,
       "scarcity_volatility": 0.35,
       "min_day_available": 5,
-      "factions_liked": ["Revolution"],
+      "factions_liked": ["Revolution", "Black Market"],
       "factions_disliked": ["Security"]
     },
     {
@@ -204,7 +311,7 @@
       "daily_demand": 1.3,
       "scarcity_volatility": 0.40,
       "min_day_available": 8,
-      "factions_liked": ["Revolution"],
+      "factions_liked": ["Revolution", "Black Market"],
       "factions_disliked": ["Security"]
     }
   ]

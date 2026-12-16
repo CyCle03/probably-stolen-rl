@@ -98,6 +98,7 @@ class ProbablyStolenEnv(gym.Env):
 
         # Perks lookup
         perk_map = {p["id"]: p for p in perks_doc.get("perks", [])}
+        self.perk_budget = dict(perks_doc.get("budget", {"starting_points": 3, "starting_slots": 4}))
         self.selected_perks: List[Dict[str, Any]] = []
         for pid in self.perk_ids:
             if pid not in perk_map:
@@ -195,6 +196,14 @@ class ProbablyStolenEnv(gym.Env):
             "starting_rats": 0.0,
             "starting_fish": 0.0,
             "starting_gun_permit": 0.0,
+            "all_rep_bonus": 0.0,
+            "starting_rev_bm_penalty": 0.0,
+            "starting_rent_bonus": 0.0,
+            "wild_cost_mult": 1.0,
+            "insurance_perk_mult": 1.0,
+            "disable_scavenge": 0.0,
+            "attractiveness_penalty": 0.0,
+            "daily_customer_bonus": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -206,6 +215,8 @@ class ProbablyStolenEnv(gym.Env):
             "reputation_gain_mult",
             "reputation_loss_mult",
             "wanted_bounty_mult",
+            "wild_cost_mult",
+            "insurance_perk_mult",
         }
         sources = [self.specialization.get("passive_bonuses", {})] + [
             p.get("effects", {}) for p in self.selected_perks
@@ -329,7 +340,14 @@ class ProbablyStolenEnv(gym.Env):
                 self.reputation[self.faction_index[fac]] = float(val)
         if "Security" in self.faction_index and self.mods["starting_security_rep"] != 0.0:
             idx = self.faction_index["Security"]
-            self.reputation[idx] = float(np.clip(self.reputation[idx] + self.mods["starting_security_rep"], -100.0, 100.0))
+            self.reputation[idx] = float(np.clip(self.reputation[idx] + self.mods["starting_security_rep"], -200.0, 200.0))
+        if self.mods["all_rep_bonus"] != 0.0:
+            self.reputation = np.clip(self.reputation + float(self.mods["all_rep_bonus"]), -200.0, 200.0)
+        if self.mods["starting_rev_bm_penalty"] != 0.0:
+            for f in ("Revolution", "Black Market"):
+                if f in self.faction_index:
+                    idx = self.faction_index[f]
+                    self.reputation[idx] = float(np.clip(self.reputation[idx] + float(self.mods["starting_rev_bm_penalty"]), -200.0, 200.0))
 
         self.joe_protection_active = False
         self.wild_favor = 0.0
@@ -513,7 +531,7 @@ class ProbablyStolenEnv(gym.Env):
 
     def _weekly_rent(self) -> float:
         week_idx = max(0, (self.day - 1) // 7)
-        base = float(self.specialization.get("starting_rent", self.diff_cfg.get("base_weekly_rent", 200.0)))
+        base = float(self.specialization.get("starting_rent", self.diff_cfg.get("base_weekly_rent", 200.0))) + float(self.mods["starting_rent_bonus"])
         if "weekly_rent_growth_pct" in self.diff_cfg:
             rent = base * ((1.0 + float(self.diff_cfg["weekly_rent_growth_pct"])) ** week_idx)
         else:
@@ -579,7 +597,7 @@ class ProbablyStolenEnv(gym.Env):
         return val
 
     def _attractiveness_tier(self) -> int:
-        return int(np.sum(self.owned_equipment > 0.5)) + int(self.jackson_level)
+        return max(0, int(np.sum(self.owned_equipment > 0.5)) + int(self.jackson_level) - int(self.mods["attractiveness_penalty"]))
 
     def _water_purity_mult(self) -> float:
         mult = 1.0
@@ -734,7 +752,7 @@ class ProbablyStolenEnv(gym.Env):
                         if min_sec is not None and "Security" in self.faction_index:
                             if self.reputation[self.faction_index["Security"]] + 1e-9 < float(min_sec):
                                 continue
-                        net_mult = float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult
+                        net_mult = float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult * float(self.mods["wild_cost_mult"])
                         if (
                             self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0)) * net_mult
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
@@ -767,7 +785,8 @@ class ProbablyStolenEnv(gym.Env):
                 mask[self.ACTION_BUTCHER_SURPLUS] = True
 
         elif self.phase == PHASE_NIGHT:
-            mask[self.ACTION_NIGHT_SCAVENGE] = True
+            if self.mods["disable_scavenge"] < 0.5:
+                mask[self.ACTION_NIGHT_SCAVENGE] = True
             max_lvl = int(self.jackson_cfg.get("max_level", 2))
             is_jackson_open = (self.day % 7 != 1) or (self.jackson_level >= max_lvl)
             if self.day >= 6 and is_jackson_open and self.cash + 1e-9 >= self._jackson_special_cost():
@@ -903,7 +922,7 @@ class ProbablyStolenEnv(gym.Env):
             si = action - self.ACTION_JOE_SERVICE_START
             srv = self.joe_services[si]
             pillar_mult = 0.85 if self._rep("Lower Levels") >= 100.0 else 1.0
-            cost_cash = float(srv.get("cost_cash", 0.0)) * float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult
+            cost_cash = float(srv.get("cost_cash", 0.0)) * float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult * float(self.mods["wild_cost_mult"])
             cost_favor = float(srv.get("cost_favor", 0.0))
             if (
                 self.day >= int(self.joe_cfg.get("network_unlock_day", 7))
@@ -1013,7 +1032,7 @@ class ProbablyStolenEnv(gym.Env):
             equip_retail *= 1.25  # UL_TOP_REVIEW
         elif self._rep("Upper Levels") >= 20.0:
             equip_retail *= 1.10  # UL_TIPS
-        rep_demand_bonus = 1.0 if self._rep("Lower Levels") >= 20.0 else 0.0
+        rep_demand_bonus = (1.0 if self._rep("Lower Levels") >= 20.0 else 0.0) + float(self.mods["daily_customer_bonus"])
         high_value_buyer = self._display_value() >= self.display_high_value_threshold
         attract_mult = 1.0 + self._attractiveness_tier() * self.attractiveness_demand_per_tier + rep_demand_bonus * 0.15
         equip_demand_bonus = self._equip_effect("daily_demand_bonus", default=0.0, multiplicative=False)
@@ -1364,7 +1383,7 @@ class ProbablyStolenEnv(gym.Env):
         if self._rep("Black Market") <= -60.0:
             self.joe_protection_active = False  # BM_UNINSURABLE
         if self.joe_protection_active and self.day >= prot_unlock:
-            ins_mult = float(self.diff_cfg.get("insurance_mult", 1.0))
+            ins_mult = float(self.diff_cfg.get("insurance_mult", 1.0)) * float(self.mods["insurance_perk_mult"])
             if self._rep("Lower Levels") <= -60.0:
                 ins_mult *= 2.0  # LL_TARGET
             fee = (self._net_worth() / 400.0 + 3.0) * ins_mult

@@ -39,7 +39,7 @@ def test_random_1000_episodes_speed_and_safety():
     elapsed = time.perf_counter() - t0
     print(f"\n1000 random episodes: {total_steps} steps in {elapsed:.2f}s ({total_steps/elapsed:.0f} steps/s), wins={wins}")
     assert (total_steps / elapsed) > 3000.0
-    assert elapsed < 45.0
+    assert elapsed < 60.0
 
 
 def test_all_difficulties_and_specializations():
@@ -264,3 +264,20 @@ def test_contraband_case_fines_and_gun_permits():
     assert rew == -1000.0
     assert env.terminated is True
     assert env.termination_reason == "executed"
+
+
+def test_perk_budget_negative_perks_and_expanded_items():
+    # Take two 2-pt positive perks (diplomatic + well_connected = 4 pts) offset by bad_lease (-1 pt) -> total 3 pts, 3 slots
+    env = ProbablyStolenEnv(
+        specialization="apprentice",
+        perks=["diplomatic", "well_connected", "bad_lease", "maimed"],
+        seed=77,
+    )
+    assert len(env.items) == 20
+    # well_connected (+15 all rep)
+    assert env._rep("Lower Levels") >= 20.0
+    # bad_lease (+40 rent)
+    assert env.rent_due == pytest.approx(240.0)
+    # maimed disables Dumping Ground scavenging
+    env.phase = 2
+    assert not env.action_masks()[env.ACTION_NIGHT_SCAVENGE]

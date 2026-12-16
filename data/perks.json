@@ -1,9 +1,15 @@
 {
+  "budget": {
+    "starting_points": 3,
+    "starting_slots": 4
+  },
   "perks": [
     {
       "id": "short_sleeper",
       "name": "Short Sleeper",
-      "description": "Exempt from the -1 customer next-day penalty after taking a night action; also boosts night action output.",
+      "category": "positive",
+      "cost": 1,
+      "description": "Going out after hours does not cost a customer next day.",
       "effects": {
         "no_night_sleep_penalty": 1.0,
         "night_yield_mult": 1.25
@@ -12,24 +18,31 @@
     {
       "id": "proficient_scavenger",
       "name": "Proficient Scavenger",
-      "description": "Significantly increases items found when scavenging dumpsters at night.",
+      "category": "positive",
+      "cost": 1,
+      "conflicts": ["maimed"],
+      "description": "7 Dumping Ground searches/visit instead of 5.",
       "effects": {
-        "scavenge_yield_mult": 1.35
+        "scavenge_yield_mult": 1.40
       }
     },
     {
       "id": "vigilant",
       "name": "Vigilant",
-      "description": "Reduces daily suspicion gain from hot goods by 30% and improves evidence destruction.",
+      "category": "positive",
+      "cost": 2,
+      "description": "Never robbed during the night.",
       "effects": {
-        "suspicion_gain_mult": 0.70,
-        "evidence_destroy_bonus": 5.0
+        "night_watch_immunity": 1.0,
+        "suspicion_gain_mult": 0.85
       }
     },
     {
       "id": "savings",
       "name": "Savings",
-      "description": "Starts with +150 extra credits in the register.",
+      "category": "positive",
+      "cost": 1,
+      "description": "Start with +150 Credits.",
       "effects": {
         "starting_cash_bonus": 150.0
       }
@@ -37,16 +50,55 @@
     {
       "id": "diplomatic",
       "name": "Diplomatic",
-      "description": "Boosts faction reputation gains by 40% and softens reputation penalties.",
+      "category": "positive",
+      "cost": 2,
+      "description": "Reputation from trades and bargaining +33%.",
       "effects": {
-        "reputation_gain_mult": 1.40,
-        "reputation_loss_mult": 0.65
+        "reputation_gain_mult": 1.33,
+        "reputation_loss_mult": 0.75
+      }
+    },
+    {
+      "id": "well_connected",
+      "name": "Well Connected",
+      "category": "positive",
+      "cost": 2,
+      "conflicts": ["public_enemy"],
+      "description": "+15 reputation with every faction at start.",
+      "effects": {
+        "all_rep_bonus": 15.0
+      }
+    },
+    {
+      "id": "model_citizen",
+      "name": "Model Citizen",
+      "category": "positive",
+      "cost": 1,
+      "conflicts": ["convict"],
+      "description": "Security rep +30 at start; report and Aug kill rewards +50%.",
+      "effects": {
+        "starting_security_rep": 30.0,
+        "wanted_bounty_mult": 1.50
+      }
+    },
+    {
+      "id": "wilds_favorite",
+      "name": "Wild's Favorite",
+      "category": "positive",
+      "cost": 1,
+      "conflicts": ["on_wilds_bad_side"],
+      "description": "Joe Wild's network upgrades -10%; Insurance -50%.",
+      "effects": {
+        "wild_cost_mult": 0.90,
+        "insurance_perk_mult": 0.50
       }
     },
     {
       "id": "silver_tongue",
       "name": "Silver Tongue",
-      "description": "Increases retail selling prices by 12% across all customer segments.",
+      "category": "positive",
+      "cost": 1,
+      "description": "Increases retail selling prices by 12%.",
       "effects": {
         "retail_price_mult": 1.12
       }
@@ -54,7 +106,9 @@
     {
       "id": "shady_connections",
       "name": "Shady Connections",
-      "description": "Reduces wholesale prices by 10% and increases black-market bulk sale payouts by 15%.",
+      "category": "positive",
+      "cost": 1,
+      "description": "Reduces wholesale prices by 10% and boosts bulk fence payouts by 15%.",
       "effects": {
         "wholesale_discount": 0.10,
         "fence_sell_bonus": 1.15
@@ -63,35 +117,122 @@
     {
       "id": "thrifty_tenant",
       "name": "Thrifty Tenant",
-      "description": "Reduces weekly rent by 12% through creative lease negotiation.",
+      "category": "positive",
+      "cost": 1,
+      "description": "Reduces weekly rent by 12%.",
       "effects": {
         "rent_discount": 0.12
       }
     },
     {
-      "id": "model_citizen",
-      "name": "Model Citizen",
-      "description": "Starts with +30 Security reputation and earns +50% bounty rewards when reporting Wanted NPCs.",
+      "id": "night_watch",
+      "name": "Night Watch",
+      "category": "positive",
+      "cost": 1,
+      "description": "Prevents burglaries without needing Joe Wild's insurance.",
       "effects": {
-        "starting_security_rep": 30.0,
-        "wanted_bounty_mult": 1.50
+        "night_watch_immunity": 1.0
+      }
+    },
+    {
+      "id": "prime_real_estate",
+      "name": "Prime Real Estate",
+      "category": "neutral",
+      "cost": 0,
+      "conflicts": ["side_street"],
+      "description": "+1 random customer/day; starting rent +75 Credits.",
+      "effects": {
+        "daily_customer_bonus": 1.0,
+        "starting_rent_bonus": 75.0
+      }
+    },
+    {
+      "id": "awful_negotiator",
+      "name": "Awful Negotiator",
+      "category": "negative",
+      "cost": -3,
+      "description": "Refunds 3 pts; 5% trade penalty on all buys/sells.",
+      "effects": {
+        "retail_price_mult": 0.95,
+        "wholesale_discount": -0.05
       }
     },
     {
       "id": "known_snitch",
       "name": "Known Snitch",
-      "description": "Wanted poster NPCs avoid your shop, letting you focus on pure trade without bounty distractions.",
+      "category": "negative",
+      "cost": -2,
+      "description": "Refunds 2 pts; Wanted NPCs never visit, Revolution & Black Market rep -10 at start.",
       "effects": {
         "disable_wanted_npcs": 1.0,
-        "starting_cash_bonus": 100.0
+        "starting_rev_bm_penalty": -10.0
       }
     },
     {
-      "id": "night_watch",
-      "name": "Night Watch",
-      "description": "Keeps guard overnight, preventing burglaries without needing Joe Wild's protection service.",
+      "id": "maimed",
+      "name": "Maimed",
+      "category": "negative",
+      "cost": -2,
+      "conflicts": ["proficient_scavenger"],
+      "description": "Refunds 2 pts; no Dumping Ground scavenging.",
       "effects": {
-        "night_watch_immunity": 1.0
+        "disable_scavenge": 1.0
+      }
+    },
+    {
+      "id": "public_enemy",
+      "name": "Public Enemy",
+      "category": "negative",
+      "cost": -2,
+      "conflicts": ["well_connected"],
+      "description": "Refunds 2 pts; -15 rep with every faction at start.",
+      "effects": {
+        "all_rep_bonus": -15.0
+      }
+    },
+    {
+      "id": "bad_lease",
+      "name": "Bad Lease",
+      "category": "negative",
+      "cost": -1,
+      "description": "Refunds 1 pt; starting rent +40 Credits.",
+      "effects": {
+        "starting_rent_bonus": 40.0
+      }
+    },
+    {
+      "id": "convict",
+      "name": "Convict",
+      "category": "negative",
+      "cost": -1,
+      "conflicts": ["model_citizen"],
+      "description": "Refunds 1 pt; Security rep -30 at start and report rewards -25%.",
+      "effects": {
+        "starting_security_rep": -30.0,
+        "wanted_bounty_mult": 0.75
+      }
+    },
+    {
+      "id": "on_wilds_bad_side",
+      "name": "On Wild's Bad Side",
+      "category": "negative",
+      "cost": -1,
+      "conflicts": ["wilds_favorite"],
+      "description": "Refunds 1 pt; Joe Wild's network upgrades +10% and Insurance +50%.",
+      "effects": {
+        "wild_cost_mult": 1.10,
+        "insurance_perk_mult": 1.50
+      }
+    },
+    {
+      "id": "side_street",
+      "name": "Side Street",
+      "category": "negative",
+      "cost": -1,
+      "conflicts": ["prime_real_estate"],
+      "description": "Refunds 1 pt; Store Attractiveness -50.",
+      "effects": {
+        "attractiveness_penalty": 2.0
       }
     }
   ]

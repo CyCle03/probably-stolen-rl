@@ -18,20 +18,44 @@ def _load_ids(path: str, key: str) -> List[str]:
     return [entry["id"] for entry in data.get(key, [])]
 
 
+def _valid_perk_combos(perks_path: str, max_combos: int = 120) -> List[str]:
+    with open(perks_path, "r", encoding="utf-8") as f:
+        doc = json.load(f)
+    budget = doc.get("budget", {})
+    max_pts = int(budget.get("starting_points", 3))
+    max_slots = int(budget.get("starting_slots", 4))
+    perks = doc.get("perks", [])
+    combos: List[str] = []
+    # 2-perk and 3-perk valid combos within 3 pts / 4 slots & no conflicts
+    for r in (2, 3):
+        for grp in itertools.combinations(perks, r):
+            if len(grp) > max_slots:
+                continue
+            total_cost = sum(int(p.get("cost", 1)) for p in grp)
+            if total_cost > max_pts:
+                continue
+            ids = {p["id"] for p in grp}
+            if any(set(p.get("conflicts", [])) & ids for p in grp):
+                continue
+            combos.append("+".join(p["id"] for p in grp))
+            if len(combos) >= max_combos:
+                return combos
+    return combos or ["short_sleeper+savings"]
+
+
 def optimize_builds(
     difficulty: str = "Mark Up",
     n_trials: int = 10,
     timesteps_per_trial: int = 30_000,
     n_envs: int = 4,
     eval_episodes: int = 15,
-    max_days: int = 150,
+    max_days: int = 100,
     data_dir: str = "data",
     output_dir: str = "models",
     seed: int = 42,
 ):
     specs = _load_ids(os.path.join(data_dir, "specializations.json"), "specializations")
-    perks = _load_ids(os.path.join(data_dir, "perks.json"), "perks")
-    perk_pairs = ["+".join(pair) for pair in itertools.combinations(perks, 2)] if len(perks) >= 2 else list(perks)
+    perk_pairs = _valid_perk_combos(os.path.join(data_dir, "perks.json"))
     os.makedirs(output_dir, exist_ok=True)
 
     results = []
