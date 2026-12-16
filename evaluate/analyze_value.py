@@ -229,12 +229,14 @@ def _turning_points_and_ml(logs: List[Dict[str, Any]]) -> tuple[pd.DataFrame, pd
         "inventory_turnover",
         "avg_cash_ratio",
         "ratio_night_scavenge",
-        "ratio_night_black_market",
-        "ratio_night_destroy_evidence",
+        "ratio_night_jackson_visit",
+        "ratio_night_rest",
         "bulk_sell_ratio",
     ]
     tp_rows = []
     for c in tp_cols:
+        if c not in df.columns:
+            continue
         w_val = float(win_df[c].mean()) if len(win_df) > 0 else np.nan
         l_val = float(loss_df[c].mean()) if len(loss_df) > 0 else np.nan
         tp_rows.append({"metric": c, "win_mean": w_val, "loss_mean": l_val, "diff": w_val - l_val if not (np.isnan(w_val) or np.isnan(l_val)) else np.nan})
