@@ -3,10 +3,10 @@
     {
       "id": "short_sleeper",
       "name": "Short Sleeper",
-      "description": "Needs less rest; night actions yield +25% output and resting recovers extra suspicion.",
+      "description": "Exempt from the -1 customer next-day penalty after taking a night action; also boosts night action output.",
       "effects": {
-        "night_yield_mult": 1.25,
-        "rest_bonus": 4.0
+        "no_night_sleep_penalty": 1.0,
+        "night_yield_mult": 1.25
       }
     },
     {
@@ -29,9 +29,9 @@
     {
       "id": "savings",
       "name": "Savings",
-      "description": "Starts with +200 extra credits in the register.",
+      "description": "Starts with +150 extra credits in the register.",
       "effects": {
-        "starting_cash_bonus": 200.0
+        "starting_cash_bonus": 150.0
       }
     },
     {

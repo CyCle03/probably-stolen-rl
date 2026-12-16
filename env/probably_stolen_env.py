@@ -188,6 +188,7 @@ class ProbablyStolenEnv(gym.Env):
             "cartel_protection": 0.0,
             "chem_grade_bonus": 0.0,
             "night_watch_immunity": 0.0,
+            "no_night_sleep_penalty": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -341,6 +342,7 @@ class ProbablyStolenEnv(gym.Env):
         self.investigation_progress = 0.0
         self.water_purity = 0.985 if "water_purifier" in (self.specialization.get("starting_equipment", []) or []) else 0.96
         self.chem_grade_idx = 2 if self.mods["chem_grade_bonus"] >= 1.0 else 1
+        self.next_day_customer_penalty = 0
         self.last_step_accounting: Dict[str, float] = {
             "revenue": 0.0,
             "expenses": 0.0,
@@ -995,6 +997,8 @@ class ProbablyStolenEnv(gym.Env):
                 unit_price *= self.high_value_buyer_price_mult
 
             demand = base_demand * demand_mult * diff_demand * attract_mult * (0.85 + 0.30 * market)
+            if self.next_day_customer_penalty > 0:
+                demand = max(0.1, demand - 1.0 * self.next_day_customer_penalty)
             demand *= float(self._np_random.uniform(0.80, 1.20))
             sold = min(qty, max(0.0, demand))
             if sold <= 0.0:
@@ -1029,6 +1033,7 @@ class ProbablyStolenEnv(gym.Env):
 
         self.cash += revenue
         self.last_step_accounting["revenue"] += revenue
+        self.next_day_customer_penalty = 0
         susp_mult = (
             float(self.diff_cfg.get("suspicion_gain_mult", 1.0))
             * float(self.mods["suspicion_gain_mult"])
@@ -1100,20 +1105,25 @@ class ProbablyStolenEnv(gym.Env):
                     self.item_qty[idx] += qty
                     self.item_quality[idx] = max(0.4, min(1.0, self.item_quality[idx] * 0.9 + 0.08))
                     self.item_heat[idx] = min(100.0, self.item_heat[idx] + float(self.items[idx].get("base_heat", 1.0)) * 0.6)
-            self.suspicion = min(100.0, self.suspicion + 8.5 * susp_mult)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
 
         elif action == self.ACTION_NIGHT_BLACK_MARKET:
-            cash_gain = float(self._np_random.uniform(5.0, 20.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
+            cash_gain = float(self._np_random.uniform(5.0, 12.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
             self.cash += cash_gain
             self.last_step_accounting["revenue"] += cash_gain
-            self.suspicion = min(100.0, self.suspicion + 28.0 * susp_mult)
+            self.suspicion = min(100.0, self.suspicion + 45.0 * susp_mult)
             self._apply_rep("Revolution", 1.5)
-            self._apply_rep("Security", -10.0)
+            self._apply_rep("Security", -15.0)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
 
         elif action == self.ACTION_NIGHT_DESTROY_EVIDENCE:
             reduction = (12.0 + float(self.mods["evidence_destroy_bonus"])) * night_mult
             self.suspicion = max(0.0, self.suspicion - reduction)
             self.item_heat = np.maximum(0.0, self.item_heat - 8.0)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
 
         elif action == self.ACTION_NIGHT_REST:
             recovery = 6.0 + float(self.mods["rest_bonus"])
@@ -1130,6 +1140,8 @@ class ProbablyStolenEnv(gym.Env):
                 if self.record_metrics and self._has_equip("water_purifier"):
                     water_val = float(self.items[w_idx].get("base_wholesale_price", 12.0)) * max(2.0, qty)
                     self._add_equip_profit("water_purifier", water_val)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
 
     def _step_sunday(self, action: int) -> float:
         required = self._sunday_required_payment()

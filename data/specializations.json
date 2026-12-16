@@ -3,8 +3,8 @@
     {
       "id": "rat_wrangler",
       "name": "Rat Wrangler",
-      "description": "Starts with rat traps and cheap meat supply. High Lower Levels rapport and scavenge yield.",
-      "starting_equipment_cost": 120.0,
+      "description": "Starts with 600 cr, rat traps and cheap meat supply. High Lower Levels rapport and scavenge yield.",
+      "starting_equipment_cost": 0.0,
       "starting_items": {
         "rat_meat": 12,
         "scrap_metal": 4
@@ -28,8 +28,8 @@
     {
       "id": "apprentice",
       "name": "Apprentice",
-      "description": "Balanced shopkeeper with low startup cost and solid wholesale connections.",
-      "starting_equipment_cost": 80.0,
+      "description": "Starts with 550 cr. Balanced shopkeeper with solid wholesale connections.",
+      "starting_equipment_cost": 50.0,
       "starting_items": {
         "canned_food": 5,
         "purified_water": 6,
@@ -54,8 +54,8 @@
     {
       "id": "water_merchant",
       "name": "Water Merchant",
-      "description": "Begins with a Water Purifier at higher initial equipment cost, generating steady clean water.",
-      "starting_equipment_cost": 260.0,
+      "description": "Starts with 400 cr and a Water Purifier, generating steady clean water.",
+      "starting_equipment_cost": 200.0,
       "starting_items": {
         "purified_water": 10
       },
@@ -78,15 +78,15 @@
     {
       "id": "fence",
       "name": "Fence",
-      "description": "Specializes in hot goods and black-market bulk flips, with lower heat buildup.",
-      "starting_equipment_cost": 180.0,
+      "description": "Starts with 450 cr and -30 Security rep. Specializes in hot goods and black-market markups.",
+      "starting_equipment_cost": 150.0,
       "starting_items": {
         "stolen_jewelry": 2,
         "electronics_scrap": 4
       },
       "starting_equipment": ["hidden_stash"],
       "starting_reputation": {
-        "Security": -15.0,
+        "Security": -30.0,
         "Lower Levels": 10.0,
         "Revolution": 15.0
       },
@@ -128,8 +128,8 @@
     {
       "id": "chemist",
       "name": "Chemist",
-      "description": "Protected by the Cartel (no Joe Wild protection needed). Refines chemical goods to Pharma Grade for premium payouts.",
-      "starting_equipment_cost": 220.0,
+      "description": "Starts with 300 cr and Cartel protection. Refines chemical goods to Pharma Grade.",
+      "starting_equipment_cost": 300.0,
       "starting_items": {
         "contraband_meds": 4,
         "purified_water": 6
