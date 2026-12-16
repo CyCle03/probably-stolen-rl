@@ -38,7 +38,7 @@ class ProbablyStolenEnv(gym.Env):
 
     def __init__(
         self,
-        difficulty: str = "Thin Margins",
+        difficulty: str = "Mark Up",
         specialization: str = "rat_wrangler",
         perks: Optional[List[str]] = None,
         data_dir: str = "data",
@@ -135,10 +135,10 @@ class ProbablyStolenEnv(gym.Env):
 
         # Buyout & Mortgage
         buyout_cfg = cfg.get("buyout", {})
-        self.buyout_base = float(buyout_cfg.get("cash_base_price", 12000.0))
+        self.buyout_base = float(self.diff_cfg.get("buyout_base_price", buyout_cfg.get("cash_base_price", 12000.0)))
         self.buyout_escalation_day = int(buyout_cfg.get("cash_escalation_start_day", 50))
         self.buyout_daily_inc = float(buyout_cfg.get("cash_daily_increase", 50.0))
-        self.buyout_cap = float(buyout_cfg.get("cash_max_price", 17000.0))
+        self.buyout_cap = self.buyout_base + 5000.0
 
         self.mortgage_min_cash = float(buyout_cfg.get("mortgage_min_cash", 4000.0))
         self.mortgage_down_payment = float(buyout_cfg.get("mortgage_down_payment", 2000.0))
@@ -520,9 +520,11 @@ class ProbablyStolenEnv(gym.Env):
 
     def _weekly_rent(self) -> float:
         week_idx = max(0, (self.day - 1) // 7)
-        base = float(self.diff_cfg.get("base_weekly_rent", 350.0))
-        growth = float(self.diff_cfg.get("weekly_rent_growth", 25.0))
-        rent = base + week_idx * growth
+        base = float(self.diff_cfg.get("base_weekly_rent", 200.0))
+        if "weekly_rent_growth_pct" in self.diff_cfg:
+            rent = base * ((1.0 + float(self.diff_cfg["weekly_rent_growth_pct"])) ** week_idx)
+        else:
+            rent = base + week_idx * float(self.diff_cfg.get("weekly_rent_growth", 50.0))
         rent *= 1.0 - float(self.mods["rent_discount"])
         return max(0.0, rent)
 
@@ -729,8 +731,9 @@ class ProbablyStolenEnv(gym.Env):
                         if min_sec is not None and "Security" in self.faction_index:
                             if self.reputation[self.faction_index["Security"]] + 1e-9 < float(min_sec):
                                 continue
+                        net_mult = float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0))
                         if (
-                            self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0))
+                            self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0)) * net_mult
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
                         ):
                             mask[self.ACTION_JOE_SERVICE_START + si] = True
@@ -897,7 +900,7 @@ class ProbablyStolenEnv(gym.Env):
         elif self.ACTION_JOE_SERVICE_START <= action < self.ACTION_JOE_SERVICE_END:
             si = action - self.ACTION_JOE_SERVICE_START
             srv = self.joe_services[si]
-            cost_cash = float(srv.get("cost_cash", 0.0))
+            cost_cash = float(srv.get("cost_cash", 0.0)) * float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0))
             cost_favor = float(srv.get("cost_favor", 0.0))
             if (
                 self.day >= int(self.joe_cfg.get("network_unlock_day", 7))
@@ -1161,10 +1164,10 @@ class ProbablyStolenEnv(gym.Env):
                 self.next_day_customer_penalty = 1
 
         elif action == self.ACTION_NIGHT_BLACK_MARKET:
-            cash_gain = float(self._np_random.uniform(5.0, 12.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
+            cash_gain = float(self._np_random.uniform(2.0, 8.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
             self.cash += cash_gain
             self.last_step_accounting["revenue"] += cash_gain
-            self.suspicion = min(100.0, self.suspicion + 45.0 * susp_mult)
+            self.suspicion = min(100.0, self.suspicion + 55.0 * susp_mult)
             self._apply_rep("Revolution", 1.5)
             self._apply_rep("Security", -15.0)
             if self.mods["no_night_sleep_penalty"] < 0.5:
@@ -1523,9 +1526,9 @@ class ProbablyStolenEnv(gym.Env):
             return
         idx = self.faction_index[faction]
         if delta >= 0:
-            adj = delta * float(self.mods["reputation_gain_mult"])
+            adj = delta * float(self.mods["reputation_gain_mult"]) * float(self.diff_cfg.get("reputation_gain_mult", 1.0))
         else:
-            adj = delta * float(self.mods["reputation_loss_mult"])
+            adj = delta * float(self.mods["reputation_loss_mult"]) * float(self.diff_cfg.get("reputation_loss_mult", 1.0))
         self.reputation[idx] = float(np.clip(self.reputation[idx] + adj, -100.0, 100.0))
 
     def _phase_check_termination(self) -> float:

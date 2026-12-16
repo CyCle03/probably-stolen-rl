@@ -95,7 +95,7 @@ def evaluate_policy(
 
 
 def train_ppo(
-    difficulty: str = "Thin Margins",
+    difficulty: str = "Mark Up",
     specialization: str = "rat_wrangler",
     perks: Optional[List[str]] = None,
     timesteps: int = 100_000,
@@ -168,7 +168,7 @@ def train_ppo(
 
 def main():
     parser = argparse.ArgumentParser(description="Train MaskablePPO on Probably Stolen")
-    parser.add_argument("--difficulty", type=str, default="Thin Margins")
+    parser.add_argument("--difficulty", type=str, default="Mark Up")
     parser.add_argument("--specialization", type=str, default="rat_wrangler")
     parser.add_argument("--perks", type=str, default="short_sleeper,savings", help="Comma-separated perk IDs")
     parser.add_argument("--timesteps", type=int, default=100_000)

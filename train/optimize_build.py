@@ -19,7 +19,7 @@ def _load_ids(path: str, key: str) -> List[str]:
 
 
 def optimize_builds(
-    difficulty: str = "Thin Margins",
+    difficulty: str = "Mark Up",
     n_trials: int = 10,
     timesteps_per_trial: int = 30_000,
     n_envs: int = 4,
@@ -113,7 +113,7 @@ def optimize_builds(
 
 def main():
     parser = argparse.ArgumentParser(description="Optimize starting build (Specialization + Perks) using Optuna + MaskablePPO")
-    parser.add_argument("--difficulty", type=str, default="Thin Margins")
+    parser.add_argument("--difficulty", type=str, default="Mark Up")
     parser.add_argument("--n-trials", type=int, default=10)
     parser.add_argument("--timesteps", type=int, default=30_000)
     parser.add_argument("--n-envs", type=int, default=4)

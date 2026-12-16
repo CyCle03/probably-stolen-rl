@@ -6,7 +6,7 @@ from env.probably_stolen_env import ProbablyStolenEnv
 
 
 def test_random_1000_episodes_speed_and_safety():
-    env = ProbablyStolenEnv(difficulty="Thin Margins", specialization="rat_wrangler", perks=["short_sleeper", "savings"], seed=42)
+    env = ProbablyStolenEnv(difficulty="Mark Up", specialization="rat_wrangler", perks=["short_sleeper", "savings"], seed=42)
     rng = np.random.default_rng(42)
 
     t0 = time.perf_counter()
@@ -43,7 +43,7 @@ def test_random_1000_episodes_speed_and_safety():
 
 
 def test_all_difficulties_and_specializations():
-    for diff in ["Mark Up", "Thin Margins", "Red Ink"]:
+    for diff in ["Price Gouge", "Mark Up", "Thin Margins", "Red Ink"]:
         for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist", "hydroponic_farmer", "aquafarmer"]:
             env = ProbablyStolenEnv(difficulty=diff, specialization=spec, perks=["vigilant", "diplomatic"], seed=1)
             obs, info = env.reset()
@@ -53,7 +53,7 @@ def test_all_difficulties_and_specializations():
 
 
 def test_buyout_cash_and_mortgage_mechanics():
-    env = ProbablyStolenEnv(difficulty="Thin Margins", specialization="apprentice", seed=7)
+    env = ProbablyStolenEnv(difficulty="Mark Up", specialization="apprentice", seed=7)
     env.reset(seed=7)
     # Force Sunday on day 7 with enough cash for cash buyout
     env.day = 7

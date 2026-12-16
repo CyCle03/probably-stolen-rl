@@ -388,7 +388,7 @@ def main():
     parser = argparse.ArgumentParser(description="Deep value analysis for Probably Stolen RL simulations")
     parser.add_argument("--results-csv", type=str, default="models/build_search_results.csv")
     parser.add_argument("--episodes-per-build", type=int, default=200)
-    parser.add_argument("--difficulty", type=str, default="Thin Margins")
+    parser.add_argument("--difficulty", type=str, default="Mark Up")
     parser.add_argument("--data-dir", type=str, default="data")
     parser.add_argument("--output-dir", type=str, default="evaluate/output")
     args = parser.parse_args()

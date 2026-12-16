@@ -56,32 +56,57 @@
     "mortgage_total_weeks": 12
   },
   "difficulties": {
-    "Mark Up": {
-      "base_weekly_rent": 150.0,
-      "weekly_rent_growth": 40.0,
+    "Price Gouge": {
+      "base_weekly_rent": 200.0,
+      "weekly_rent_growth_pct": 0.025,
       "daily_upkeep": 0.0,
-      "wholesale_price_mult": 0.90,
+      "wholesale_price_mult": 1.00,
+      "retail_price_mult": 1.20,
+      "buyout_base_price": 12000.0,
+      "network_upgrade_cost_mult": 1.00,
+      "reputation_gain_mult": 1.50,
+      "reputation_loss_mult": 0.50,
+      "suspicion_gain_mult": 1.00,
+      "customer_demand_mult": 1.00
+    },
+    "Mark Up": {
+      "base_weekly_rent": 200.0,
+      "weekly_rent_growth_pct": 0.05,
+      "daily_upkeep": 0.0,
+      "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.15,
-      "suspicion_gain_mult": 0.85,
-      "customer_demand_mult": 1.05
+      "buyout_base_price": 12000.0,
+      "network_upgrade_cost_mult": 1.00,
+      "reputation_gain_mult": 1.00,
+      "reputation_loss_mult": 1.00,
+      "suspicion_gain_mult": 1.45,
+      "customer_demand_mult": 0.68
     },
     "Thin Margins": {
       "base_weekly_rent": 200.0,
-      "weekly_rent_growth": 50.0,
+      "weekly_rent_growth_pct": 0.10,
       "daily_upkeep": 0.0,
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.00,
+      "buyout_base_price": 24000.0,
+      "network_upgrade_cost_mult": 1.50,
+      "reputation_gain_mult": 0.75,
+      "reputation_loss_mult": 1.25,
       "suspicion_gain_mult": 1.45,
       "customer_demand_mult": 0.85
     },
     "Red Ink": {
-      "base_weekly_rent": 250.0,
-      "weekly_rent_growth": 65.0,
+      "base_weekly_rent": 200.0,
+      "weekly_rent_growth_pct": 0.10,
       "daily_upkeep": 0.0,
-      "wholesale_price_mult": 1.12,
-      "retail_price_mult": 0.90,
-      "suspicion_gain_mult": 1.55,
-      "customer_demand_mult": 0.85
+      "wholesale_price_mult": 1.00,
+      "retail_price_mult": 1.00,
+      "buyout_base_price": 36000.0,
+      "network_upgrade_cost_mult": 2.00,
+      "reputation_gain_mult": 0.50,
+      "reputation_loss_mult": 2.00,
+      "suspicion_gain_mult": 1.60,
+      "customer_demand_mult": 0.80
     }
   },
   "equipment": [

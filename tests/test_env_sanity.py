@@ -75,7 +75,7 @@ def _heuristic_action(env: ProbablyStolenEnv) -> int:
 
 
 def test_1_asset_conservation_and_4_obs_mask_integrity():
-    env = ProbablyStolenEnv(difficulty="Thin Margins", specialization="apprentice", perks=["savings"], max_days=100)
+    env = ProbablyStolenEnv(difficulty="Mark Up", specialization="apprentice", perks=["savings"], max_days=100)
     rng = np.random.default_rng(123)
 
     for ep in range(500):
@@ -107,7 +107,7 @@ def test_1_asset_conservation_and_4_obs_mask_integrity():
 
 
 def test_2_random_baseline_realism():
-    env = ProbablyStolenEnv(difficulty="Thin Margins", specialization="rat_wrangler", max_days=100)
+    env = ProbablyStolenEnv(difficulty="Mark Up", specialization="rat_wrangler", max_days=100)
     rng = np.random.default_rng(42)
 
     days = []
@@ -134,7 +134,7 @@ def test_2_random_baseline_realism():
 
 def test_3_heuristic_bot_benchmark():
     env = ProbablyStolenEnv(
-        difficulty="Thin Margins",
+        difficulty="Mark Up",
         specialization="apprentice",
         perks=["short_sleeper", "thrifty_tenant"],
         max_days=100,

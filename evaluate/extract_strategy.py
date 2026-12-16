@@ -84,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description="Extract day-by-day strategy from trained MaskablePPO model")
     parser.add_argument("--build-json", type=str, default=None, help="Path to best_build.json from optimize_build.py")
     parser.add_argument("--model", type=str, default=None)
-    parser.add_argument("--difficulty", type=str, default="Thin Margins")
+    parser.add_argument("--difficulty", type=str, default="Mark Up")
     parser.add_argument("--specialization", type=str, default="rat_wrangler")
     parser.add_argument("--perks", type=str, default="")
     parser.add_argument("--data-dir", type=str, default="data")
