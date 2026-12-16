@@ -88,6 +88,7 @@
       "starting_equipment": ["hidden_stash"],
       "starting_reputation": {
         "Security": -30.0,
+        "Black Market": 30.0,
         "Lower Levels": 10.0,
         "Revolution": 15.0
       },

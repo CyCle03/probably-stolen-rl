@@ -148,6 +148,7 @@ class ProbablyStolenEnv(gym.Env):
         self.base_starting_cash = float(cfg.get("base_starting_cash", 600.0))
         self.base_storage_capacity = float(cfg.get("base_storage_capacity", 80.0))
         self.stash_storage_bonus = float(cfg.get("stash_storage_bonus", 40.0))
+        self.stolen_heat_decay = float(cfg.get("stolen_heat_decay_per_night", 18.0))
         self.events: List[Dict[str, Any]] = list(events_doc.get("events", []))
 
         npcs_path = os.path.join(self.data_dir, "npcs.json")
@@ -599,8 +600,16 @@ class ProbablyStolenEnv(gym.Env):
             if iid in self.item_index:
                 base_sum += float(self.items[self.item_index[iid]].get("base_wholesale_price", 50.0))
         if self.day % 7 == 1 and self.jackson_level >= int(self.jackson_cfg.get("max_level", 2)):
-            return base_sum * float(self.jackson_cfg.get("monday_price_mult", 1.50))
-        return base_sum * float(self.jackson_cfg.get("sunday_discount", 0.85))
+            cost = base_sum * float(self.jackson_cfg.get("monday_price_mult", 1.50))
+        else:
+            cost = base_sum * float(self.jackson_cfg.get("sunday_discount", 0.85))
+        if self._rep("Lower Levels") >= 100.0:  # LL_PILLAR_DISCOUNT
+            cost *= 0.85
+        return cost
+
+    def _rep(self, faction: str) -> float:
+        idx = self.faction_index.get(faction)
+        return float(self.reputation[idx]) if idx is not None else 0.0
 
     def _obs(self) -> np.ndarray:
         obs = np.zeros(self.obs_size, dtype=np.float32)
@@ -641,7 +650,7 @@ class ProbablyStolenEnv(gym.Env):
         obs[31] = min(1.0, max(0.0, self.gun_permit_level / 3.0))
 
         for fi in range(self.n_factions):
-            obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 100.0) / 200.0, 0.0, 1.0))
+            obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 200.0) / 400.0, 0.0, 1.0))
 
         cap = max(1.0, self._storage_capacity())
         for i in range(self.n_items):
@@ -711,8 +720,10 @@ class ProbablyStolenEnv(gym.Env):
                     if self.cash + 1e-9 >= float(self.equipment_costs[ei]):
                         mask[self.ACTION_BUY_EQUIP_START + ei] = True
                 if self.day >= int(self.joe_cfg.get("protection_unlock_day", 4)):
-                    mask[self.ACTION_JOE_TOGGLE_PROTECTION] = True
+                    if self._rep("Black Market") > -60.0 or self.joe_protection_active:
+                        mask[self.ACTION_JOE_TOGGLE_PROTECTION] = True
                 if self.day >= int(self.joe_cfg.get("network_unlock_day", 7)):
+                    pillar_mult = 0.85 if self._rep("Lower Levels") >= 100.0 else 1.0
                     for si, srv in enumerate(self.joe_services):
                         req_eq = srv.get("requires_equipment")
                         if req_eq and not self._has_equip(req_eq):
@@ -723,7 +734,7 @@ class ProbablyStolenEnv(gym.Env):
                         if min_sec is not None and "Security" in self.faction_index:
                             if self.reputation[self.faction_index["Security"]] + 1e-9 < float(min_sec):
                                 continue
-                        net_mult = float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0))
+                        net_mult = float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult
                         if (
                             self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0)) * net_mult
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
@@ -891,7 +902,8 @@ class ProbablyStolenEnv(gym.Env):
         elif self.ACTION_JOE_SERVICE_START <= action < self.ACTION_JOE_SERVICE_END:
             si = action - self.ACTION_JOE_SERVICE_START
             srv = self.joe_services[si]
-            cost_cash = float(srv.get("cost_cash", 0.0)) * float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0))
+            pillar_mult = 0.85 if self._rep("Lower Levels") >= 100.0 else 1.0
+            cost_cash = float(srv.get("cost_cash", 0.0)) * float(self.diff_cfg.get("network_upgrade_cost_mult", 1.0)) * pillar_mult
             cost_favor = float(srv.get("cost_favor", 0.0))
             if (
                 self.day >= int(self.joe_cfg.get("network_unlock_day", 7))
@@ -994,8 +1006,16 @@ class ProbablyStolenEnv(gym.Env):
             equip_retail *= 1.10
         if self.jackson_level > 0:
             equip_retail *= 1.0 + self.jackson_level * float(self.jackson_cfg.get("investment_retail_bonus_per_level", 0.06))
+        # StoreReputationPerk retail/budget bonuses
+        if self._rep("Security") >= 80.0:
+            equip_retail *= 1.25  # SEC_RELIABLE_VENDOR
+        if self._rep("Upper Levels") >= 100.0:
+            equip_retail *= 1.25  # UL_TOP_REVIEW
+        elif self._rep("Upper Levels") >= 20.0:
+            equip_retail *= 1.10  # UL_TIPS
+        rep_demand_bonus = 1.0 if self._rep("Lower Levels") >= 20.0 else 0.0
         high_value_buyer = self._display_value() >= self.display_high_value_threshold
-        attract_mult = 1.0 + self._attractiveness_tier() * self.attractiveness_demand_per_tier
+        attract_mult = 1.0 + self._attractiveness_tier() * self.attractiveness_demand_per_tier + rep_demand_bonus * 0.15
         equip_demand_bonus = self._equip_effect("daily_demand_bonus", default=0.0, multiplicative=False)
         water_retail = self._equip_effect("water_retail_mult", default=1.0, multiplicative=True)
 
@@ -1324,8 +1344,8 @@ class ProbablyStolenEnv(gym.Env):
         if sec_rep != 0.0:
             self._apply_rep("Security", sec_rep)
 
-        # Heat decay & spoilage
-        heat_decay = 2.0 + self._equip_effect("heat_decay_bonus", default=0.0)
+        # Heat decay (18/night per wiki) & spoilage
+        heat_decay = self.stolen_heat_decay + self._equip_effect("heat_decay_bonus", default=0.0)
         self.item_heat = np.maximum(0.0, self.item_heat - heat_decay)
         spoil_red = min(0.9, self._equip_effect("spoilage_reduction", default=0.0))
         for i, item in enumerate(self.items):
@@ -1339,21 +1359,29 @@ class ProbablyStolenEnv(gym.Env):
                 self.item_qty[i] *= max(0.0, 1.0 - spoil)
                 self.item_quality[i] = max(0.2, self.item_quality[i] - spoil * 0.5)
 
-        # Joe Wild nightly protection & burglary roll
+        # Joe Wild nightly protection/insurance (totalWealth / 400 + 3) & burglary roll
         prot_unlock = int(self.joe_cfg.get("protection_unlock_day", 4))
+        if self._rep("Black Market") <= -60.0:
+            self.joe_protection_active = False  # BM_UNINSURABLE
         if self.joe_protection_active and self.day >= prot_unlock:
-            fee = float(self.joe_cfg.get("protection_base_cost", 35.0)) + float(
-                self.joe_cfg.get("protection_wealth_rate", 0.008)
-            ) * max(0.0, self.cash)
+            ins_mult = float(self.diff_cfg.get("insurance_mult", 1.0))
+            if self._rep("Lower Levels") <= -60.0:
+                ins_mult *= 2.0  # LL_TARGET
+            fee = (self._net_worth() / 400.0 + 3.0) * ins_mult
             if self.cash + 1e-9 >= fee:
                 self.cash -= fee
                 self.last_step_accounting["expenses"] += fee
-                self.wild_favor += float(self.joe_cfg.get("favor_per_protected_night", 1.0))
+                payback = float(self.diff_cfg.get("wild_favor_payback", 0.50))
+                self.wild_favor += max(1.0, fee * payback * 0.05)
             else:
                 self.joe_protection_active = False
 
         if self.day >= prot_unlock and not self._has_burglary_immunity():
             burg_prob = float(self.joe_cfg.get("burglary_base_prob", 0.14))
+            if self._rep("Security") >= 40.0:
+                burg_prob *= 0.84  # SEC_PROTECTION
+            if self._rep("Lower Levels") <= -60.0:
+                burg_prob *= 1.33  # LL_TARGET
             mit = float(self.joe_cfg.get("burglary_protection_mitigation", 0.85))
             if self._np_random.random() < burg_prob:
                 if self.joe_protection_active and self._np_random.random() < mit:
@@ -1382,11 +1410,12 @@ class ProbablyStolenEnv(gym.Env):
         elif self._has_equip("hidden_stash"):
             self.chem_grade_idx = max(self.chem_grade_idx, 4)  # Near Pharma
 
-        # Security Investigation Progress (decays naturally below 80; Security rep 100 halts routine inspections)
-        sec_rep_val = self.reputation[self.faction_index["Security"]] if "Security" in self.faction_index else 0.0
+        # Security Investigation Progress (decays -20/day below 80; Tight Lips 0.5x; Security rep 100 halts)
+        sec_rep_val = self._rep("Security")
+        tight_lips = 0.5 if self._rep("Lower Levels") >= 80.0 else 1.0
         if sec_rep_val < 100.0:
             if self.suspicion >= 40.0:
-                self.investigation_progress = min(100.0, self.investigation_progress + (self.suspicion - 35.0) * 0.25)
+                self.investigation_progress = min(100.0, self.investigation_progress + (self.suspicion - 35.0) * 0.25 * tight_lips)
             elif self.investigation_progress < float(self.investigation_cfg.get("decay_threshold", 80.0)):
                 decay = float(self.investigation_cfg.get("nightly_decay", 4.0))
                 self.investigation_progress = max(0.0, self.investigation_progress - decay)
@@ -1502,7 +1531,7 @@ class ProbablyStolenEnv(gym.Env):
             adj = delta * float(self.mods["reputation_gain_mult"]) * float(self.diff_cfg.get("reputation_gain_mult", 1.0))
         else:
             adj = delta * float(self.mods["reputation_loss_mult"]) * float(self.diff_cfg.get("reputation_loss_mult", 1.0))
-        self.reputation[idx] = float(np.clip(self.reputation[idx] + adj, -100.0, 100.0))
+        self.reputation[idx] = float(np.clip(self.reputation[idx] + adj, -200.0, 200.0))
 
     def _phase_check_termination(self) -> float:
         if self.suspicion >= 100.0:
@@ -1533,10 +1562,11 @@ class ProbablyStolenEnv(gym.Env):
                 self.terminated = True
                 self.termination_reason = "arrested_investigation"
                 return -1000.0
-        if np.any(self.reputation <= -100.0):
-            self.terminated = True
-            self.termination_reason = "faction_hostile"
-            return -1000.0
+        for fac in ("Security", "Lower Levels", "Revolution"):
+            if fac in self.faction_index and self.reputation[self.faction_index[fac]] <= -100.0:
+                self.terminated = True
+                self.termination_reason = "faction_hostile"
+                return -1000.0
         return 0.0
 
     def render(self) -> None:

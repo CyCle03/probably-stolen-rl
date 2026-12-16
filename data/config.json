@@ -2,6 +2,7 @@
   "base_starting_cash": 600.0,
   "base_storage_capacity": 80.0,
   "stash_storage_bonus": 40.0,
+  "stolen_heat_decay_per_night": 18.0,
   "investigation": {
     "decay_threshold": 80.0,
     "nightly_decay": 20.0,
@@ -27,7 +28,7 @@
     "fish_min_weight": 0.5,
     "fish_max_weight": 2.6
   },
-  "factions": ["Security", "Lower Levels", "Revolution"],
+  "factions": ["Security", "Lower Levels", "Upper Levels", "Black Market", "Revolution"],
   "display_high_value_threshold": 350.0,
   "high_value_buyer_price_mult": 1.25,
   "attractiveness_demand_per_tier": 0.05,
@@ -66,7 +67,14 @@
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.20,
       "buyout_base_price": 12000.0,
+      "buyout_daily_increase": 25.0,
+      "buyout_cap_bonus": 3000.0,
+      "mortgage_down_payment": 2500.0,
+      "mortgage_weekly_payment": 1233.0,
+      "mortgage_total_weeks": 8,
       "network_upgrade_cost_mult": 1.00,
+      "wild_favor_payback": 0.75,
+      "insurance_mult": 1.00,
       "reputation_gain_mult": 1.50,
       "reputation_loss_mult": 0.50,
       "suspicion_gain_mult": 1.00,
@@ -79,11 +87,18 @@
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.15,
       "buyout_base_price": 12000.0,
+      "buyout_daily_increase": 50.0,
+      "buyout_cap_bonus": 5000.0,
+      "mortgage_down_payment": 2000.0,
+      "mortgage_weekly_payment": 930.0,
+      "mortgage_total_weeks": 12,
       "network_upgrade_cost_mult": 1.00,
+      "wild_favor_payback": 0.50,
+      "insurance_mult": 1.00,
       "reputation_gain_mult": 1.00,
       "reputation_loss_mult": 1.00,
       "suspicion_gain_mult": 1.45,
-      "customer_demand_mult": 0.58
+      "customer_demand_mult": 0.45
     },
     "Thin Margins": {
       "base_weekly_rent": 200.0,
@@ -92,11 +107,18 @@
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.00,
       "buyout_base_price": 24000.0,
+      "buyout_daily_increase": 50.0,
+      "buyout_cap_bonus": 10000.0,
+      "mortgage_down_payment": 3000.0,
+      "mortgage_weekly_payment": 1615.0,
+      "mortgage_total_weeks": 16,
       "network_upgrade_cost_mult": 1.50,
+      "wild_favor_payback": 0.25,
+      "insurance_mult": 2.00,
       "reputation_gain_mult": 0.75,
       "reputation_loss_mult": 1.25,
       "suspicion_gain_mult": 1.45,
-      "customer_demand_mult": 0.85
+      "customer_demand_mult": 0.55
     },
     "Red Ink": {
       "base_weekly_rent": 200.0,
@@ -105,11 +127,18 @@
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.00,
       "buyout_base_price": 36000.0,
+      "buyout_daily_increase": 100.0,
+      "buyout_cap_bonus": 20000.0,
+      "mortgage_down_payment": 7000.0,
+      "mortgage_weekly_payment": 2370.0,
+      "mortgage_total_weeks": 16,
       "network_upgrade_cost_mult": 2.00,
+      "wild_favor_payback": 0.15,
+      "insurance_mult": 3.00,
       "reputation_gain_mult": 0.50,
       "reputation_loss_mult": 2.00,
       "suspicion_gain_mult": 1.60,
-      "customer_demand_mult": 0.80
+      "customer_demand_mult": 0.50
     }
   },
   "equipment": [
