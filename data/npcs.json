@@ -1,0 +1,138 @@
+{
+  "joe_wild": {
+    "protection_unlock_day": 4,
+    "network_unlock_day": 7,
+    "protection_base_cost": 35.0,
+    "protection_wealth_rate": 0.008,
+    "burglary_base_prob": 0.14,
+    "burglary_protection_mitigation": 0.85,
+    "favor_per_protected_night": 1.0,
+    "services": [
+      {
+        "id": "wild_fixer",
+        "name": "Wild's Fixer (Evidence Scrub)",
+        "cost_cash": 150.0,
+        "cost_favor": 2.0,
+        "effects": {
+          "suspicion_reduction": 25.0,
+          "heat_reduction": 15.0
+        }
+      },
+      {
+        "id": "buy_referral",
+        "name": "Buy Referral Service",
+        "cost_cash": 220.0,
+        "cost_favor": 3.0,
+        "effects": {
+          "wholesale_discount_bonus": 0.06,
+          "duration_days": 7
+        }
+      },
+      {
+        "id": "sell_referral",
+        "name": "Sell Referral Service",
+        "cost_cash": 220.0,
+        "cost_favor": 3.0,
+        "effects": {
+          "retail_price_bonus": 0.10,
+          "duration_days": 7
+        }
+      },
+      {
+        "id": "hypertech_smuggler",
+        "name": "Hypertech Smuggler Drop",
+        "cost_cash": 300.0,
+        "cost_favor": 4.0,
+        "effects": {
+          "grant_items": {
+            "black_market_tech": 3,
+            "contraband_meds": 2
+          }
+        }
+      }
+    ]
+  },
+  "wanted_npcs": [
+    {
+      "id": "lou",
+      "name": "Lou",
+      "bounty": 1500.0,
+      "faction": "Revolution",
+      "rep_penalty": -18.0,
+      "security_rep_gain": 12.0,
+      "visit_prob": 0.03
+    },
+    {
+      "id": "the_butcher",
+      "name": "The Butcher",
+      "bounty": 450.0,
+      "faction": "Lower Levels",
+      "rep_penalty": -12.0,
+      "security_rep_gain": 8.0,
+      "visit_prob": 0.05
+    },
+    {
+      "id": "li_bei_wen",
+      "name": "Li Bei Wen",
+      "bounty": 400.0,
+      "faction": "Security",
+      "rep_penalty": -6.0,
+      "security_rep_gain": 8.0,
+      "visit_prob": 0.04
+    },
+    {
+      "id": "james_bailey",
+      "name": "James Bailey",
+      "bounty": 300.0,
+      "faction": "Lower Levels",
+      "rep_penalty": -8.0,
+      "security_rep_gain": 6.0,
+      "visit_prob": 0.05
+    },
+    {
+      "id": "odin_haraldsson",
+      "name": "Odin Haraldsson",
+      "bounty": 300.0,
+      "faction": "Revolution",
+      "rep_penalty": -8.0,
+      "security_rep_gain": 6.0,
+      "visit_prob": 0.05
+    },
+    {
+      "id": "leroy",
+      "name": "Leroy (Fake Security)",
+      "bounty": 300.0,
+      "faction": "None",
+      "rep_penalty": 0.0,
+      "security_rep_gain": 10.0,
+      "visit_prob": 0.06
+    },
+    {
+      "id": "john_smith",
+      "name": "John Smith",
+      "bounty": 125.0,
+      "faction": "Lower Levels",
+      "rep_penalty": -4.0,
+      "security_rep_gain": 4.0,
+      "visit_prob": 0.07
+    },
+    {
+      "id": "juan",
+      "name": "Juan",
+      "bounty": 125.0,
+      "faction": "Lower Levels",
+      "rep_penalty": -4.0,
+      "security_rep_gain": 4.0,
+      "visit_prob": 0.07
+    },
+    {
+      "id": "arthur_lafleur",
+      "name": "Arthur Lafleur",
+      "bounty": 100.0,
+      "faction": "Revolution",
+      "rep_penalty": -5.0,
+      "security_rep_gain": 4.0,
+      "visit_prob": 0.07
+    }
+  ]
+}

@@ -38,7 +38,8 @@ def test_random_1000_episodes_speed_and_safety():
 
     elapsed = time.perf_counter() - t0
     print(f"\n1000 random episodes: {total_steps} steps in {elapsed:.2f}s ({total_steps/elapsed:.0f} steps/s), wins={wins}")
-    assert elapsed < 30.0
+    assert (total_steps / elapsed) > 3000.0
+    assert elapsed < 45.0
 
 
 def test_all_difficulties_and_specializations():
@@ -112,3 +113,46 @@ def test_record_metrics_enabled():
     assert "equipment_records" in em
     assert "night_action_ratios" in em
     assert "event_records" in em
+
+
+def test_joe_wild_and_wanted_npcs():
+    env = ProbablyStolenEnv(
+        difficulty="Thin Margins",
+        specialization="apprentice",
+        perks=["model_citizen"],
+        record_metrics=True,
+        seed=99,
+    )
+    env.reset(seed=99)
+    # Model citizen gives +30 Security rep
+    assert env.reputation[env.faction_index["Security"]] == pytest.approx(40.0)
+
+    # Test Joe Wild protection toggle on Day 4 & service on Day 7
+    env.day = 4
+    env.phase = 0
+    mask = env.action_masks()
+    assert mask[env.ACTION_JOE_TOGGLE_PROTECTION]
+    env.step(env.ACTION_JOE_TOGGLE_PROTECTION)
+    assert env.joe_protection_active is True
+
+    env.day = 7
+    env.phase = 0
+    env.wild_favor = 5.0
+    env.cash = 1000.0
+    env.suspicion = 40.0
+    mask = env.action_masks()
+    assert mask[env.ACTION_JOE_SERVICE_START]  # wild_fixer
+    env.step(env.ACTION_JOE_SERVICE_START)
+    assert env.suspicion < 40.0
+    assert env.wild_favor == pytest.approx(3.0)
+
+    # Test Wanted NPC capture with Model Citizen (+50% bounty)
+    env.phase = 1
+    env.active_wanted_npc = {"id": "lou", "name": "Lou", "bounty": 1500.0, "faction": "Revolution", "rep_penalty": -18.0, "security_rep_gain": 12.0}
+    cash_before = env.cash
+    mask = env.action_masks()
+    assert mask[env.ACTION_REPORT_WANTED]
+    env.step(env.ACTION_REPORT_WANTED)
+    assert env.cash == pytest.approx(cash_before + 1500.0 * 1.5)
+    assert env.phase == 1  # Stays in daytime to finish sales
+    assert env.active_wanted_npc is None

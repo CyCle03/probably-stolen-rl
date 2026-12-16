@@ -67,6 +67,24 @@
       "effects": {
         "rent_discount": 0.12
       }
+    },
+    {
+      "id": "model_citizen",
+      "name": "Model Citizen",
+      "description": "Starts with +30 Security reputation and earns +50% bounty rewards when reporting Wanted NPCs.",
+      "effects": {
+        "starting_security_rep": 30.0,
+        "wanted_bounty_mult": 1.50
+      }
+    },
+    {
+      "id": "known_snitch",
+      "name": "Known Snitch",
+      "description": "Wanted poster NPCs avoid your shop, letting you focus on pure trade without bounty distractions.",
+      "effects": {
+        "disable_wanted_npcs": 1.0,
+        "starting_cash_bonus": 100.0
+      }
     }
   ]
 }

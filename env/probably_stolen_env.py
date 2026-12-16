@@ -147,6 +147,13 @@ class ProbablyStolenEnv(gym.Env):
         self.base_starting_cash = float(cfg.get("base_starting_cash", 600.0))
         self.events: List[Dict[str, Any]] = list(events_doc.get("events", []))
 
+        npcs_path = os.path.join(self.data_dir, "npcs.json")
+        npcs_doc = _load_json(npcs_path) if os.path.exists(npcs_path) else {}
+        self.joe_cfg: Dict[str, Any] = dict(npcs_doc.get("joe_wild", {}))
+        self.joe_services: List[Dict[str, Any]] = list(self.joe_cfg.get("services", []))
+        self.n_joe_services = len(self.joe_services)
+        self.wanted_npcs: List[Dict[str, Any]] = list(npcs_doc.get("wanted_npcs", []))
+
     def _aggregate_modifiers(self) -> Dict[str, float]:
         mods: Dict[str, float] = {
             "scavenge_yield_mult": 1.0,
@@ -164,6 +171,9 @@ class ProbablyStolenEnv(gym.Env):
             "reputation_gain_mult": 1.0,
             "reputation_loss_mult": 1.0,
             "rent_discount": 0.0,
+            "starting_security_rep": 0.0,
+            "wanted_bounty_mult": 1.0,
+            "disable_wanted_npcs": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -174,6 +184,7 @@ class ProbablyStolenEnv(gym.Env):
             "night_yield_mult",
             "reputation_gain_mult",
             "reputation_loss_mult",
+            "wanted_bounty_mult",
         }
         sources = [self.specialization.get("passive_bonuses", {})] + [
             p.get("effects", {}) for p in self.selected_perks
@@ -199,12 +210,16 @@ class ProbablyStolenEnv(gym.Env):
             layout.append(("BUY_ITEM", it["id"]))
         for eq in self.equipment:
             layout.append(("BUY_EQUIP", eq["id"]))
+        layout.append(("JOE_TOGGLE_PROTECTION", ""))
+        for srv in self.joe_services:
+            layout.append(("JOE_SERVICE", srv["id"]))
         layout.append(("PROCEED_TO_DAY", ""))
 
         layout.append(("SELL_LOW_MARGIN", ""))
         layout.append(("SELL_NORMAL_MARGIN", ""))
         layout.append(("SELL_HIGH_MARGIN", ""))
         layout.append(("BULK_SELL_BEST", ""))
+        layout.append(("REPORT_WANTED", ""))
 
         layout.append(("NIGHT_SCAVENGE", ""))
         layout.append(("NIGHT_BLACK_MARKET", ""))
@@ -224,14 +239,18 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_BUY_ITEM_END = self.n_items
         self.ACTION_BUY_EQUIP_START = self.ACTION_BUY_ITEM_END
         self.ACTION_BUY_EQUIP_END = self.ACTION_BUY_EQUIP_START + self.n_equip
-        self.ACTION_PROCEED_TO_DAY = self.ACTION_BUY_EQUIP_END
+        self.ACTION_JOE_TOGGLE_PROTECTION = self.ACTION_BUY_EQUIP_END
+        self.ACTION_JOE_SERVICE_START = self.ACTION_JOE_TOGGLE_PROTECTION + 1
+        self.ACTION_JOE_SERVICE_END = self.ACTION_JOE_SERVICE_START + self.n_joe_services
+        self.ACTION_PROCEED_TO_DAY = self.ACTION_JOE_SERVICE_END
 
         self.ACTION_SELL_LOW = self.ACTION_PROCEED_TO_DAY + 1
         self.ACTION_SELL_NORMAL = self.ACTION_SELL_LOW + 1
         self.ACTION_SELL_HIGH = self.ACTION_SELL_LOW + 2
         self.ACTION_BULK_SELL = self.ACTION_SELL_LOW + 3
+        self.ACTION_REPORT_WANTED = self.ACTION_SELL_LOW + 4
 
-        self.ACTION_NIGHT_SCAVENGE = self.ACTION_BULK_SELL + 1
+        self.ACTION_NIGHT_SCAVENGE = self.ACTION_REPORT_WANTED + 1
         self.ACTION_NIGHT_BLACK_MARKET = self.ACTION_NIGHT_SCAVENGE + 1
         self.ACTION_NIGHT_DESTROY_EVIDENCE = self.ACTION_NIGHT_SCAVENGE + 2
         self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 3
@@ -245,8 +264,8 @@ class ProbablyStolenEnv(gym.Env):
         assert self.ACTION_SUNDAY_DEFAULT == self.n_actions - 1
 
     def _build_observation_layout(self) -> None:
-        # 14 scalar features + n_factions + n_items * 4 + n_equip
-        self.obs_scalar_count = 14
+        # 20 scalar features + n_factions + n_items * 4 + n_equip
+        self.obs_scalar_count = 20
         self.obs_rep_start = self.obs_scalar_count
         self.obs_item_start = self.obs_rep_start + self.n_factions
         self.obs_equip_start = self.obs_item_start + self.n_items * 4
@@ -285,6 +304,16 @@ class ProbablyStolenEnv(gym.Env):
         for fac, val in (self.specialization.get("starting_reputation", {}) or {}).items():
             if fac in self.faction_index:
                 self.reputation[self.faction_index[fac]] = float(val)
+        if "Security" in self.faction_index and self.mods["starting_security_rep"] != 0.0:
+            idx = self.faction_index["Security"]
+            self.reputation[idx] = float(np.clip(self.reputation[idx] + self.mods["starting_security_rep"], -100.0, 100.0))
+
+        self.joe_protection_active = False
+        self.wild_favor = 0.0
+        self.buy_referral_days = 0
+        self.sell_referral_days = 0
+        self.captured_wanted: set[str] = set()
+        self.active_wanted_npc: Optional[Dict[str, Any]] = None
 
         self.item_qty = np.zeros(self.n_items, dtype=np.float64)
         self.item_heat = np.zeros(self.n_items, dtype=np.float64)
@@ -346,6 +375,10 @@ class ProbablyStolenEnv(gym.Env):
             "max_suspicion": 0.0,
             "min_reputation": {f: float(self.reputation[i]) for i, f in enumerate(self.factions)},
             "active_event_today": None,
+            "wanted_bounties_earned": 0.0,
+            "wanted_captured_count": 0,
+            "joe_services_used": 0,
+            "burglaries_prevented": 0,
         }
 
     def get_episode_metrics(self) -> Dict[str, Any]:
@@ -379,6 +412,11 @@ class ProbablyStolenEnv(gym.Env):
             "final_day": int(self.day),
             "final_cash": float(self.cash),
             "final_net_worth": float(self._net_worth()),
+            "wanted_bounties_earned": float(m["wanted_bounties_earned"]),
+            "wanted_captured_count": int(m["wanted_captured_count"]),
+            "joe_services_used": int(m["joe_services_used"]),
+            "burglaries_prevented": int(m["burglaries_prevented"]),
+            "wild_favor_final": float(self.wild_favor),
         }
 
     def _has_equip(self, equip_id: str) -> bool:
@@ -423,6 +461,8 @@ class ProbablyStolenEnv(gym.Env):
         base = float(self.items[item_idx].get("base_wholesale_price", 10.0))
         diff_mult = float(self.diff_cfg.get("wholesale_price_mult", 1.0))
         disc = float(self.mods["wholesale_discount"])
+        if self.buy_referral_days > 0:
+            disc = min(0.55, disc + 0.06)
         return base * diff_mult * (1.0 - disc) * float(self.item_market_mult[item_idx])
 
     def _has_water_production(self) -> bool:
@@ -453,6 +493,16 @@ class ProbablyStolenEnv(gym.Env):
         obs[11] = min(1.0, self.mortgage_weeks_paid / max(1, self.mortgage_total_weeks))
         obs[12] = min(1.0, max(0.0, self._sunday_required_payment() / 2500.0))
         obs[13] = min(1.0, max(0.0, self.suspicion / 100.0))
+        obs[14] = min(1.0, max(0.0, self.wild_favor / 20.0))
+        obs[15] = 1.0 if self.joe_protection_active else 0.0
+        obs[16] = min(1.0, max(0.0, self.buy_referral_days / 7.0))
+        obs[17] = min(1.0, max(0.0, self.sell_referral_days / 7.0))
+        obs[18] = 1.0 if self.active_wanted_npc is not None else 0.0
+        obs[19] = (
+            min(1.0, float(self.active_wanted_npc.get("bounty", 0.0)) / 1500.0)
+            if self.active_wanted_npc is not None
+            else 0.0
+        )
 
         for fi in range(self.n_factions):
             obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 100.0) / 200.0, 0.0, 1.0))
@@ -516,6 +566,15 @@ class ProbablyStolenEnv(gym.Env):
                         continue
                     if self.cash + 1e-9 >= float(self.equipment_costs[ei]):
                         mask[self.ACTION_BUY_EQUIP_START + ei] = True
+                if self.day >= int(self.joe_cfg.get("protection_unlock_day", 4)):
+                    mask[self.ACTION_JOE_TOGGLE_PROTECTION] = True
+                if self.day >= int(self.joe_cfg.get("network_unlock_day", 7)):
+                    for si, srv in enumerate(self.joe_services):
+                        if (
+                            self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0))
+                            and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
+                        ):
+                            mask[self.ACTION_JOE_SERVICE_START + si] = True
             mask[self.ACTION_PROCEED_TO_DAY] = True
 
         elif self.phase == PHASE_DAYTIME:
@@ -524,6 +583,8 @@ class ProbablyStolenEnv(gym.Env):
             mask[self.ACTION_SELL_HIGH] = True
             if np.any(self.item_qty > 0.5):
                 mask[self.ACTION_BULK_SELL] = True
+            if self.active_wanted_npc is not None:
+                mask[self.ACTION_REPORT_WANTED] = True
 
         elif self.phase == PHASE_NIGHT:
             mask[self.ACTION_NIGHT_SCAVENGE] = True
@@ -566,8 +627,12 @@ class ProbablyStolenEnv(gym.Env):
         if self.phase == PHASE_MORNING:
             self._step_morning(action)
         elif self.phase == PHASE_DAYTIME:
-            self._step_daytime(action)
-            self.phase = PHASE_NIGHT
+            if action == self.ACTION_REPORT_WANTED and self.active_wanted_npc is not None:
+                self._report_wanted_npc()
+            else:
+                self._step_daytime(action)
+                self.active_wanted_npc = None
+                self.phase = PHASE_NIGHT
         elif self.phase == PHASE_NIGHT:
             self._step_night(action)
             self._end_of_day_update()
@@ -625,9 +690,55 @@ class ProbablyStolenEnv(gym.Env):
                     rec = self._metrics["equipment_records"][eid]
                     rec["purchase_day"] = int(self.day)
                     rec["purchase_cost"] = cost
+        elif action == self.ACTION_JOE_TOGGLE_PROTECTION:
+            if self.day >= int(self.joe_cfg.get("protection_unlock_day", 4)):
+                self.joe_protection_active = not self.joe_protection_active
+        elif self.ACTION_JOE_SERVICE_START <= action < self.ACTION_JOE_SERVICE_END:
+            si = action - self.ACTION_JOE_SERVICE_START
+            srv = self.joe_services[si]
+            cost_cash = float(srv.get("cost_cash", 0.0))
+            cost_favor = float(srv.get("cost_favor", 0.0))
+            if (
+                self.day >= int(self.joe_cfg.get("network_unlock_day", 7))
+                and self.cash + 1e-9 >= cost_cash
+                and self.wild_favor + 1e-9 >= cost_favor
+            ):
+                self.cash -= cost_cash
+                self.wild_favor -= cost_favor
+                eff = srv.get("effects", {}) or {}
+                if "suspicion_reduction" in eff:
+                    self.suspicion = max(0.0, self.suspicion - float(eff["suspicion_reduction"]))
+                if "heat_reduction" in eff:
+                    self.item_heat = np.maximum(0.0, self.item_heat - float(eff["heat_reduction"]))
+                if "wholesale_discount_bonus" in eff:
+                    self.buy_referral_days = max(self.buy_referral_days, int(eff.get("duration_days", 7)))
+                if "retail_price_bonus" in eff:
+                    self.sell_referral_days = max(self.sell_referral_days, int(eff.get("duration_days", 7)))
+                for iid, qty in (eff.get("grant_items", {}) or {}).items():
+                    if iid in self.item_index:
+                        idx = self.item_index[iid]
+                        self.item_qty[idx] += float(qty)
+                if self.record_metrics:
+                    self._metrics["joe_services_used"] += 1
 
         if self.morning_actions_used >= MAX_MORNING_ACTIONS:
             self.phase = PHASE_DAYTIME
+
+    def _report_wanted_npc(self) -> None:
+        npc = self.active_wanted_npc
+        if npc is None:
+            return
+        bounty = float(npc.get("bounty", 0.0)) * float(self.mods["wanted_bounty_mult"])
+        self.cash += bounty
+        self._apply_rep("Security", float(npc.get("security_rep_gain", 5.0)))
+        fac = npc.get("faction", "None")
+        if fac and fac != "None":
+            self._apply_rep(fac, float(npc.get("rep_penalty", -5.0)))
+        self.captured_wanted.add(npc["id"])
+        self.active_wanted_npc = None
+        if self.record_metrics:
+            self._metrics["wanted_bounties_earned"] += bounty
+            self._metrics["wanted_captured_count"] += 1
 
     def _step_daytime(self, action: int) -> None:
         if self.record_metrics:
@@ -651,6 +762,8 @@ class ProbablyStolenEnv(gym.Env):
         diff_retail = float(self.diff_cfg.get("retail_price_mult", 1.0))
         diff_demand = float(self.diff_cfg.get("customer_demand_mult", 1.0))
         equip_retail = self._equip_effect("retail_price_mult", default=1.0, multiplicative=True)
+        if self.sell_referral_days > 0:
+            equip_retail *= 1.10
         equip_demand_bonus = self._equip_effect("daily_demand_bonus", default=0.0, multiplicative=False)
         water_retail = self._equip_effect("water_retail_mult", default=1.0, multiplicative=True)
 
@@ -890,6 +1003,38 @@ class ProbablyStolenEnv(gym.Env):
                 self.item_qty[i] *= max(0.0, 1.0 - spoil)
                 self.item_quality[i] = max(0.2, self.item_quality[i] - spoil * 0.5)
 
+        # Joe Wild nightly protection & burglary roll
+        prot_unlock = int(self.joe_cfg.get("protection_unlock_day", 4))
+        if self.joe_protection_active and self.day >= prot_unlock:
+            fee = float(self.joe_cfg.get("protection_base_cost", 35.0)) + float(
+                self.joe_cfg.get("protection_wealth_rate", 0.008)
+            ) * max(0.0, self.cash)
+            if self.cash + 1e-9 >= fee:
+                self.cash -= fee
+                self.wild_favor += float(self.joe_cfg.get("favor_per_protected_night", 1.0))
+            else:
+                self.joe_protection_active = False
+
+        if self.day >= prot_unlock:
+            burg_prob = float(self.joe_cfg.get("burglary_base_prob", 0.14))
+            mit = float(self.joe_cfg.get("burglary_protection_mitigation", 0.85))
+            if self._np_random.random() < burg_prob:
+                if self.joe_protection_active and self._np_random.random() < mit:
+                    if self.record_metrics:
+                        self._metrics["burglaries_prevented"] += 1
+                else:
+                    cash_loss = min(150.0, self.cash * 0.05)
+                    self.cash = max(0.0, self.cash - cash_loss)
+                    stocked = np.flatnonzero(self.item_qty >= 1.0)
+                    if len(stocked) > 0:
+                        vict = int(self._np_random.choice(stocked))
+                        self.item_qty[vict] *= 0.85
+
+        if self.buy_referral_days > 0:
+            self.buy_referral_days -= 1
+        if self.sell_referral_days > 0:
+            self.sell_referral_days -= 1
+
         if self.record_metrics:
             nw = self._net_worth()
             self._metrics["cash_ratios"].append(float(self.cash) / max(1.0, nw))
@@ -930,6 +1075,17 @@ class ProbablyStolenEnv(gym.Env):
             drift = 0.5 * (1.0 - self.item_market_mult[i])
             shock = float(self._np_random.normal(0.0, vol * 0.45))
             self.item_market_mult[i] = float(np.clip(self.item_market_mult[i] + drift + shock, 0.55, 2.20))
+
+        # Roll Wanted NPC visit
+        self.active_wanted_npc = None
+        if self.mods["disable_wanted_npcs"] < 0.5 and self.wanted_npcs:
+            candidates = [n for n in self.wanted_npcs if n["id"] not in self.captured_wanted]
+            if candidates:
+                self._np_random.shuffle(candidates)
+                for npc in candidates:
+                    if self._np_random.random() < float(npc.get("visit_prob", 0.04)):
+                        self.active_wanted_npc = npc
+                        break
 
         for ev in self.events:
             if self.day < int(ev.get("min_day", 1)):
