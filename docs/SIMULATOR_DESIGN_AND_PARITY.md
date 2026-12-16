@@ -23,6 +23,7 @@
         ▼
 [Phase 2: 야간 행동 (Night)]
   ├─ NIGHT_SCAVENGE (쓰레기장 외출 — Short Sleeper 미보유 시 다음 날 손님 -1명)
+  ├─ NIGHT_JACKSON_VISIT (잭슨 박사 야간 방문 — 6일 차 이후, 월요일은 최대 투자 시 150% 특가 오픈, Short Sleeper 미보유 시 다음 날 손님 -1명)
   └─ NIGHT_REST (가게 내 취침 — 다음 날 손님 감소 없음, 기계·번식·수사 감쇠는 밤사이 자동 처리)
         ▼
 [Stage 4: 야간 이벤트 및 자연 감쇠]

@@ -234,7 +234,6 @@ class ProbablyStolenEnv(gym.Env):
         for srv in self.joe_services:
             layout.append(("JOE_SERVICE", srv["id"]))
         layout.append(("JACKSON_INVEST", ""))
-        layout.append(("JACKSON_BUY_SPECIAL", ""))
         layout.append(("PROCEED_TO_DAY", ""))
 
         layout.append(("SELL_LOW_MARGIN", ""))
@@ -246,6 +245,7 @@ class ProbablyStolenEnv(gym.Env):
         layout.append(("BUTCHER_SURPLUS", ""))
 
         layout.append(("NIGHT_SCAVENGE", ""))
+        layout.append(("NIGHT_JACKSON_VISIT", ""))
         layout.append(("NIGHT_REST", ""))
 
         layout.append(("SUNDAY_PAY_RENT", ""))
@@ -264,8 +264,7 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_JOE_SERVICE_START = self.ACTION_JOE_TOGGLE_PROTECTION + 1
         self.ACTION_JOE_SERVICE_END = self.ACTION_JOE_SERVICE_START + self.n_joe_services
         self.ACTION_JACKSON_INVEST = self.ACTION_JOE_SERVICE_END
-        self.ACTION_JACKSON_BUY_SPECIAL = self.ACTION_JACKSON_INVEST + 1
-        self.ACTION_PROCEED_TO_DAY = self.ACTION_JACKSON_BUY_SPECIAL + 1
+        self.ACTION_PROCEED_TO_DAY = self.ACTION_JACKSON_INVEST + 1
 
         self.ACTION_SELL_LOW = self.ACTION_PROCEED_TO_DAY + 1
         self.ACTION_SELL_NORMAL = self.ACTION_SELL_LOW + 1
@@ -276,7 +275,8 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_BUTCHER_SURPLUS = self.ACTION_SELL_LOW + 6
 
         self.ACTION_NIGHT_SCAVENGE = self.ACTION_BUTCHER_SURPLUS + 1
-        self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 1
+        self.ACTION_NIGHT_JACKSON_VISIT = self.ACTION_NIGHT_SCAVENGE + 1
+        self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 2
 
         self.ACTION_SUNDAY_PAY_RENT = self.ACTION_NIGHT_REST + 1
         self.ACTION_SUNDAY_BUYOUT = self.ACTION_SUNDAY_PAY_RENT + 1
@@ -402,6 +402,7 @@ class ProbablyStolenEnv(gym.Env):
             "event_records": [],
             "night_action_counts": {
                 "NIGHT_SCAVENGE": 0,
+                "NIGHT_JACKSON_VISIT": 0,
                 "NIGHT_REST": 0,
             },
             "margin_action_counts": {
@@ -735,9 +736,6 @@ class ProbablyStolenEnv(gym.Env):
                     icost = float(invest_costs[self.jackson_level])
                     if self.cash + 1e-9 >= icost:
                         mask[self.ACTION_JACKSON_INVEST] = True
-                is_jackson_open = (self.day % 7 == 6) or (self.day % 7 == 1 and self.jackson_level >= max_lvl)
-                if is_jackson_open and self.cash + 1e-9 >= self._jackson_special_cost():
-                    mask[self.ACTION_JACKSON_BUY_SPECIAL] = True
             mask[self.ACTION_PROCEED_TO_DAY] = True
 
         elif self.phase == PHASE_DAYTIME:
@@ -759,6 +757,10 @@ class ProbablyStolenEnv(gym.Env):
 
         elif self.phase == PHASE_NIGHT:
             mask[self.ACTION_NIGHT_SCAVENGE] = True
+            max_lvl = int(self.jackson_cfg.get("max_level", 2))
+            is_jackson_open = (self.day % 7 != 1) or (self.jackson_level >= max_lvl)
+            if self.day >= 6 and is_jackson_open and self.cash + 1e-9 >= self._jackson_special_cost():
+                mask[self.ACTION_NIGHT_JACKSON_VISIT] = True
             mask[self.ACTION_NIGHT_REST] = True
 
         elif self.phase == PHASE_SUNDAY:
@@ -928,16 +930,6 @@ class ProbablyStolenEnv(gym.Env):
                     self.cash -= icost
                     self.last_step_accounting["expenses"] += icost
                     self.jackson_level += 1
-        elif action == self.ACTION_JACKSON_BUY_SPECIAL:
-            cost = self._jackson_special_cost()
-            if self.cash + 1e-9 >= cost:
-                self.cash -= cost
-                self.last_step_accounting["expenses"] += cost
-                for iid in self.jackson_cfg.get("special_items", []) or []:
-                    if iid in self.item_index:
-                        idx = self.item_index[iid]
-                        self.item_qty[idx] += 1.0
-                        self.item_quality[idx] = 1.0
 
         if self.morning_actions_used >= MAX_MORNING_ACTIONS:
             self.phase = PHASE_DAYTIME
@@ -1149,6 +1141,21 @@ class ProbablyStolenEnv(gym.Env):
                     self.item_qty[idx] += qty
                     self.item_quality[idx] = max(0.35, min(0.85, self.item_quality[idx] * 0.85 + 0.05))
                     self.item_heat[idx] = min(100.0, self.item_heat[idx] + float(self.items[idx].get("base_heat", 1.0)) * 0.6)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
+
+        elif action == self.ACTION_NIGHT_JACKSON_VISIT:
+            cost = self._jackson_special_cost()
+            if self.cash + 1e-9 >= cost:
+                self.cash -= cost
+                self.last_step_accounting["expenses"] += cost
+                for iid in self.jackson_cfg.get("special_items", []) or []:
+                    if iid in self.item_index:
+                        idx = self.item_index[iid]
+                        room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                        if room >= 1.0:
+                            self.item_qty[idx] += 1.0
+                            self.item_quality[idx] = 1.0
             if self.mods["no_night_sleep_penalty"] < 0.5:
                 self.next_day_customer_penalty = 1
 

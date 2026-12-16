@@ -180,10 +180,9 @@ def test_advanced_mechanics_jackson_immunity_purity_chem_retired():
     assert sec_env.jackson_level == 2
 
     sec_env.day = 8  # Monday (8 % 7 == 1)
-    sec_env.phase = 0
-    sec_env.morning_actions_used = 0
-    assert sec_env.action_masks()[sec_env.ACTION_JACKSON_BUY_SPECIAL]
-    sec_env.step(sec_env.ACTION_JACKSON_BUY_SPECIAL)
+    sec_env.phase = 2  # Dr. Jackson visit is a Night action
+    assert sec_env.action_masks()[sec_env.ACTION_NIGHT_JACKSON_VISIT]
+    sec_env.step(sec_env.ACTION_NIGHT_JACKSON_VISIT)
 
     # Display value >= 350 & Retired NPC
     assert sec_env._display_value() >= 350.0
