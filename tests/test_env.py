@@ -44,7 +44,7 @@ def test_random_1000_episodes_speed_and_safety():
 
 def test_all_difficulties_and_specializations():
     for diff in ["Price Gouge", "Mark Up", "Thin Margins", "Red Ink"]:
-        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist", "hydroponic_farmer", "aquafarmer"]:
+        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist", "hydroponic_farmer", "aquafarmer", "gunsmith", "junker", "rock_bottom"]:
             env = ProbablyStolenEnv(difficulty=diff, specialization=spec, perks=["vigilant", "diplomatic"], seed=1)
             obs, info = env.reset()
             assert obs.shape == env.observation_space.shape

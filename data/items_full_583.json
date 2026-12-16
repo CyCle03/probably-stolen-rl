@@ -1,0 +1,2531 @@
+{
+  "count": 421,
+  "items": [
+    {
+      "name": ".22 Magazine",
+      "price_text": "15 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": ".22 SR Ammunition",
+      "price_text": "20 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": ".22 SR Ammunition (AP)",
+      "price_text": "26 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": ".22 SR Ammunition (Non-Lethal)",
+      "price_text": "14 Credits",
+      "types": "Ammunition",
+      "legality": "Not contraband"
+    },
+    {
+      "name": ".22 SR Brass Casings",
+      "price_text": "80 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": ".22 SR Projectiles",
+      "price_text": "40 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": ".22 SR Projectiles (AP)",
+      "price_text": "100 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": ".22 SR Projectiles (Non-Lethal)",
+      "price_text": "10 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "1-8x Variable Scope",
+      "price_text": "100 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "1ml Dropper",
+      "price_text": "120 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "3D Printer",
+      "price_text": "350 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "3D Printing Filament",
+      "price_text": "12 Credits",
+      "types": "Material, Basic Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "5ml Dropper",
+      "price_text": "10 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm Ammunition",
+      "price_text": "30 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "10mm Ammunition (AP)",
+      "price_text": "36 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "10mm Ammunition (Non-Lethal)",
+      "price_text": "24 Credits",
+      "types": "Ammunition",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm Brass Casings",
+      "price_text": "110 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm High Capacity SMG Magazine",
+      "price_text": "70 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm Magazine",
+      "price_text": "30 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm Projectiles",
+      "price_text": "80 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm Projectiles (AP)",
+      "price_text": "140 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "10mm Projectiles (Non-Lethal)",
+      "price_text": "20 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm SMG Box Magazine",
+      "price_text": "85 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "10mm SMG Magazine",
+      "price_text": "55 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "12 Gauge Ammunition",
+      "price_text": "40 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "12 Gauge Ammunition (AP)",
+      "price_text": "46 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "12 Gauge Ammunition (Non-Lethal)",
+      "price_text": "34 Credits",
+      "types": "Ammunition",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "12 Gauge Hulls",
+      "price_text": "120 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "12 Gauge Projectiles",
+      "price_text": "80 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "12 Gauge Projectiles (Flechettes)",
+      "price_text": "130 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "12 Gauge Projectiles (Non-Lethal)",
+      "price_text": "30 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "25ml Graduated Cylinder",
+      "price_text": "7 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "25mm Cartridge Case",
+      "price_text": "13 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "25mm Grenade",
+      "price_text": "80 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "25mm Grenade (AP)",
+      "price_text": "100 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "25mm Grenade (High Explosive Airburst)",
+      "price_text": "120 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "25mm Grenade (Less-Than-Lethal)",
+      "price_text": "60 Credits",
+      "types": "Contraband, Ammunition",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "25mm Projectile (AP)",
+      "price_text": "29 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "25mm Projectile (High Explosive Airburst)",
+      "price_text": "43 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "25mm Projectile (High Explosive)",
+      "price_text": "31 Credits",
+      "types": "Contraband, Security Supply",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "25mm Projectile (Less-Than-Lethal)",
+      "price_text": "13 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "50ml Graduated Cylinder",
+      "price_text": "10 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "100ml Graduated Cylinder",
+      "price_text": "15 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Advanced Chemistry Manual",
+      "price_text": "100 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Advanced Precision Tools",
+      "price_text": "300 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Advanced Turbo Booster",
+      "price_text": "300 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Advanced Water Filter",
+      "price_text": "350 Credits",
+      "types": "Household Good, Filter, Water Purification Supply, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "AgeWell",
+      "price_text": "350 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Alarm System",
+      "price_text": "150 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Alarm Transmitter Module",
+      "price_text": "100 Credits",
+      "types": "Alarm Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Ammo Display",
+      "price_text": "70 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Ammo Reloading Press",
+      "price_text": "150 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Animal Fat",
+      "price_text": "40 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "AquaScan",
+      "price_text": "200 Credits",
+      "types": "Household Good, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Attachable Extended Barrel",
+      "price_text": "80 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Augmented Identification Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Auto Butcher",
+      "price_text": "400 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bag of \"Blue Blood\"",
+      "price_text": "250 Credits",
+      "types": "Medical, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Basic Bandage",
+      "price_text": "8 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bei's Premium Vanilla Icecream",
+      "price_text": "40 Credits",
+      "types": "Food, Treat",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bipod",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Birth Control Pill",
+      "price_text": "15 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Blender",
+      "price_text": "200 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Blood Bag",
+      "price_text": "33 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "BloomBerry",
+      "price_text": "14 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bloomberry Seed",
+      "price_text": "40 Credits",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "BloomBerry Wine Fermenting Guide",
+      "price_text": "25 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of 4 In 1 Wash",
+      "price_text": "30 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Acidic Solution",
+      "price_text": "3 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Basic Solution",
+      "price_text": "3 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Lipobond Agent",
+      "price_text": "1 Credit",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of N-Methylol Base",
+      "price_text": "3 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Reducing Agent",
+      "price_text": "3 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Spring Water",
+      "price_text": "325 Credits",
+      "types": "Luxury Item, Water",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Water (Large)",
+      "price_text": "9 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Water (Micro)",
+      "price_text": "3 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Water (Small)",
+      "price_text": "4 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Water (Standard)",
+      "price_text": "5 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Bottle of Water Purification Tablets",
+      "price_text": "1 Credit",
+      "types": "Household Good, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Box Cutter",
+      "price_text": "28 Credits",
+      "types": "Weapon, Melee Weapon, Tool, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Box of PAX Tampons",
+      "price_text": "100 Credits",
+      "types": "Household Good, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Box of REX Condoms",
+      "price_text": "35 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Buckler Stock",
+      "price_text": "35 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Caffeine Pill",
+      "price_text": "10 Credits",
+      "types": "Medical, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Care Package for Eleanor",
+      "price_text": "300 Credits",
+      "types": "Luxury Item, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Cat Chocolate Bar",
+      "price_text": "15 Credits",
+      "types": "Treat, Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Caviar",
+      "price_text": "240 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Chem Finisher",
+      "price_text": "300 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Chemical Equipment Module",
+      "price_text": "250 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Chemical Supplies (Common)",
+      "price_text": "50 Credits",
+      "types": "Chemical Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Chemical Supplies (Restricted)",
+      "price_text": "100 Credits",
+      "types": "Chemical Supply, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Chemist Storage Bay",
+      "price_text": "400 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Chemistry Manual",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Coffee Beans",
+      "price_text": "28 Credits",
+      "types": "Household Good, Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Combat Knife",
+      "price_text": "75 Credits",
+      "types": "Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Combat Machete",
+      "price_text": "185 Credits",
+      "types": "Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Compact Scope",
+      "price_text": "80 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Compacted Junk",
+      "price_text": "3 Credits per Junk inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Compacted Scrap Metal",
+      "price_text": "10 Credits per Scrap Metal inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Compensator",
+      "price_text": "50 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Computer Numerical Control Module",
+      "price_text": "400 Credits",
+      "types": "Printer Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Corrupted Module",
+      "price_text": "45 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Crowbar",
+      "price_text": "75 Credits",
+      "types": "Tool, Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer",
+      "price_text": "350 Credits",
+      "types": "Machine, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer Chip (Command)",
+      "price_text": "350 Credits",
+      "types": "Contraband",
+      "legality": "Critical-Level Contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer Chip (Engineering)",
+      "price_text": "250 Credits",
+      "types": "Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer Chip (Medical)",
+      "price_text": "250 Credits",
+      "types": "Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer Chip (Security)",
+      "price_text": "300 Credits",
+      "types": "Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Cryptographic Desequencer Chip (Service)",
+      "price_text": "200 Credits",
+      "types": "Contraband",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Current Converter",
+      "price_text": "300 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Cybernetic Hand Appraisal Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Decker Heavy SMG",
+      "price_text": "200 Credits",
+      "types": "Contraband, Weapon, Firearm, Low-Tech, Moddable",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Decker Heavy SMG Frame",
+      "price_text": "130 Credits",
+      "types": "Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Deconstructor",
+      "price_text": "1,200 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Disposable Battery",
+      "price_text": "331 Credits",
+      "types": "Energy Cell, Contraband",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Blank)",
+      "price_text": "15 Credits",
+      "types": "Access Card",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Disposable Keycard (Command)",
+      "price_text": "125 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Engineering)",
+      "price_text": "75 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Medical)",
+      "price_text": "75 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Security)",
+      "price_text": "100 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Service)",
+      "price_text": "40 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Disposable Keycard (Supply)",
+      "price_text": "40 Credits",
+      "types": "Contraband, Access Card",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Disposable Turbo Booster",
+      "price_text": "35 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "DNA Manipulator",
+      "price_text": "1,000 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Double Barrel Pistol Grip",
+      "price_text": "25 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Double Barrel Shotgun",
+      "price_text": "100 Credits",
+      "types": "Contraband, Weapon, Firearm, Low-Tech, Moddable",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Double Barrel Stock",
+      "price_text": "25 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Dream Cap",
+      "price_text": "23 Credits",
+      "types": "Chemical Supply, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Dream Cap Neutralizer Hydroponic Module",
+      "price_text": "150 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Dream Cap Nightmare Hydroponic Module",
+      "price_text": "150 Credits",
+      "types": "Hydroponic Module, Contraband, Modules",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Dream Cap Spores",
+      "price_text": "24 Credits",
+      "types": "Contraband, Seed",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Eco Module",
+      "price_text": "100 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Eel Fillet",
+      "price_text": "136 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Efficiency Module",
+      "price_text": "70 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Electronic Parts (Common)",
+      "price_text": "33 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Electronic Parts (Hypertech)",
+      "price_text": "2,500 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Electronic Parts Tray (Common)",
+      "price_text": "33 Credits per part inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Empty Beer Bottle",
+      "price_text": "5 Credits",
+      "types": "Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Energy Cell",
+      "price_text": "110 Credits",
+      "types": "Energy Cell",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Energy Cell (Mk. II)",
+      "price_text": "280 Credits",
+      "types": "Energy Cell",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Energy Drink",
+      "price_text": "18 Credits",
+      "types": "Food, Treat, Beverage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Engineering Foundry Supply Crate",
+      "price_text": "200 Credits",
+      "types": "Supply Crate",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "ETERNAL Rejuvenation Serum",
+      "price_text": "500 Credits",
+      "types": "Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Evaporator",
+      "price_text": "300 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Evaporator Solvent Recovery Module",
+      "price_text": "275 Credits",
+      "types": "Evaporator Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Express Foregrip",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Extended .22 Magazine",
+      "price_text": "35 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Extended 10mm Magazine",
+      "price_text": "50 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Filament Spool",
+      "price_text": "12 Credits per Filament inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Fillerweed",
+      "price_text": "11 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Fillerweed Production Hydroponic Module",
+      "price_text": "115 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Fillerweed Seed",
+      "price_text": "9 Credits",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Fish Fillet",
+      "price_text": "57 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Flashbang Grenade",
+      "price_text": "85 Credits",
+      "types": "Contraband, Weapon, Munition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Flashlight",
+      "price_text": "40 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Flux Smelting Agent (Advanced)",
+      "price_text": "300 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Flux Smelting Agent (Basic)",
+      "price_text": "4 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Food Stamp Identification Handbook",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Foregrip",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Fridge",
+      "price_text": "100 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Furnace",
+      "price_text": "200 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Furnace Module (Blast)",
+      "price_text": "150 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Furnace Module (Junk Processing)",
+      "price_text": "120 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Galaxy Blend",
+      "price_text": "25 Credits",
+      "types": "Food, Processed Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gene Scanner",
+      "price_text": "500 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Genetic Stabilizer Module",
+      "price_text": "500 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Glass Cullet",
+      "price_text": "15 Credits",
+      "types": "Material, Basic Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Glass Shard",
+      "price_text": "2 Credits",
+      "types": "Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Glass Shiv",
+      "price_text": "8 Credits",
+      "types": "Weapon, Melee Weapon, Makeshift, Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Graft Tilapia Roe",
+      "price_text": "60 Credits",
+      "types": "Medical, Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Guardian Stock",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gun Parts",
+      "price_text": "25 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gunpowder",
+      "price_text": "90 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gunsmith Storage Bay",
+      "price_text": "400 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gutter Tilapia Roe",
+      "price_text": "15 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Gutterflow Press",
+      "price_text": "300 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hacked Blank Keycard",
+      "price_text": "400 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hatchet",
+      "price_text": "55 Credits",
+      "types": "Tool, Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Heating Plate",
+      "price_text": "250 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hemingway Color Checker",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hemingway Identification Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hemostatic Bandage",
+      "price_text": "16 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "High Capacity .22 Magazine",
+      "price_text": "25 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "High Capacity 10mm Magazine",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "High Durability Internal Springs",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "HIVEMIND AR Reflex Sight",
+      "price_text": "120 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "HydraTech Micro Water Purifier",
+      "price_text": "325 Credits",
+      "types": "Household Good, Water Purification Supply, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroponic Farming Manual",
+      "price_text": "25 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroponic Nutrient Tablet",
+      "price_text": "5 Credits",
+      "types": "Farming Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroponic Nutrient Tablet Bottle",
+      "price_text": "1 Credit",
+      "types": "Farming Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroponic Smuggler Module",
+      "price_text": "100 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroponic System",
+      "price_text": "300 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroreed Filter",
+      "price_text": "20 Credits",
+      "types": "Household Good, Filter, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroreed Filter Hydroponic Module",
+      "price_text": "105 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hydroreed Seed",
+      "price_text": "20 Credits",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hypertech Module Programmer",
+      "price_text": "18,000 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hypertech Power Cell",
+      "price_text": "2,500 Credits",
+      "types": "Energy Cell",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hypertech Storage Bay",
+      "price_text": "10,000 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Hypertech Turbo Booster",
+      "price_text": "15,000 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Immunivax Assessment Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Immunivax Injector",
+      "price_text": "160 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Improved Internal Springs",
+      "price_text": "20 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Instant Ramen",
+      "price_text": "20 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Ironcraft 10",
+      "price_text": "160 Credits",
+      "types": "Weapon, Firearm, Low-Tech, Moddable, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Ironcraft 10 Frame",
+      "price_text": "100 Credits (125 in New condition)",
+      "types": "Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Jug of Water",
+      "price_text": "15 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Junk",
+      "price_text": "3 Credits",
+      "types": "Material, Basic Material, Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kitchen Knife",
+      "price_text": "45 Credits",
+      "types": "Weapon, Melee Weapon, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kotton Auto Loom Hydroponic Module",
+      "price_text": "200 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kotton Fabric",
+      "price_text": "65 Credits",
+      "types": "Material, Filter",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kotton Fiber",
+      "price_text": "46 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kotton Lining",
+      "price_text": "60 Credits",
+      "types": "Armor",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Kotton Seed",
+      "price_text": "20 Credits",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "L'ESSENCE Pheromone Perfume",
+      "price_text": "200 Credits",
+      "types": "Contraband, Luxury Item",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Lancewell Revolver",
+      "price_text": "240 Credits",
+      "types": "Weapon, Firearm, Midline, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Large Fish Fillet",
+      "price_text": "143 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Laser Sight",
+      "price_text": "50 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Lead Pipe",
+      "price_text": "15 Credits",
+      "types": "Weapon, Melee Weapon, Makeshift, Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Li-Eat Snack Bar",
+      "price_text": "17 Credits",
+      "types": "Treat, Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Liberator 3D Printed Pistol",
+      "price_text": "40 Credits (50 in New condition)",
+      "types": "Weapon, Firearm, Makeshift, Contraband, Moddable",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Liquid Luck",
+      "price_text": "100 Credits",
+      "types": "Water Ration",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Livestock Feed Dispenser",
+      "price_text": "300 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Overclock Module",
+      "price_text": "100 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Oxymore Injector",
+      "price_text": "50 Credits",
+      "types": "Narcotic, Substance, Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Pack of Hemingway Cigarettes",
+      "price_text": "80 Credits",
+      "types": "Substance",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Packet of Nutrifruit Seeds",
+      "price_text": "1 Credit",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Parts Organizer",
+      "price_text": "250 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Peacemaker Heavy SMG",
+      "price_text": "280 Credits",
+      "types": "Contraband, Weapon, Firearm, Midline, Moddable",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Peat",
+      "price_text": "25 Credits",
+      "types": "Food, Processed Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Performance Module",
+      "price_text": "70 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Phagimycin Pill",
+      "price_text": "25 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Phanta Pill",
+      "price_text": "12 Credits",
+      "types": "Medical, Contraband, Narcotic, Substance",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Pilk",
+      "price_text": "16 Credits",
+      "types": "Processed Food, Beverage, Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Pistol Auto Sear",
+      "price_text": "40 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Plant Analyzer",
+      "price_text": "200 Credits",
+      "types": "Farming Supply, Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Plasma Cartridge Appraisal Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Plasma Cutter",
+      "price_text": "80 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Plastic Explosive",
+      "price_text": "250 Credits",
+      "types": "Weapon, Munition, Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Plastic Explosive (Armed)",
+      "price_text": "250 Credits",
+      "types": "Weapon, Munition, Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Positive Trait Filter Module",
+      "price_text": "500 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "PowerBloc",
+      "price_text": "200 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Precision Extraction Module",
+      "price_text": "1,000 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Precision Tools",
+      "price_text": "100 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Primers",
+      "price_text": "50 Credits",
+      "types": "Security Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Processed Cheese",
+      "price_text": "20 Credits",
+      "types": "Food, Processed Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Puice",
+      "price_text": "14 Credits",
+      "types": "Processed Food, Beverage, Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "PulseGuard Stun Gun",
+      "price_text": "250 Credits",
+      "types": "Weapon, Midline",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Quality Module",
+      "price_text": "70 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Rampart Dual-Action Shotgun",
+      "price_text": "310 Credits",
+      "types": "Weapon, Firearm, Midline, Contraband, Moddable",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Raw Meat (Small)",
+      "price_text": "65 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Raw Meat (Standard)",
+      "price_text": "159 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Recharger",
+      "price_text": "150 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Recirculating Aquaculture System",
+      "price_text": "300 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Recycler",
+      "price_text": "225 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Red Dot Sight",
+      "price_text": "60 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Red Imp Beer",
+      "price_text": "18 Credits",
+      "types": "Substance, Alcohol, Beverage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Red Imp Beer Case",
+      "price_text": "1 Credit",
+      "types": "Substance, Alcohol, Beverage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Lottery Ticket",
+      "price_text": "25 Credits",
+      "types": "Lottery",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Lower Levels Lottery Information",
+      "price_text": "1 Credit",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Machine Bay",
+      "price_text": "300 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Machine Bay (Expanded)",
+      "price_text": "1,200 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Makeshift Red Dot Sight",
+      "price_text": "25 Credits",
+      "types": "Gun Mod, Makeshift",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Makeshift Suppressor",
+      "price_text": "15 Credits",
+      "types": "Gun Mod, Makeshift",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Match Grade Barrel",
+      "price_text": "75 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Meal Cap",
+      "price_text": "19 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Meat Cleaver",
+      "price_text": "65 Credits",
+      "types": "Weapon, Melee Weapon, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Medical Bay Supply Crate",
+      "price_text": "200 Credits",
+      "types": "Supply Crate",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Medical Supplies (Common)",
+      "price_text": "40 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Melee Batch Module",
+      "price_text": "250 Credits",
+      "types": "Printer Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Metal Ingot",
+      "price_text": "50 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Metal Ore",
+      "price_text": "15 Credits",
+      "types": "Material, Basic Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Metal Printer Module",
+      "price_text": "300 Credits",
+      "types": "Printer Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Metal Screws",
+      "price_text": "14 Credits",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Metallurgy Manual",
+      "price_text": "25 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Mind Reprogrammer",
+      "price_text": "5,000 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Mini Smuggler's Bay",
+      "price_text": "150 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Mirage Projector",
+      "price_text": "400 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Module Bay Expansion Kit",
+      "price_text": "150 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Module Extractor (Advanced)",
+      "price_text": "350 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Module Extractor (Basic)",
+      "price_text": "100 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Module Programmer",
+      "price_text": "500 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Moisture Farm",
+      "price_text": "350 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Morsel",
+      "price_text": "30 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - A Bao A Qu (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - A Bao A Qu (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - A Bao A Qu (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Afterglow (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Afterglow (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Afterglow (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Dark Matter (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Dark Matter (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Dark Matter (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Datasphere (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Datasphere (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Datasphere (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Deluge (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Deluge (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Deluge (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Golden Lotus (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Golden Lotus (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Golden Lotus (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - High Stakes (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - High Stakes (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - High Stakes (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Junkyard Jockey (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Junkyard Jockey (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Junkyard Jockey (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Long Star River (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Long Star River (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Long Star River (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Perseverance (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Perseverance (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Perseverance (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spaceflight (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spaceflight (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spaceflight (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spellsinger Radio Edition (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spellsinger Radio Edition (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Spellsinger Radio Edition (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Stardust (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Stardust (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - Stardust (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - The Wailing (Corrupted)",
+      "price_text": "35 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - The Wailing (Damaged)",
+      "price_text": "70 Credits",
+      "types": "Art",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Music Cassette - The Wailing (Pristine)",
+      "price_text": "150 Credits",
+      "types": "Art, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Naloxgone Injector",
+      "price_text": "30 Credits",
+      "types": "Narcotic, Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Negative Trait Filter Module",
+      "price_text": "500 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nestfire Compact",
+      "price_text": "120 Credits",
+      "types": "Weapon, Firearm, Low-Tech, Contraband, Moddable",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Nestfire Compact Frame",
+      "price_text": "70 Credits (88 in New condition)",
+      "types": "Contraband",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Neural Core Module (Capped)",
+      "price_text": "250 Credits",
+      "types": "Modules, Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Neural Core Module (Uncapped)",
+      "price_text": "1,500 Credits",
+      "types": "Modules, Contraband",
+      "legality": "Critical-Level Contraband"
+    },
+    {
+      "name": "Night Owl Suppressor",
+      "price_text": "90 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nightingale's Salve",
+      "price_text": "80 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nightmare Cap",
+      "price_text": "26 Credits",
+      "types": "Chemical Supply, Poison, Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Node (Medium)",
+      "price_text": "50 Credits",
+      "types": "Node",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nomore Injector",
+      "price_text": "50 Credits (28 at Cut Product grade)",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nudka",
+      "price_text": "85 Credits",
+      "types": "Alcohol, Substance",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nutrifruit",
+      "price_text": "12 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nutrifruit Hydroponic Module",
+      "price_text": "150 Credits",
+      "types": "Hydroponic Module, Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Nutrifruit Seed",
+      "price_text": "40 Credits",
+      "types": "Seed",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Refinement Module",
+      "price_text": "100 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Repackager",
+      "price_text": "300 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Republic Logo Checker",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Ribwich Appraisal Guide",
+      "price_text": "50 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Roll of Paper Towels",
+      "price_text": "35 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Roll of Toilet Paper",
+      "price_text": "25 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Rubbing Alcohol",
+      "price_text": "35 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Ruined Module",
+      "price_text": "30 Credits",
+      "types": "Modules",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Scav Scanner",
+      "price_text": "250 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Scrap Compactor",
+      "price_text": "250 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Scrap Metal",
+      "price_text": "10 Credits",
+      "types": "Material, Basic Material, Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Scratcher Ticket",
+      "price_text": "20 Credits",
+      "types": "Lottery, Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Screw Box",
+      "price_text": "14 Credits per Metal Screws inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Screwdriver",
+      "price_text": "25 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Sealed Water Ration (Small)",
+      "price_text": "15 Credits",
+      "types": "Water Ration",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Sealed Water Ration (Standard)",
+      "price_text": "30 Credits",
+      "types": "Water Ration",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Security Department Evidence Locker",
+      "price_text": "200 Credits",
+      "types": "Contraband, Supply Crate",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Security Department Supply Crate",
+      "price_text": "200 Credits",
+      "types": "Contraband, Supply Crate",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Self Charging Energy Cell",
+      "price_text": "500 Credits",
+      "types": "Energy Cell",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Sentinel Mk. III.",
+      "price_text": "200 Credits",
+      "types": "Contraband, Moddable, Weapon, Firearm, Midline",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Service Department Supply Crate",
+      "price_text": "175 Credits",
+      "types": "Supply Crate",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Skinning Knife",
+      "price_text": "100 Credits",
+      "types": "Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Small Eel Fillet",
+      "price_text": "68 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Small Fish Fillet",
+      "price_text": "26 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Small Morsel",
+      "price_text": "15 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Smelling Salts",
+      "price_text": "15 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Smoke Grenade",
+      "price_text": "60 Credits",
+      "types": "Contraband, Weapon, Munition",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Smuggler's Bay",
+      "price_text": "250 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Smuggler's Bay (Modified)",
+      "price_text": "400 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Soda",
+      "price_text": "15 Credits",
+      "types": "Food, Treat, Beverage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Stack of Scratcher Tickets (5)",
+      "price_text": "100 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Stinger SMG",
+      "price_text": "170 Credits",
+      "types": "Contraband, Weapon, Firearm, Low-Tech, Moddable",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Stinger SMG Frame",
+      "price_text": "110 Credits",
+      "types": "Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Storage Bay",
+      "price_text": "300 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Storage Bay (Extended)",
+      "price_text": "850 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Storage Bay Expansion Kit",
+      "price_text": "1,063 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Storage Coordinator",
+      "price_text": "400 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Stun Baton",
+      "price_text": "165 Credits",
+      "types": "Melee Weapon, Weapon, Contraband",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Sturgeon Roe",
+      "price_text": "120 Credits",
+      "types": "Food, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Super Yeast",
+      "price_text": "20 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Suppressor",
+      "price_text": "55 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Surgery Toolset",
+      "price_text": "200 Credits",
+      "types": "Medical, Medical Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Synaprest Injector",
+      "price_text": "350 Credits",
+      "types": "Medical, Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "SYNC Neuroactive Perfume",
+      "price_text": "150 Credits",
+      "types": "Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "SYNC Self-Refilling Neuroactive Perfume",
+      "price_text": "1,000 Credits",
+      "types": "Luxury Item",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Synthetic Yeast",
+      "price_text": "8 Credits",
+      "types": "Contraband, Household Good",
+      "legality": "Low-Level Contraband"
+    },
+    {
+      "name": "Tactile Memory Grip Gel",
+      "price_text": "70 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Target Acquisition Device",
+      "price_text": "100 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tazer",
+      "price_text": "100 Credits",
+      "types": "Weapon, Melee Weapon",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tilapia Roe",
+      "price_text": "30 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tilapia Skin Graft",
+      "price_text": "24 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tiny Fish Fillet",
+      "price_text": "13 Credits",
+      "types": "Food",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Toolbox",
+      "price_text": "150 Credits",
+      "types": "Storage",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Topical Medication Bandage",
+      "price_text": "16 Credits",
+      "types": "Medical",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Toy Laser Pointer",
+      "price_text": "18 Credits",
+      "types": "Gun Mod, Makeshift",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tube of Toothpaste",
+      "price_text": "15 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Tuned Trigger Group",
+      "price_text": "50 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Underbarrel 25mm Grenade Launcher",
+      "price_text": "150 Credits",
+      "types": "Gun Mod",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Unlicensed Phagimycin Pill",
+      "price_text": "5 Credits",
+      "types": "Medical, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Used .22 SR Casings",
+      "price_text": "16 Credits",
+      "types": "Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Used 10mm Casings",
+      "price_text": "22 Credits",
+      "types": "Junk",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "UV Lamp",
+      "price_text": "150 Credits",
+      "types": "Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Vial of \"Dream Dust\"",
+      "price_text": "18 Credits",
+      "types": "Medical, Narcotic, Substance, Contraband",
+      "legality": "Mid-Level Contraband"
+    },
+    {
+      "name": "Vial of \"Nightmare Dust\"",
+      "price_text": "36 Credits",
+      "types": "Poison, Contraband",
+      "legality": "High-Level Contraband"
+    },
+    {
+      "name": "Water Filter",
+      "price_text": "25 Credits",
+      "types": "Household Good, Filter, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Pitcher",
+      "price_text": "25 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Purification Tablet",
+      "price_text": "6 Credits",
+      "types": "Household Good, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Purifier",
+      "price_text": "250 Credits",
+      "types": "Machine",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Tank",
+      "price_text": "350 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Testing Kit",
+      "price_text": "1 Credit",
+      "types": "Household Good, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Testing Strip",
+      "price_text": "3 Credits",
+      "types": "Household Good, Water Purification Supply",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Water Trading Manual",
+      "price_text": "25 Credits",
+      "types": "Document",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Wine Bottle",
+      "price_text": "12 Credits (15 once the wine is drunk or poured out)",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Wire",
+      "price_text": "16 Credits",
+      "types": "Material, Basic Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Wire Cutter",
+      "price_text": "40 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Wire Spool",
+      "price_text": "16 Credits per Wire inside",
+      "types": "Material",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Wire Spooler",
+      "price_text": "250 Credits",
+      "types": "Tool",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Yeast",
+      "price_text": "10 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Yeast Bioreactor",
+      "price_text": "250 Credits",
+      "types": "Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "ZeroChew Tab",
+      "price_text": "8 Credits",
+      "types": "Food, Household Good",
+      "legality": "Not contraband"
+    },
+    {
+      "name": "Zyanide Pill",
+      "price_text": "33 Credits",
+      "types": "Poison, Contraband",
+      "legality": "Mid-Level Contraband"
+    }
+  ]
+}

@@ -193,6 +193,7 @@ class ProbablyStolenEnv(gym.Env):
             "no_night_sleep_penalty": 0.0,
             "starting_rats": 0.0,
             "starting_fish": 0.0,
+            "starting_gun_permit": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -347,9 +348,9 @@ class ProbablyStolenEnv(gym.Env):
         self.jackson_level = 0
         self.investigation_progress = 0.0
         self.security_case_value = 0.0
-        self.gun_permit_level = 0
+        self.gun_permit_level = int(self.mods.get("starting_gun_permit", 0.0))
         self.water_purity = 0.985 if "water_purifier" in (self.specialization.get("starting_equipment", []) or []) else 0.96
-        self.chem_grade_idx = 2 if self.mods["chem_grade_bonus"] >= 1.0 else 1
+        self.chem_grade_idx = 4 if self.mods["chem_grade_bonus"] >= 1.0 else 3  # Near Pharma / Street Standard
         self.next_day_customer_penalty = 0
         self.rat_population = float(self.mods["starting_rats"])
         self.rat_avg_weight = 1.0 if self.rat_population > 0 else 0.0
@@ -520,7 +521,7 @@ class ProbablyStolenEnv(gym.Env):
 
     def _weekly_rent(self) -> float:
         week_idx = max(0, (self.day - 1) // 7)
-        base = float(self.diff_cfg.get("base_weekly_rent", 200.0))
+        base = float(self.specialization.get("starting_rent", self.diff_cfg.get("base_weekly_rent", 200.0)))
         if "weekly_rent_growth_pct" in self.diff_cfg:
             rent = base * ((1.0 + float(self.diff_cfg["weekly_rent_growth_pct"])) ** week_idx)
         else:
@@ -1164,12 +1165,12 @@ class ProbablyStolenEnv(gym.Env):
                 self.next_day_customer_penalty = 1
 
         elif action == self.ACTION_NIGHT_BLACK_MARKET:
-            cash_gain = float(self._np_random.uniform(2.0, 8.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
+            cash_gain = float(self._np_random.uniform(2.0, 5.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
             self.cash += cash_gain
             self.last_step_accounting["revenue"] += cash_gain
-            self.suspicion = min(100.0, self.suspicion + 55.0 * susp_mult)
+            self.suspicion = min(100.0, self.suspicion + 65.0 * susp_mult)
             self._apply_rep("Revolution", 1.5)
-            self._apply_rep("Security", -15.0)
+            self._apply_rep("Security", -18.0)
             if self.mods["no_night_sleep_penalty"] < 0.5:
                 self.next_day_customer_penalty = 1
 
@@ -1405,9 +1406,9 @@ class ProbablyStolenEnv(gym.Env):
             target_purity = 0.9995 if self._has_equip("bottle_printer") else 0.992
             self.water_purity = min(1.0, max(self.water_purity, target_purity))
         if self.mods["chem_grade_bonus"] >= 1.0 and self._has_equip("hidden_stash"):
-            self.chem_grade_idx = 3  # Pharma Grade
+            self.chem_grade_idx = 5  # Pharma Grade
         elif self._has_equip("hidden_stash"):
-            self.chem_grade_idx = max(self.chem_grade_idx, 2)  # Starch Grade
+            self.chem_grade_idx = max(self.chem_grade_idx, 4)  # Near Pharma
 
         # Security Investigation Progress (decays naturally below 80; Security rep 100 halts routine inspections)
         sec_rep_val = self.reputation[self.faction_index["Security"]] if "Security" in self.faction_index else 0.0

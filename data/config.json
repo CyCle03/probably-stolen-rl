@@ -4,7 +4,7 @@
   "stash_storage_bonus": 40.0,
   "investigation": {
     "decay_threshold": 80.0,
-    "nightly_decay": 4.0,
+    "nightly_decay": 20.0,
     "fine_case_limit": 300.0,
     "execution_case_limit": 1500.0,
     "fine_security_rep_penalty": -10.0
@@ -32,18 +32,21 @@
   "high_value_buyer_price_mult": 1.25,
   "attractiveness_demand_per_tier": 0.05,
   "water_purity_tiers": [
-    {"id": "gutterflow", "name": "Gutterflow", "min_purity": 0.0, "price_mult": 0.35},
-    {"id": "rustwater", "name": "Rustwater", "min_purity": 0.90, "price_mult": 0.55},
-    {"id": "ghostwater", "name": "Ghostwater", "min_purity": 0.96, "price_mult": 0.75},
+    {"id": "gutterflow", "name": "Gutterflow", "min_purity": 0.0, "price_mult": 0.10},
+    {"id": "rustwater", "name": "Rustwater", "min_purity": 0.90, "price_mult": 0.25},
+    {"id": "ghostwater", "name": "Ghostwater", "min_purity": 0.96, "price_mult": 0.67},
     {"id": "basewater", "name": "Basewater", "min_purity": 0.98, "price_mult": 1.00},
-    {"id": "high_quality_water", "name": "High-Quality Water", "min_purity": 0.99, "price_mult": 1.30},
-    {"id": "pure_water", "name": "Pure Water", "min_purity": 0.999, "price_mult": 1.65}
+    {"id": "high_quality_water", "name": "High-Quality Water", "min_purity": 0.99, "price_mult": 1.50},
+    {"id": "pure_water", "name": "Pure Water", "min_purity": 0.999, "price_mult": 2.00}
   ],
   "chemical_grades": [
-    {"id": "trash", "name": "Trash Grade", "price_mult": 0.30},
-    {"id": "junk", "name": "Junk Grade", "price_mult": 0.60},
-    {"id": "starch", "name": "Starch Grade", "price_mult": 1.00},
-    {"id": "pharma", "name": "Pharma Grade", "price_mult": 1.75}
+    {"id": "starch", "name": "Starch Grade", "price_mult": 0.05},
+    {"id": "junk", "name": "Junk Grade", "price_mult": 0.25},
+    {"id": "cut", "name": "Cut Grade", "price_mult": 0.55},
+    {"id": "street", "name": "Street Standard", "price_mult": 1.00},
+    {"id": "near_pharma", "name": "Near Pharma", "price_mult": 1.40},
+    {"id": "pharma", "name": "Pharma Grade", "price_mult": 1.85},
+    {"id": "lab_pure", "name": "Lab Pure", "price_mult": 2.35}
   ],
   "buyout": {
     "cash_base_price": 12000.0,
@@ -80,7 +83,7 @@
       "reputation_gain_mult": 1.00,
       "reputation_loss_mult": 1.00,
       "suspicion_gain_mult": 1.45,
-      "customer_demand_mult": 0.68
+      "customer_demand_mult": 0.58
     },
     "Thin Margins": {
       "base_weekly_rent": 200.0,

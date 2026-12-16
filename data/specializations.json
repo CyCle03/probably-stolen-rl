@@ -129,7 +129,7 @@
     {
       "id": "chemist",
       "name": "Chemist",
-      "description": "Starts with 300 cr and Cartel protection. Refines chemical goods to Pharma Grade.",
+      "description": "Starts with 300 cr, Security -15, and Cartel protection. Refines chemical goods to Pharma Grade.",
       "starting_equipment_cost": 300.0,
       "starting_items": {
         "contraband_meds": 4,
@@ -137,7 +137,7 @@
       },
       "starting_equipment": ["hidden_stash"],
       "starting_reputation": {
-        "Security": -10.0,
+        "Security": -15.0,
         "Lower Levels": 10.0,
         "Revolution": 10.0
       },
@@ -201,6 +201,79 @@
         "water_production_bonus": 0,
         "fence_sell_bonus": 1.0,
         "starting_fish": 3.0
+      }
+    },
+    {
+      "id": "gunsmith",
+      "name": "Gunsmith",
+      "description": "Starts with 150 cr, rent 250 cr, Security +25, and Weapon Permit Class I.",
+      "starting_equipment_cost": 450.0,
+      "starting_rent": 250.0,
+      "starting_items": {
+        "stinger_smg": 2
+      },
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": 25.0,
+        "Lower Levels": 0.0,
+        "Revolution": 0.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.0,
+        "heat_gain_mult": 0.9,
+        "wholesale_discount": 0.05,
+        "retail_price_mult": 1.05,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0,
+        "starting_gun_permit": 1.0
+      }
+    },
+    {
+      "id": "junker",
+      "name": "Junker",
+      "description": "Starts with 400 cr, rent 200 cr, and high scavenge/scrap efficiency.",
+      "starting_equipment_cost": 200.0,
+      "starting_items": {
+        "scrap_metal": 6,
+        "electronics_scrap": 3
+      },
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": 0.0,
+        "Lower Levels": 10.0,
+        "Revolution": 5.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.40,
+        "heat_gain_mult": 0.95,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.0,
+        "suspicion_decay_bonus": 0.0,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.05
+      }
+    },
+    {
+      "id": "rock_bottom",
+      "name": "Rock Bottom",
+      "description": "Challenge start with 0 cr, no starting items, and 200 cr rent.",
+      "starting_equipment_cost": 600.0,
+      "starting_items": {},
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": 0.0,
+        "Lower Levels": 0.0,
+        "Revolution": 0.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.0,
+        "heat_gain_mult": 1.0,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.0,
+        "suspicion_decay_bonus": 0.0,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0
       }
     }
   ]

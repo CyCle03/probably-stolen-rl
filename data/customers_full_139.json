@@ -1,0 +1,845 @@
+{
+  "count": 140,
+  "customers": [
+    {
+      "name": "Name",
+      "faction": "Faction",
+      "role": "At the counter",
+      "budget": "Budget"
+    },
+    {
+      "name": "Angry Citizen",
+      "faction": "Lower Levels",
+      "role": "Buys Weapon and Armor",
+      "budget": "75-150 Credits"
+    },
+    {
+      "name": "Annoyed Engineer",
+      "faction": "Lower Levels",
+      "role": "Buys Food, Water and Water Ration",
+      "budget": "80 Credits"
+    },
+    {
+      "name": "Appraiser Board Member",
+      "faction": "No faction",
+      "role": "The day 8 invitation and the ranks",
+      "budget": ""
+    },
+    {
+      "name": "Ashish",
+      "faction": "Black Market",
+      "role": "Buys Chemical Supply · Sells 1 item",
+      "budget": "200 Credits"
+    },
+    {
+      "name": "Black Market Thug",
+      "faction": "Black Market",
+      "role": "Talks",
+      "budget": ""
+    },
+    {
+      "name": "Blackmailer",
+      "faction": "Lower Levels",
+      "role": "Talks",
+      "budget": ""
+    },
+    {
+      "name": "Cadet Serpico",
+      "faction": "Security, Lower Levels",
+      "role": "Days 40 to 57 of his duty",
+      "budget": "100-120 Credits"
+    },
+    {
+      "name": "Cartel Handler",
+      "faction": "Sector 13 Cartel",
+      "role": "The Chemist start and the weekly quota",
+      "budget": ""
+    },
+    {
+      "name": "Cartel Hitman",
+      "faction": "Black Market",
+      "role": "The Chemist start and the weekly quota",
+      "budget": ""
+    },
+    {
+      "name": "Cartel Soldier",
+      "faction": "Sector 13 Cartel",
+      "role": "The Chemist start and the weekly quota",
+      "budget": "150 Credits"
+    },
+    {
+      "name": "Case Enjoyer",
+      "faction": "Lower Levels",
+      "role": "Buys Access Card and Supply Crate",
+      "budget": "1,000 Credits"
+    },
+    {
+      "name": "Citizen",
+      "faction": "Lower Levels",
+      "role": "Buys Household Good",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Clinic Volunteer",
+      "faction": "Lower Levels",
+      "role": "Gives items",
+      "budget": ""
+    },
+    {
+      "name": "Conspiracy Theorist",
+      "faction": "Lower Levels",
+      "role": "Buys Substance · Sells 2 items",
+      "budget": "88 Credits"
+    },
+    {
+      "name": "Corporate Representative",
+      "faction": "Lower Levels",
+      "role": "Buys Water and Water Ration · Sells 2 items",
+      "budget": "450 Credits"
+    },
+    {
+      "name": "Corporate Waste Manager",
+      "faction": "Lower Levels",
+      "role": "Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Courier",
+      "faction": "Upper Levels",
+      "role": "Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Dealer",
+      "faction": "Black Market",
+      "role": "Buys Narcotic",
+      "budget": "200 Credits"
+    },
+    {
+      "name": "Desperate Addict",
+      "faction": "Lower Levels",
+      "role": "Buys Substance",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Desperate Lover",
+      "faction": "Lower Levels",
+      "role": "Buys Tool, Weapon and Medical",
+      "budget": "150 Credits"
+    },
+    {
+      "name": "Dr. Jackson",
+      "faction": "Lower Levels",
+      "role": "Sells 142 items",
+      "budget": "50 Credits"
+    },
+    {
+      "name": "Eleanor",
+      "faction": "Upper Levels, Revolution",
+      "role": "From day 23: her uncle, the drive and the choice",
+      "budget": "200-350 Credits"
+    },
+    {
+      "name": "Eleanor's Uncle",
+      "faction": "Black Market",
+      "role": "The care package and what it does to her",
+      "budget": ""
+    },
+    {
+      "name": "Expedition Supplier",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Farmer",
+      "faction": "Lower Levels",
+      "role": "Buys Seed · Sells 1 item",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Food Bank Supplier",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "150-200 Credits"
+    },
+    {
+      "name": "Food Buyer",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "75 Credits"
+    },
+    {
+      "name": "Food Thief",
+      "faction": "Black Market",
+      "role": "Sells 5 items",
+      "budget": ""
+    },
+    {
+      "name": "Foodie Tourist",
+      "faction": "Tourist",
+      "role": "Buys Food and Beverage",
+      "budget": "750 Credits"
+    },
+    {
+      "name": "Foreman",
+      "faction": "Lower Levels",
+      "role": "Buys Material",
+      "budget": "400 Credits"
+    },
+    {
+      "name": "Georgio",
+      "faction": "Lower Levels",
+      "role": "His fixed visits from day 6 to day 43",
+      "budget": ""
+    },
+    {
+      "name": "GP Mining Courier",
+      "faction": "Lower Levels",
+      "role": "Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Hungry Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "80 Credits"
+    },
+    {
+      "name": "Hydroponic Farmer",
+      "faction": "Lower Levels",
+      "role": "Buys Seed · Sells 2 items",
+      "budget": "80-150 Credits"
+    },
+    {
+      "name": "Hypertech Smuggler",
+      "faction": "Black Market",
+      "role": "Sells 7 items",
+      "budget": ""
+    },
+    {
+      "name": "Ice Miner",
+      "faction": "Lower Levels",
+      "role": "Sells 2 items",
+      "budget": ""
+    },
+    {
+      "name": "Injured Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "80 Credits"
+    },
+    {
+      "name": "Joe Wild",
+      "faction": "No faction",
+      "role": "Day 4 insurance and the day 7 network",
+      "budget": ""
+    },
+    {
+      "name": "John Smith",
+      "faction": "Lower Levels",
+      "role": "The man on the poster and reporting him",
+      "budget": "100-175 Credits"
+    },
+    {
+      "name": "Junker",
+      "faction": "Lower Levels",
+      "role": "Buys Substance · Sells 6 items",
+      "budget": "50 Credits"
+    },
+    {
+      "name": "Lazy Security Inspector",
+      "faction": "Security",
+      "role": "Inspects the shop, skips the trash can",
+      "budget": ""
+    },
+    {
+      "name": "Li Bei Wen",
+      "faction": "Lower Levels",
+      "role": "The researcher and his formula",
+      "budget": ""
+    },
+    {
+      "name": "Loan Shark",
+      "faction": "Black Market",
+      "role": "Talks, Gives items",
+      "budget": ""
+    },
+    {
+      "name": "Lottery Representative",
+      "faction": "Lower Levels",
+      "role": "Tickets, prizes and the Friday draw",
+      "budget": ""
+    },
+    {
+      "name": "Lou",
+      "faction": "Black Market",
+      "role": "Her visits after the Business Permit and her games",
+      "budget": "250 Credits"
+    },
+    {
+      "name": "Lower Level Chemist",
+      "faction": "Lower Levels",
+      "role": "Buys Chemical Supply · Sells 3 items",
+      "budget": "75 Credits"
+    },
+    {
+      "name": "Lower Level Citizen",
+      "faction": "Lower Levels, Revolution",
+      "role": "Sells 40 items",
+      "budget": "90-200 Credits"
+    },
+    {
+      "name": "Lower Level Doctor",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Lower Level Elder",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "125 Credits"
+    },
+    {
+      "name": "Lower Level Gunsmith",
+      "faction": "Lower Levels",
+      "role": "Sells 8 items",
+      "budget": ""
+    },
+    {
+      "name": "Lower Level Inventor",
+      "faction": "Lower Levels",
+      "role": "Buys Material, Modules, Node and more",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Lower Level Laborer",
+      "faction": "Lower Levels",
+      "role": "Sells 3 items",
+      "budget": ""
+    },
+    {
+      "name": "Lower Level Nurse",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "125 Credits"
+    },
+    {
+      "name": "Lower Level Parent",
+      "faction": "Lower Levels",
+      "role": "Buys Household Good",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Lower Level Repairman",
+      "faction": "Lower Levels",
+      "role": "Buys Material, Tool and Energy Cell",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Lower Level Trader",
+      "faction": "Lower Levels",
+      "role": "Sells 17 items",
+      "budget": ""
+    },
+    {
+      "name": "Lower Level Vendor",
+      "faction": "Lower Levels",
+      "role": "Sells 6 items",
+      "budget": ""
+    },
+    {
+      "name": "Lower Level Weapon Trader",
+      "faction": "Lower Levels",
+      "role": "Sells 5 items",
+      "budget": ""
+    },
+    {
+      "name": "Maintenance Worker",
+      "faction": "Lower Levels",
+      "role": "Buys Material, Tool and Energy Cell",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Mercenary",
+      "faction": "Lower Levels",
+      "role": "Sells 28 items",
+      "budget": "300 Credits"
+    },
+    {
+      "name": "Merchant",
+      "faction": "Lower Levels",
+      "role": "Buys Anything except contraband",
+      "budget": "200 Credits"
+    },
+    {
+      "name": "Mid-Level Nurse",
+      "faction": "Lower Levels",
+      "role": "Buys Medical · Sells 3 items",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Miner",
+      "faction": "Lower Levels",
+      "role": "Buys Substance and Narcotic · Sells 1 item",
+      "budget": "65-125 Credits"
+    },
+    {
+      "name": "Mob Leader",
+      "faction": "Lower Levels",
+      "role": "Talks",
+      "budget": ""
+    },
+    {
+      "name": "Odin Haraldsson",
+      "faction": "Revolution",
+      "role": "Day 10 and his phone number",
+      "budget": "350 Credits"
+    },
+    {
+      "name": "Off Duty Officer",
+      "faction": "Security",
+      "role": "Buys Treat and Cigarettes",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Officer Lun",
+      "faction": "Security",
+      "role": "The Wanted List and his later visits",
+      "budget": "50-100 Credits"
+    },
+    {
+      "name": "Old Scav",
+      "faction": "Lower Levels",
+      "role": "Buys Food, Beverage, Household Good and more · Sells 3 items",
+      "budget": ""
+    },
+    {
+      "name": "Pale Scav",
+      "faction": "Lower Levels",
+      "role": "Buys Food, Water and Water Ration · Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Panicked Shopkeeper",
+      "faction": "Lower Levels",
+      "role": "Buys Weapon and Armor",
+      "budget": "150-300 Credits"
+    },
+    {
+      "name": "Petty Thief",
+      "faction": "Black Market",
+      "role": "Sells 30 items",
+      "budget": ""
+    },
+    {
+      "name": "Pharmacist",
+      "faction": "Lower Levels",
+      "role": "Buys Chemical Supply and Medical · Sells 4 items",
+      "budget": "75-200 Credits"
+    },
+    {
+      "name": "Poor Scav",
+      "faction": "Lower Levels",
+      "role": "Barters",
+      "budget": ""
+    },
+    {
+      "name": "Private Security Contractor",
+      "faction": "Upper Levels",
+      "role": "Buys Weapon, Armor and Ammunition",
+      "budget": "500 Credits"
+    },
+    {
+      "name": "Rare Merchant",
+      "faction": "Lower Levels",
+      "role": "Sells 12 items",
+      "budget": ""
+    },
+    {
+      "name": "Red Imp Courier",
+      "faction": "Lower Levels",
+      "role": "Gives items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Aquafarmer",
+      "faction": "Lower Levels",
+      "role": "Sells 15 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Chemist",
+      "faction": "Lower Levels",
+      "role": "Sells 22 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Farmer",
+      "faction": "Lower Levels",
+      "role": "Sells 24 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Gunsmith",
+      "faction": "Lower Levels",
+      "role": "Sells 96 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Junker",
+      "faction": "Lower Levels",
+      "role": "Sells 11 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Rat Rancher",
+      "faction": "Lower Levels",
+      "role": "Sells 13 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Water Merchant",
+      "faction": "Lower Levels",
+      "role": "Sells 9 items",
+      "budget": ""
+    },
+    {
+      "name": "Retired Winemaker",
+      "faction": "Lower Levels",
+      "role": "Sells 6 items",
+      "budget": ""
+    },
+    {
+      "name": "Revolution Quartermaster",
+      "faction": "Revolution",
+      "role": "Sells 3 items",
+      "budget": ""
+    },
+    {
+      "name": "Revolution Raider",
+      "faction": "Revolution",
+      "role": "Sells 27 items",
+      "budget": ""
+    },
+    {
+      "name": "Revolutionary Fighter",
+      "faction": "Revolution",
+      "role": "Buys Weapon, Munition, Ammunition and more",
+      "budget": "150-200 Credits"
+    },
+    {
+      "name": "Salvage Ship Pilot",
+      "faction": "Lower Levels",
+      "role": "Sells 3 items",
+      "budget": ""
+    },
+    {
+      "name": "Sawyer",
+      "faction": "Black Market",
+      "role": "Day 10, and the Exchange from day 25",
+      "budget": ""
+    },
+    {
+      "name": "Scalper",
+      "faction": "Black Market",
+      "role": "Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Scav",
+      "faction": "Lower Levels",
+      "role": "Buys Water and Water Ration · Sells 8 items",
+      "budget": "120 Credits"
+    },
+    {
+      "name": "Scav Addict",
+      "faction": "Lower Levels",
+      "role": "Barters",
+      "budget": ""
+    },
+    {
+      "name": "Scavenger",
+      "faction": "Lower Levels",
+      "role": "Sells 71 items",
+      "budget": "80-120 Credits"
+    },
+    {
+      "name": "Scrap Buyer",
+      "faction": "Lower Levels",
+      "role": "Buys Material, Tool and Energy Cell",
+      "budget": "80 Credits"
+    },
+    {
+      "name": "Scrap Dealer",
+      "faction": "Lower Levels",
+      "role": "Buys Material",
+      "budget": "190-240 Credits"
+    },
+    {
+      "name": "Scrapper",
+      "faction": "Lower Levels",
+      "role": "Sells 1 item",
+      "budget": "-"
+    },
+    {
+      "name": "Security Inspector",
+      "faction": "Security",
+      "role": "Inspects the shop",
+      "budget": ""
+    },
+    {
+      "name": "Security Officer",
+      "faction": "Security, Sector 13 Cartel",
+      "role": "Buys Treat and Cigarettes",
+      "budget": "75 Credits"
+    },
+    {
+      "name": "Security Requisition Officer",
+      "faction": "Security",
+      "role": "Sells 38 items",
+      "budget": "300 Credits"
+    },
+    {
+      "name": "Self-Defense Enthusiast",
+      "faction": "Lower Levels",
+      "role": "Buys Weapon, Ammunition and Armor",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Shady Addict",
+      "faction": "Lower Levels",
+      "role": "Buys Substance",
+      "budget": "100-130 Credits"
+    },
+    {
+      "name": "Shady Customer",
+      "faction": "Black Market",
+      "role": "Sells information",
+      "budget": ""
+    },
+    {
+      "name": "Shady Farmer",
+      "faction": "Lower Levels",
+      "role": "Sells 5 items",
+      "budget": ""
+    },
+    {
+      "name": "Shady Merchant",
+      "faction": "Black Market",
+      "role": "Buys Contraband and Access Card",
+      "budget": "250 Credits"
+    },
+    {
+      "name": "Shady Security Inspector",
+      "faction": "Security",
+      "role": "Inspects the shop, takes bribes",
+      "budget": ""
+    },
+    {
+      "name": "Shifty Dealer",
+      "faction": "Lower Levels",
+      "role": "Sells 3 items",
+      "budget": ""
+    },
+    {
+      "name": "Shopping Mercenary",
+      "faction": "Black Market",
+      "role": "Buys Armor, Medical, Weapon and more",
+      "budget": "600-650 Credits"
+    },
+    {
+      "name": "Shopping Thief",
+      "faction": "Black Market",
+      "role": "Buys Access Card, Medical and Melee Weapon",
+      "budget": "500-750 Credits"
+    },
+    {
+      "name": "Sick Child Caretaker",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "80 Credits"
+    },
+    {
+      "name": "Sick Lower Level Citizen",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Sick Scav",
+      "faction": "Lower Levels",
+      "role": "Buys Water · Sells 1 item",
+      "budget": "175 Credits"
+    },
+    {
+      "name": "Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Food, Household Good and Beverage · Sells 3 items",
+      "budget": "35-195 Credits"
+    },
+    {
+      "name": "Spacer Cook",
+      "faction": "Lower Levels",
+      "role": "Buys Food",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Station Engineer",
+      "faction": "Lower Levels",
+      "role": "Buys Material, Modules, Node and more",
+      "budget": "250-1,000 Credits"
+    },
+    {
+      "name": "Station Tourist",
+      "faction": "Tourist",
+      "role": "Buys Weapon, Material, Makeshift and more",
+      "budget": "125-300 Credits"
+    },
+    {
+      "name": "Supplier",
+      "faction": "Lower Levels",
+      "role": "Sells 22 items",
+      "budget": ""
+    },
+    {
+      "name": "Supply Runner",
+      "faction": "Lower Levels",
+      "role": "Sells 22 items",
+      "budget": ""
+    },
+    {
+      "name": "Tense Local",
+      "faction": "Lower Levels",
+      "role": "Buys Weapon and Armor",
+      "budget": "250-300 Credits"
+    },
+    {
+      "name": "The Landlord",
+      "faction": "Lower Levels",
+      "role": "Sells 5 items",
+      "budget": ""
+    },
+    {
+      "name": "The Mentor",
+      "faction": "No faction",
+      "role": "The Mentor's days 1 to 14",
+      "budget": ""
+    },
+    {
+      "name": "Thief",
+      "faction": "Black Market",
+      "role": "Sells 52 items",
+      "budget": ""
+    },
+    {
+      "name": "Thirsty Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Water and Water Ration · Sells 2 items",
+      "budget": "90 Credits"
+    },
+    {
+      "name": "Tourist",
+      "faction": "Tourist",
+      "role": "Buys Food, Water, Water Ration and more",
+      "budget": "180-250 Credits"
+    },
+    {
+      "name": "Trade Board Official",
+      "faction": "Lower Levels",
+      "role": "Sells 1 item",
+      "budget": ""
+    },
+    {
+      "name": "Upper Level Citizen",
+      "faction": "Upper Levels",
+      "role": "Sells 42 items",
+      "budget": "300-500 Credits"
+    },
+    {
+      "name": "Upper Level Hospital Supplier",
+      "faction": "Upper Levels",
+      "role": "Buys Medical",
+      "budget": "750 Credits"
+    },
+    {
+      "name": "Upper Level Pharmacist",
+      "faction": "Upper Levels",
+      "role": "Sells 2 items",
+      "budget": ""
+    },
+    {
+      "name": "Upper Level Private Chef",
+      "faction": "Upper Levels",
+      "role": "Buys Food",
+      "budget": "400 Credits"
+    },
+    {
+      "name": "Upper Level Resident",
+      "faction": "Upper Levels",
+      "role": "Buys Energy Cell",
+      "budget": "325-400 Credits"
+    },
+    {
+      "name": "Upper Level Servant",
+      "faction": "Upper Levels",
+      "role": "Buys Household Good",
+      "budget": "500-650 Credits"
+    },
+    {
+      "name": "Upper Level Visitor",
+      "faction": "Upper Levels",
+      "role": "Buys Substance and Luxury Item",
+      "budget": "250-1,000 Credits"
+    },
+    {
+      "name": "Upper Level Volunteer",
+      "faction": "Upper Levels",
+      "role": "Talks, Gives items",
+      "budget": ""
+    },
+    {
+      "name": "Upper Levels Hedonist",
+      "faction": "Upper Levels",
+      "role": "Buys Substance",
+      "budget": "350 Credits"
+    },
+    {
+      "name": "Water Stockpiler",
+      "faction": "Upper Levels",
+      "role": "Buys Water · Sells 2 items",
+      "budget": "500 Credits"
+    },
+    {
+      "name": "Water Trader",
+      "faction": "Lower Levels",
+      "role": "Sells 4 items",
+      "budget": ""
+    },
+    {
+      "name": "Worn-Out Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Substance",
+      "budget": "145 Credits"
+    },
+    {
+      "name": "Worried Resident",
+      "faction": "Lower Levels",
+      "role": "Buys Medical",
+      "budget": "150-200 Credits"
+    },
+    {
+      "name": "Wounded Man",
+      "faction": "Black Market",
+      "role": "Buys Medical",
+      "budget": "100 Credits"
+    },
+    {
+      "name": "Young Spacer",
+      "faction": "Lower Levels",
+      "role": "Buys Household Good",
+      "budget": "80 Credits"
+    }
+  ]
+}
