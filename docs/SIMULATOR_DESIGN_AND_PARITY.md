@@ -17,22 +17,13 @@
   └─ 영업 시작 (PROCEED_TO_DAY, 아침 행동 최대 4회 제한)
         ▼
 [Phase 1: 낮 영업 (Daytime)]
-  ├─ (방문 시) 현상수배 NPC 신고 (REPORT_WANTED → 현상금 + Security 평판, 해당 세력 평판 하락, 낮 영업 유지)
-  ├─ (방문 시) 은퇴한 NPC 거래 (ACCEPT_RETIRED_NPC → 할인 대량 매입 + 세력 평판 상승, 낮 영업 유지)
+  ├─ (방문 시) 현상수배 NPC 신고 / 은퇴한 NPC 거래 / 가게 내 사육 동물 도축 (`BUTCHER_SURPLUS`)
   └─ 판매 전략 선택:
-       • SELL_LOW_MARGIN  (가격 0.75x, 수요 1.30x)
-       • SELL_NORMAL_MARGIN (가격 1.00x, 수요 1.00x)
-       • SELL_HIGH_MARGIN (가격 1.25x, 수요 0.70x)
-       • BULK_SELL_BEST   (재고 일괄 장물 처분 0.35x)
-       ※ 진열대 가치 ≥ 350 크레딧 시 고가 구매자 스폰 (고급 품목 가격 1.25x)
-       ※ 의심도(Suspicion) 및 세력 평판 실시간 반영 후 전날 야간 피로(-1 수요) 초기화
+       • SELL_LOW_MARGIN / SELL_NORMAL_MARGIN / SELL_HIGH_MARGIN / BULK_SELL_BEST
         ▼
 [Phase 2: 야간 행동 (Night)]
-  ├─ NIGHT_SCAVENGE (쓰레기장 파밍 — Short Sleeper 미보유 시 다음 날 수요 감소)
-  ├─ NIGHT_BLACK_MARKET (암시장 소액 거래 — 의심도 +45, Security 평판 -15, 피로 패널티)
-  ├─ NIGHT_DESTROY_EVIDENCE (증거 인멸 — 의심도/열기 감소, 피로 패널티)
-  ├─ NIGHT_PRODUCE_WATER (정수 생산 — 정수기/보너스 보유 시, 피로 패널티)
-  └─ NIGHT_REST (휴식 — 의심도 -6 회복, 다음 날 피로 패널티 없음)
+  ├─ NIGHT_SCAVENGE (쓰레기장 외출 — Short Sleeper 미보유 시 다음 날 손님 -1명)
+  └─ NIGHT_REST (가게 내 취침 — 다음 날 손님 감소 없음, 기계·번식·수사 감쇠는 밤사이 자동 처리)
         ▼
 [Stage 4: 야간 이벤트 및 자연 감쇠]
   ├─ 정수기 일일 패시브 생산 및 순도/화학 정제 등급 상승
@@ -43,8 +34,8 @@
         ▼
 [Stage 5: 일요일 정산 및 다음 날 전환]
   ├─ 일요일(day % 7 == 0) 진입 시 [Phase 3: Sunday] (집주인 마지막 손님 정산):
-  │    • SUNDAY_BUYOUT_CASH (현금 일시불 인수: 50일까지 12,000, 이후 일당 +50 최대 17,000)
-  │    • SUNDAY_START_MORTGAGE (현금 ≥ 4,000 시 계약금 2,000 + 임대료 납부 후 모기지 개시)
+  │    • SUNDAY_BUYOUT_CASH (현금 일시불 인수: Mark Up 기준 50일까지 12,000, 이후 일당 +50 최대 17,000 / 난이도별 차등)
+  │    • SUNDAY_START_MORTGAGE (현금 ≥ 4,000 시 계약금 + 임대료 납부 후 모기지 개시 — Mark Up 기준 2,000 + 주 930×12주)
   │    • SUNDAY_PAY_RENT (주간 임대료 + 모기지 주간 930 납부, 12주 완납 시 승리)
   │    • SUNDAY_DEFAULT_BANKRUPT (납부 불가 시 파산 게임 오버)
   └─ 다음 날 시장 시세 변동, 랜덤 이벤트, 현상수배/은퇴 NPC 방문 롤

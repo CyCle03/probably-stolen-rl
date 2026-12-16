@@ -17,12 +17,12 @@ MARGIN_LOW = 0
 MARGIN_NORMAL = 1
 MARGIN_HIGH = 2
 
-MARGIN_PRICE_MULT = (0.75, 1.00, 1.25)
+MARGIN_PRICE_MULT = (0.48, 0.80, 1.05)
 MARGIN_DEMAND_MULT = (1.30, 1.00, 0.70)
 
 MAX_MORNING_ACTIONS = 4
 WHOLESALE_BATCH = 5
-BULK_FENCE_PRICE_MULT = 0.35
+BULK_FENCE_PRICE_MULT = 0.25
 SHAPING_REWARD_SCALE = 0.02
 
 
@@ -133,17 +133,17 @@ class ProbablyStolenEnv(gym.Env):
             raise ValueError(f"Unknown difficulty '{self.difficulty_name}'. Available: {list(diffs.keys())}")
         self.diff_cfg: Dict[str, Any] = dict(diffs[self.difficulty_name])
 
-        # Buyout & Mortgage
+        # Buyout & Mortgage (per difficulty)
         buyout_cfg = cfg.get("buyout", {})
         self.buyout_base = float(self.diff_cfg.get("buyout_base_price", buyout_cfg.get("cash_base_price", 12000.0)))
         self.buyout_escalation_day = int(buyout_cfg.get("cash_escalation_start_day", 50))
-        self.buyout_daily_inc = float(buyout_cfg.get("cash_daily_increase", 50.0))
-        self.buyout_cap = self.buyout_base + 5000.0
+        self.buyout_daily_inc = float(self.diff_cfg.get("buyout_daily_increase", buyout_cfg.get("cash_daily_increase", 50.0)))
+        self.buyout_cap = self.buyout_base + float(self.diff_cfg.get("buyout_cap_bonus", 5000.0))
 
         self.mortgage_min_cash = float(buyout_cfg.get("mortgage_min_cash", 4000.0))
-        self.mortgage_down_payment = float(buyout_cfg.get("mortgage_down_payment", 2000.0))
-        self.mortgage_weekly_payment = float(buyout_cfg.get("mortgage_weekly_payment", 930.0))
-        self.mortgage_total_weeks = int(buyout_cfg.get("mortgage_total_weeks", 12))
+        self.mortgage_down_payment = float(self.diff_cfg.get("mortgage_down_payment", buyout_cfg.get("mortgage_down_payment", 2000.0)))
+        self.mortgage_weekly_payment = float(self.diff_cfg.get("mortgage_weekly_payment", buyout_cfg.get("mortgage_weekly_payment", 930.0)))
+        self.mortgage_total_weeks = int(self.diff_cfg.get("mortgage_total_weeks", buyout_cfg.get("mortgage_total_weeks", 12)))
 
         self.base_starting_cash = float(cfg.get("base_starting_cash", 600.0))
         self.base_storage_capacity = float(cfg.get("base_storage_capacity", 80.0))
@@ -243,13 +243,10 @@ class ProbablyStolenEnv(gym.Env):
         layout.append(("BULK_SELL_BEST", ""))
         layout.append(("REPORT_WANTED", ""))
         layout.append(("ACCEPT_RETIRED_NPC", ""))
+        layout.append(("BUTCHER_SURPLUS", ""))
 
         layout.append(("NIGHT_SCAVENGE", ""))
-        layout.append(("NIGHT_BLACK_MARKET", ""))
-        layout.append(("NIGHT_DESTROY_EVIDENCE", ""))
         layout.append(("NIGHT_REST", ""))
-        layout.append(("NIGHT_PRODUCE_WATER", ""))
-        layout.append(("NIGHT_BUTCHER", ""))
 
         layout.append(("SUNDAY_PAY_RENT", ""))
         layout.append(("SUNDAY_BUYOUT_CASH", ""))
@@ -276,15 +273,12 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_BULK_SELL = self.ACTION_SELL_LOW + 3
         self.ACTION_REPORT_WANTED = self.ACTION_SELL_LOW + 4
         self.ACTION_ACCEPT_RETIRED = self.ACTION_SELL_LOW + 5
+        self.ACTION_BUTCHER_SURPLUS = self.ACTION_SELL_LOW + 6
 
-        self.ACTION_NIGHT_SCAVENGE = self.ACTION_ACCEPT_RETIRED + 1
-        self.ACTION_NIGHT_BLACK_MARKET = self.ACTION_NIGHT_SCAVENGE + 1
-        self.ACTION_NIGHT_DESTROY_EVIDENCE = self.ACTION_NIGHT_SCAVENGE + 2
-        self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 3
-        self.ACTION_NIGHT_WATER = self.ACTION_NIGHT_SCAVENGE + 4
-        self.ACTION_NIGHT_BUTCHER = self.ACTION_NIGHT_SCAVENGE + 5
+        self.ACTION_NIGHT_SCAVENGE = self.ACTION_BUTCHER_SURPLUS + 1
+        self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 1
 
-        self.ACTION_SUNDAY_PAY_RENT = self.ACTION_NIGHT_BUTCHER + 1
+        self.ACTION_SUNDAY_PAY_RENT = self.ACTION_NIGHT_REST + 1
         self.ACTION_SUNDAY_BUYOUT = self.ACTION_SUNDAY_PAY_RENT + 1
         self.ACTION_SUNDAY_MORTGAGE = self.ACTION_SUNDAY_PAY_RENT + 2
         self.ACTION_SUNDAY_DEFAULT = self.ACTION_SUNDAY_PAY_RENT + 3
@@ -408,11 +402,7 @@ class ProbablyStolenEnv(gym.Env):
             "event_records": [],
             "night_action_counts": {
                 "NIGHT_SCAVENGE": 0,
-                "NIGHT_BLACK_MARKET": 0,
-                "NIGHT_DESTROY_EVIDENCE": 0,
                 "NIGHT_REST": 0,
-                "NIGHT_PRODUCE_WATER": 0,
-                "NIGHT_BUTCHER": 0,
             },
             "margin_action_counts": {
                 "SELL_LOW_MARGIN": 0,
@@ -764,16 +754,12 @@ class ProbablyStolenEnv(gym.Env):
                 ) * float(self.active_retired_npc.get("cost_mult", 0.75))
                 if self.cash + 1e-9 >= cost:
                     mask[self.ACTION_ACCEPT_RETIRED] = True
+            if self.rat_population >= 3.0 or self.fish_population >= 3.0:
+                mask[self.ACTION_BUTCHER_SURPLUS] = True
 
         elif self.phase == PHASE_NIGHT:
             mask[self.ACTION_NIGHT_SCAVENGE] = True
-            mask[self.ACTION_NIGHT_BLACK_MARKET] = True
-            mask[self.ACTION_NIGHT_DESTROY_EVIDENCE] = True
             mask[self.ACTION_NIGHT_REST] = True
-            if self._has_water_production():
-                mask[self.ACTION_NIGHT_WATER] = True
-            if self.rat_population >= 3.0 or self.fish_population >= 3.0:
-                mask[self.ACTION_NIGHT_BUTCHER] = True
 
         elif self.phase == PHASE_SUNDAY:
             required = self._sunday_required_payment()
@@ -821,6 +807,8 @@ class ProbablyStolenEnv(gym.Env):
                 self._report_wanted_npc()
             elif action == self.ACTION_ACCEPT_RETIRED and self.active_retired_npc is not None:
                 self._accept_retired_npc()
+            elif action == self.ACTION_BUTCHER_SURPLUS and (self.rat_population >= 3.0 or self.fish_population >= 3.0):
+                self._butcher_surplus_animals()
             else:
                 self._phase_daytime_sales(action)
                 self.active_wanted_npc = None
@@ -1159,77 +1147,44 @@ class ProbablyStolenEnv(gym.Env):
                     if qty <= 0:
                         break
                     self.item_qty[idx] += qty
-                    self.item_quality[idx] = max(0.4, min(1.0, self.item_quality[idx] * 0.9 + 0.08))
+                    self.item_quality[idx] = max(0.35, min(0.85, self.item_quality[idx] * 0.85 + 0.05))
                     self.item_heat[idx] = min(100.0, self.item_heat[idx] + float(self.items[idx].get("base_heat", 1.0)) * 0.6)
             if self.mods["no_night_sleep_penalty"] < 0.5:
                 self.next_day_customer_penalty = 1
 
-        elif action == self.ACTION_NIGHT_BLACK_MARKET:
-            cash_gain = float(self._np_random.uniform(2.0, 5.0)) * float(self.mods["fence_sell_bonus"]) * night_mult
-            self.cash += cash_gain
-            self.last_step_accounting["revenue"] += cash_gain
-            self.suspicion = min(100.0, self.suspicion + 65.0 * susp_mult)
-            self._apply_rep("Revolution", 1.5)
-            self._apply_rep("Security", -18.0)
-            if self.mods["no_night_sleep_penalty"] < 0.5:
-                self.next_day_customer_penalty = 1
-
-        elif action == self.ACTION_NIGHT_DESTROY_EVIDENCE:
-            reduction = (12.0 + float(self.mods["evidence_destroy_bonus"])) * night_mult
-            self.suspicion = max(0.0, self.suspicion - reduction)
-            self.item_heat = np.maximum(0.0, self.item_heat - 8.0)
-            if self.mods["no_night_sleep_penalty"] < 0.5:
-                self.next_day_customer_penalty = 1
-
         elif action == self.ACTION_NIGHT_REST:
-            recovery = 6.0 + float(self.mods["rest_bonus"])
-            self.suspicion = max(0.0, self.suspicion - recovery)
+            # Sleeping inside the store ends the night with no next-day customer penalty
+            pass
 
-        elif action == self.ACTION_NIGHT_WATER and self._has_water_production():
-            if "purified_water" in self.item_index:
-                w_idx = self.item_index["purified_water"]
-                qty = (
-                    self._equip_effect("night_water_production", default=0.0)
-                    + float(self.mods["water_production_bonus"])
-                ) * night_mult
-                self.item_qty[w_idx] += max(2.0, qty)
-                if self.record_metrics and self._has_equip("water_purifier"):
-                    water_val = float(self.items[w_idx].get("base_wholesale_price", 12.0)) * max(2.0, qty)
-                    self._add_equip_profit("water_purifier", water_val)
-            if self.mods["no_night_sleep_penalty"] < 0.5:
-                self.next_day_customer_penalty = 1
-
-        elif action == self.ACTION_NIGHT_BUTCHER and (self.rat_population >= 3.0 or self.fish_population >= 3.0):
-            # Butcher surplus animals while keeping 2.0 breeding pair; meat yield scales with weight
-            if self.rat_population >= 3.0:
-                butchered_rats = np.floor(self.rat_population - 2.0)
-                w_r = max(0.3, float(self.rat_avg_weight))
-                self.rat_population = max(0.0, self.rat_population - butchered_rats)
-                self.rat_avg_age = 2.0 if self.rat_population > 0 else 0.0
-                if "rat_meat" in self.item_index:
-                    r_idx = self.item_index["rat_meat"]
-                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
-                    self.item_qty[r_idx] += min(room, butchered_rats * 2.0 * w_r)
-                if "scrap_metal" in self.item_index:
-                    s_idx = self.item_index["scrap_metal"]
-                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
-                    self.item_qty[s_idx] += min(room, butchered_rats * 0.5)
-            if self.fish_population >= 3.0:
-                had_caviar = self.fish_population >= 4.0
-                butchered_fish = np.floor(self.fish_population - 2.0)
-                w_f = max(0.4, float(self.fish_avg_weight))
-                self.fish_population = max(0.0, self.fish_population - butchered_fish)
-                self.fish_avg_age = 2.0 if self.fish_population > 0 else 0.0
-                if "fish_fillet" in self.item_index:
-                    f_idx = self.item_index["fish_fillet"]
-                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
-                    self.item_qty[f_idx] += min(room, butchered_fish * 2.0 * w_f)
-                if had_caviar and "caviar_jar" in self.item_index:
-                    c_idx = self.item_index["caviar_jar"]
-                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
-                    self.item_qty[c_idx] += min(room, 1.0)
-            if self.mods["no_night_sleep_penalty"] < 0.5:
-                self.next_day_customer_penalty = 1
+    def _butcher_surplus_animals(self) -> None:
+        # In-store daytime butchering (keeps 2.0 breeding pair; meat yield scales with weight)
+        if self.rat_population >= 3.0:
+            butchered_rats = np.floor(self.rat_population - 2.0)
+            w_r = max(0.3, float(self.rat_avg_weight))
+            self.rat_population = max(0.0, self.rat_population - butchered_rats)
+            self.rat_avg_age = 2.0 if self.rat_population > 0 else 0.0
+            if "rat_meat" in self.item_index:
+                r_idx = self.item_index["rat_meat"]
+                room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                self.item_qty[r_idx] += min(room, butchered_rats * 2.0 * w_r)
+            if "scrap_metal" in self.item_index:
+                s_idx = self.item_index["scrap_metal"]
+                room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                self.item_qty[s_idx] += min(room, butchered_rats * 0.5)
+        if self.fish_population >= 3.0:
+            had_caviar = self.fish_population >= 4.0
+            butchered_fish = np.floor(self.fish_population - 2.0)
+            w_f = max(0.4, float(self.fish_avg_weight))
+            self.fish_population = max(0.0, self.fish_population - butchered_fish)
+            self.fish_avg_age = 2.0 if self.fish_population > 0 else 0.0
+            if "fish_fillet" in self.item_index:
+                f_idx = self.item_index["fish_fillet"]
+                room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                self.item_qty[f_idx] += min(room, butchered_fish * 2.0 * w_f)
+            if had_caviar and "caviar_jar" in self.item_index:
+                c_idx = self.item_index["caviar_jar"]
+                room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                self.item_qty[c_idx] += min(room, 1.0)
 
     def _step_sunday(self, action: int) -> float:
         required = self._sunday_required_payment()
@@ -1345,6 +1300,16 @@ class ProbablyStolenEnv(gym.Env):
             rate_f = float(self.breeding_cfg.get("fish_breed_rate", 0.35))
             self.fish_population = min(max_f, self.fish_population + rate_f)
 
+        # Nightly Power & Janitorial fees (wikily.gg: Power 5 + 1/10d, Janitorial 3 + 1/10d)
+        nightly_service_fee = (5.0 + self.day // 10) + (3.0 + self.day // 10)
+        if self.cash + 1e-9 >= nightly_service_fee:
+            self.cash -= nightly_service_fee
+            self.last_step_accounting["expenses"] += nightly_service_fee
+        else:
+            paid = float(self.cash)
+            self.cash = 0.0
+            self.last_step_accounting["expenses"] += paid
+
         # Passive suspicion decay & security camera rep
         susp_decay = float(self.mods["suspicion_decay_bonus"]) + self._equip_effect("daily_suspicion_decay", default=0.0)
         self.suspicion = max(0.0, self.suspicion - susp_decay)
@@ -1388,13 +1353,13 @@ class ProbablyStolenEnv(gym.Env):
                     if self.record_metrics:
                         self._metrics["burglaries_prevented"] += 1
                 else:
-                    cash_loss = min(150.0, self.cash * 0.05)
+                    cash_loss = min(220.0, self.cash * 0.12)
                     self.cash = max(0.0, self.cash - cash_loss)
                     self.last_step_accounting["event_loss"] += cash_loss
                     stocked = np.flatnonzero(self.item_qty >= 1.0)
                     if len(stocked) > 0:
                         vict = int(self._np_random.choice(stocked))
-                        self.item_qty[vict] *= 0.85
+                        self.item_qty[vict] *= 0.80
 
         if self.buy_referral_days > 0:
             self.buy_referral_days -= 1

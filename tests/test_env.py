@@ -202,15 +202,15 @@ def test_advanced_mechanics_jackson_immunity_purity_chem_retired():
 
 
 def test_breeding_butcher_and_weight_aging():
-    # Aquafarmer fish breeding + caviar butcher
+    # Aquafarmer fish breeding + caviar butcher (in-store daytime action)
     aqua = ProbablyStolenEnv(specialization="aquafarmer", seed=55)
     aqua.fish_population = 5.0
-    aqua.phase = 2
-    assert aqua.action_masks()[aqua.ACTION_NIGHT_BUTCHER]
-    aqua.step(aqua.ACTION_NIGHT_BUTCHER)
+    aqua.phase = 1
+    assert aqua.action_masks()[aqua.ACTION_BUTCHER_SURPLUS]
+    aqua.step(aqua.ACTION_BUTCHER_SURPLUS)
     assert aqua.item_qty[aqua.item_index["fish_fillet"]] > 4.0
     assert aqua.item_qty[aqua.item_index["caviar_jar"]] > 0.9
-    assert aqua.fish_population == pytest.approx(2.35)  # 2.0 breeding pair + 0.35 nightly breed
+    assert aqua.fish_population == pytest.approx(2.0)  # Keeps 2.0 breeding pair
 
     # Weight growth up to optimal age and aging weight loss after optimal age
     rat = ProbablyStolenEnv(specialization="rat_wrangler", seed=57)
