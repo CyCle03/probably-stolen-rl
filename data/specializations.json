@@ -1,0 +1,129 @@
+{
+  "specializations": [
+    {
+      "id": "rat_wrangler",
+      "name": "Rat Wrangler",
+      "description": "Starts with rat traps and cheap meat supply. High Lower Levels rapport and scavenge yield.",
+      "starting_equipment_cost": 120.0,
+      "starting_items": {
+        "rat_meat": 12,
+        "scrap_metal": 4
+      },
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": -5.0,
+        "Lower Levels": 15.0,
+        "Revolution": 5.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.25,
+        "heat_gain_mult": 1.0,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.0,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0
+      }
+    },
+    {
+      "id": "apprentice",
+      "name": "Apprentice",
+      "description": "Balanced shopkeeper with low startup cost and solid wholesale connections.",
+      "starting_equipment_cost": 80.0,
+      "starting_items": {
+        "canned_food": 5,
+        "purified_water": 6,
+        "scrap_metal": 3
+      },
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": 10.0,
+        "Lower Levels": 5.0,
+        "Revolution": 0.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.0,
+        "heat_gain_mult": 0.90,
+        "wholesale_discount": 0.08,
+        "retail_price_mult": 1.05,
+        "suspicion_decay_bonus": 1.0,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0
+      }
+    },
+    {
+      "id": "water_merchant",
+      "name": "Water Merchant",
+      "description": "Begins with a Water Purifier at higher initial equipment cost, generating steady clean water.",
+      "starting_equipment_cost": 260.0,
+      "starting_items": {
+        "purified_water": 10
+      },
+      "starting_equipment": ["water_purifier"],
+      "starting_reputation": {
+        "Security": 5.0,
+        "Lower Levels": 10.0,
+        "Revolution": 5.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 0.95,
+        "heat_gain_mult": 0.85,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.05,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 3,
+        "fence_sell_bonus": 1.0
+      }
+    },
+    {
+      "id": "fence",
+      "name": "Fence",
+      "description": "Specializes in hot goods and black-market bulk flips, with lower heat buildup.",
+      "starting_equipment_cost": 180.0,
+      "starting_items": {
+        "stolen_jewelry": 2,
+        "electronics_scrap": 4
+      },
+      "starting_equipment": ["hidden_stash"],
+      "starting_reputation": {
+        "Security": -15.0,
+        "Lower Levels": 10.0,
+        "Revolution": 15.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.05,
+        "heat_gain_mult": 0.70,
+        "wholesale_discount": 0.05,
+        "retail_price_mult": 1.0,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.20
+      }
+    },
+    {
+      "id": "scavenger",
+      "name": "Scavenger",
+      "description": "Minimalist start with maximum dumpster and salvage efficiency.",
+      "starting_equipment_cost": 50.0,
+      "starting_items": {
+        "scrap_metal": 8,
+        "electronics_scrap": 2
+      },
+      "starting_equipment": [],
+      "starting_reputation": {
+        "Security": -5.0,
+        "Lower Levels": 10.0,
+        "Revolution": 10.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.45,
+        "heat_gain_mult": 0.95,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.0,
+        "suspicion_decay_bonus": 0.0,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.05
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+event_id,event_name,occurrences,mean_excess_profit,win_pre_stock,loss_pre_stock
+revolution_surge,Underground Surge,959,398.69595054729183,8.230527662027352,5.3418097202259744
+medical_crisis,Lower Levels Outbreak,638,299.0046614689215,23.266906655325972,52.48533436148362
+water_shortage,Pipe Rupture (Water Scarcity),1742,172.6389116975823,17.509358892400687,38.93901746514431
+security_sweep,Security Sweep,1251,0.0,0.0,0.0
+supply_glut,Convoy Surplus,1341,-33.36691869616654,1.7372562701270207,0.21785003184440077

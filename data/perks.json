@@ -1,0 +1,72 @@
+{
+  "perks": [
+    {
+      "id": "short_sleeper",
+      "name": "Short Sleeper",
+      "description": "Needs less rest; night actions yield +25% output and resting recovers extra suspicion.",
+      "effects": {
+        "night_yield_mult": 1.25,
+        "rest_bonus": 4.0
+      }
+    },
+    {
+      "id": "proficient_scavenger",
+      "name": "Proficient Scavenger",
+      "description": "Significantly increases items found when scavenging dumpsters at night.",
+      "effects": {
+        "scavenge_yield_mult": 1.35
+      }
+    },
+    {
+      "id": "vigilant",
+      "name": "Vigilant",
+      "description": "Reduces daily suspicion gain from hot goods by 30% and improves evidence destruction.",
+      "effects": {
+        "suspicion_gain_mult": 0.70,
+        "evidence_destroy_bonus": 5.0
+      }
+    },
+    {
+      "id": "savings",
+      "name": "Savings",
+      "description": "Starts with +200 extra credits in the register.",
+      "effects": {
+        "starting_cash_bonus": 200.0
+      }
+    },
+    {
+      "id": "diplomatic",
+      "name": "Diplomatic",
+      "description": "Boosts faction reputation gains by 40% and softens reputation penalties.",
+      "effects": {
+        "reputation_gain_mult": 1.40,
+        "reputation_loss_mult": 0.65
+      }
+    },
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "description": "Increases retail selling prices by 12% across all customer segments.",
+      "effects": {
+        "retail_price_mult": 1.12
+      }
+    },
+    {
+      "id": "shady_connections",
+      "name": "Shady Connections",
+      "description": "Reduces wholesale prices by 10% and increases black-market bulk sale payouts by 15%.",
+      "effects": {
+        "wholesale_discount": 0.10,
+        "fence_sell_bonus": 1.15
+      }
+    },
+    {
+      "id": "thrifty_tenant",
+      "name": "Thrifty Tenant",
+      "description": "Reduces weekly rent by 12% through creative lease negotiation.",
+      "effects": {
+        "rent_discount": 0.12
+      }
+    }
+  ]
+}

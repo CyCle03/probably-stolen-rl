@@ -1,0 +1,101 @@
+{
+  "base_starting_cash": 600.0,
+  "factions": ["Security", "Lower Levels", "Revolution"],
+  "buyout": {
+    "cash_base_price": 12000.0,
+    "cash_escalation_start_day": 50,
+    "cash_daily_increase": 50.0,
+    "cash_max_price": 17000.0,
+    "mortgage_min_cash": 4000.0,
+    "mortgage_down_payment": 2000.0,
+    "mortgage_weekly_payment": 930.0,
+    "mortgage_total_weeks": 12
+  },
+  "difficulties": {
+    "Mark Up": {
+      "base_weekly_rent": 280.0,
+      "weekly_rent_growth": 15.0,
+      "wholesale_price_mult": 0.90,
+      "retail_price_mult": 1.15,
+      "suspicion_gain_mult": 0.80,
+      "customer_demand_mult": 1.15
+    },
+    "Thin Margins": {
+      "base_weekly_rent": 350.0,
+      "weekly_rent_growth": 25.0,
+      "wholesale_price_mult": 1.00,
+      "retail_price_mult": 1.00,
+      "suspicion_gain_mult": 1.00,
+      "customer_demand_mult": 1.00
+    },
+    "Red Ink": {
+      "base_weekly_rent": 440.0,
+      "weekly_rent_growth": 35.0,
+      "wholesale_price_mult": 1.12,
+      "retail_price_mult": 0.90,
+      "suspicion_gain_mult": 1.25,
+      "customer_demand_mult": 0.90
+    }
+  },
+  "equipment": [
+    {
+      "id": "water_purifier",
+      "name": "Water Purifier",
+      "cost": 320.0,
+      "is_decorative": false,
+      "effects": {
+        "daily_water_production": 4,
+        "night_water_production": 5
+      }
+    },
+    {
+      "id": "bottle_printer",
+      "name": "Bottle Printer",
+      "cost": 280.0,
+      "is_decorative": false,
+      "effects": {
+        "water_retail_mult": 1.25,
+        "daily_demand_bonus": 1.5
+      }
+    },
+    {
+      "id": "cleaning_robot",
+      "name": "Cleaning Robot",
+      "cost": 240.0,
+      "is_decorative": false,
+      "effects": {
+        "daily_suspicion_decay": 3.0,
+        "spoilage_reduction": 0.50
+      }
+    },
+    {
+      "id": "hidden_stash",
+      "name": "Hidden Stash",
+      "cost": 350.0,
+      "is_decorative": false,
+      "effects": {
+        "heat_decay_bonus": 4.0,
+        "suspicion_gain_mult": 0.75
+      }
+    },
+    {
+      "id": "security_camera",
+      "name": "Security Camera",
+      "cost": 300.0,
+      "is_decorative": false,
+      "effects": {
+        "retail_price_mult": 1.08,
+        "security_rep_daily": 0.5
+      }
+    },
+    {
+      "id": "decorative_neon",
+      "name": "Decorative Neon Sign",
+      "cost": 180.0,
+      "is_decorative": true,
+      "effects": {
+        "customer_demand_mult": 1.02
+      }
+    }
+  ]
+}

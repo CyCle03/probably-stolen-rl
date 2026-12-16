@@ -1,0 +1,6 @@
+build,episodes,win_rate,mean_clear_day,top10pct_clear_day,week1_capital_growth,efficiency_score,tier
+fence | vigilant+thrifty_tenant,200,1.0,21.7,21.0,6.499298873527115,89.15,S
+apprentice | short_sleeper+thrifty_tenant,200,1.0,22.26,21.0,10.027862504107594,88.87,A
+water_merchant | vigilant+thrifty_tenant,200,1.0,22.575,21.0,10.431581513609844,88.7125,A
+apprentice | proficient_scavenger+thrifty_tenant,200,0.995,23.21608040201005,21.0,8.977517796951075,87.89195979899498,B
+water_merchant | proficient_scavenger+savings,200,0.975,23.046153846153846,21.0,7.075509914585715,85.97692307692307,C

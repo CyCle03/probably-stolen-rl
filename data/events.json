@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "id": "water_shortage",
+      "name": "Pipe Rupture (Water Scarcity)",
+      "probability": 0.08,
+      "min_day": 2,
+      "effects": {
+        "market_multipliers": {
+          "purified_water": 1.85
+        },
+        "suspicion_delta": 0.0
+      }
+    },
+    {
+      "id": "security_sweep",
+      "name": "Security Sweep",
+      "probability": 0.07,
+      "min_day": 4,
+      "effects": {
+        "suspicion_from_hot_inventory": 0.35,
+        "reputation_delta": {
+          "Security": -2.0
+        }
+      }
+    },
+    {
+      "id": "revolution_surge",
+      "name": "Underground Surge",
+      "probability": 0.06,
+      "min_day": 5,
+      "effects": {
+        "market_multipliers": {
+          "scrap_metal": 1.5,
+          "electronics_scrap": 1.6,
+          "black_market_tech": 1.75
+        },
+        "reputation_delta": {
+          "Revolution": 3.0
+        }
+      }
+    },
+    {
+      "id": "supply_glut",
+      "name": "Convoy Surplus",
+      "probability": 0.08,
+      "min_day": 3,
+      "effects": {
+        "market_multipliers": {
+          "canned_food": 0.65,
+          "rat_meat": 0.70
+        }
+      }
+    },
+    {
+      "id": "medical_crisis",
+      "name": "Lower Levels Outbreak",
+      "probability": 0.05,
+      "min_day": 6,
+      "effects": {
+        "market_multipliers": {
+          "contraband_meds": 1.90,
+          "purified_water": 1.40
+        }
+      }
+    }
+  ]
+}
