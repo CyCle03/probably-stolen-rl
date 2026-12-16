@@ -153,6 +153,14 @@ class ProbablyStolenEnv(gym.Env):
         self.joe_services: List[Dict[str, Any]] = list(self.joe_cfg.get("services", []))
         self.n_joe_services = len(self.joe_services)
         self.wanted_npcs: List[Dict[str, Any]] = list(npcs_doc.get("wanted_npcs", []))
+        self.jackson_cfg: Dict[str, Any] = dict(npcs_doc.get("dr_jackson", {}))
+        self.retired_npcs: List[Dict[str, Any]] = list(npcs_doc.get("retired_npcs", []))
+
+        self.water_purity_tiers: List[Dict[str, Any]] = list(cfg.get("water_purity_tiers", []))
+        self.chemical_grades: List[Dict[str, Any]] = list(cfg.get("chemical_grades", []))
+        self.display_high_value_threshold = float(cfg.get("display_high_value_threshold", 350.0))
+        self.high_value_buyer_price_mult = float(cfg.get("high_value_buyer_price_mult", 1.25))
+        self.attractiveness_demand_per_tier = float(cfg.get("attractiveness_demand_per_tier", 0.05))
 
     def _aggregate_modifiers(self) -> Dict[str, float]:
         mods: Dict[str, float] = {
@@ -174,6 +182,9 @@ class ProbablyStolenEnv(gym.Env):
             "starting_security_rep": 0.0,
             "wanted_bounty_mult": 1.0,
             "disable_wanted_npcs": 0.0,
+            "cartel_protection": 0.0,
+            "chem_grade_bonus": 0.0,
+            "night_watch_immunity": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -213,6 +224,8 @@ class ProbablyStolenEnv(gym.Env):
         layout.append(("JOE_TOGGLE_PROTECTION", ""))
         for srv in self.joe_services:
             layout.append(("JOE_SERVICE", srv["id"]))
+        layout.append(("JACKSON_INVEST", ""))
+        layout.append(("JACKSON_BUY_SPECIAL", ""))
         layout.append(("PROCEED_TO_DAY", ""))
 
         layout.append(("SELL_LOW_MARGIN", ""))
@@ -220,6 +233,7 @@ class ProbablyStolenEnv(gym.Env):
         layout.append(("SELL_HIGH_MARGIN", ""))
         layout.append(("BULK_SELL_BEST", ""))
         layout.append(("REPORT_WANTED", ""))
+        layout.append(("ACCEPT_RETIRED_NPC", ""))
 
         layout.append(("NIGHT_SCAVENGE", ""))
         layout.append(("NIGHT_BLACK_MARKET", ""))
@@ -242,15 +256,18 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_JOE_TOGGLE_PROTECTION = self.ACTION_BUY_EQUIP_END
         self.ACTION_JOE_SERVICE_START = self.ACTION_JOE_TOGGLE_PROTECTION + 1
         self.ACTION_JOE_SERVICE_END = self.ACTION_JOE_SERVICE_START + self.n_joe_services
-        self.ACTION_PROCEED_TO_DAY = self.ACTION_JOE_SERVICE_END
+        self.ACTION_JACKSON_INVEST = self.ACTION_JOE_SERVICE_END
+        self.ACTION_JACKSON_BUY_SPECIAL = self.ACTION_JACKSON_INVEST + 1
+        self.ACTION_PROCEED_TO_DAY = self.ACTION_JACKSON_BUY_SPECIAL + 1
 
         self.ACTION_SELL_LOW = self.ACTION_PROCEED_TO_DAY + 1
         self.ACTION_SELL_NORMAL = self.ACTION_SELL_LOW + 1
         self.ACTION_SELL_HIGH = self.ACTION_SELL_LOW + 2
         self.ACTION_BULK_SELL = self.ACTION_SELL_LOW + 3
         self.ACTION_REPORT_WANTED = self.ACTION_SELL_LOW + 4
+        self.ACTION_ACCEPT_RETIRED = self.ACTION_SELL_LOW + 5
 
-        self.ACTION_NIGHT_SCAVENGE = self.ACTION_REPORT_WANTED + 1
+        self.ACTION_NIGHT_SCAVENGE = self.ACTION_ACCEPT_RETIRED + 1
         self.ACTION_NIGHT_BLACK_MARKET = self.ACTION_NIGHT_SCAVENGE + 1
         self.ACTION_NIGHT_DESTROY_EVIDENCE = self.ACTION_NIGHT_SCAVENGE + 2
         self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 3
@@ -264,8 +281,8 @@ class ProbablyStolenEnv(gym.Env):
         assert self.ACTION_SUNDAY_DEFAULT == self.n_actions - 1
 
     def _build_observation_layout(self) -> None:
-        # 20 scalar features + n_factions + n_items * 4 + n_equip
-        self.obs_scalar_count = 20
+        # 26 scalar features + n_factions + n_items * 4 + n_equip
+        self.obs_scalar_count = 26
         self.obs_rep_start = self.obs_scalar_count
         self.obs_item_start = self.obs_rep_start + self.n_factions
         self.obs_equip_start = self.obs_item_start + self.n_items * 4
@@ -314,6 +331,11 @@ class ProbablyStolenEnv(gym.Env):
         self.sell_referral_days = 0
         self.captured_wanted: set[str] = set()
         self.active_wanted_npc: Optional[Dict[str, Any]] = None
+        self.active_retired_npc: Optional[Dict[str, Any]] = None
+        self.jackson_level = 0
+        self.investigation_progress = 0.0
+        self.water_purity = 0.985 if "water_purifier" in (self.specialization.get("starting_equipment", []) or []) else 0.96
+        self.chem_grade_idx = 2 if self.mods["chem_grade_bonus"] >= 1.0 else 1
 
         self.item_qty = np.zeros(self.n_items, dtype=np.float64)
         self.item_heat = np.zeros(self.n_items, dtype=np.float64)
@@ -478,6 +500,47 @@ class ProbablyStolenEnv(gym.Env):
                 val += float(self.equipment_costs[i]) * 0.5
         return val
 
+    def _has_burglary_immunity(self) -> bool:
+        if self.mods["cartel_protection"] >= 1.0:
+            return True
+        if self.mods["night_watch_immunity"] >= 1.0:
+            return True
+        if "Security" in self.faction_index and self.reputation[self.faction_index["Security"]] >= 100.0:
+            return True
+        return False
+
+    def _display_value(self) -> float:
+        val = 0.0
+        for i, item in enumerate(self.items):
+            if self.item_qty[i] > 0:
+                val += float(self.item_qty[i]) * float(item.get("base_retail_price", 10.0))
+        return val
+
+    def _attractiveness_tier(self) -> int:
+        return int(np.sum(self.owned_equipment > 0.5)) + int(self.jackson_level)
+
+    def _water_purity_mult(self) -> float:
+        mult = 1.0
+        for tier in self.water_purity_tiers:
+            if self.water_purity >= float(tier.get("min_purity", 0.0)):
+                mult = float(tier.get("price_mult", 1.0))
+        return mult
+
+    def _chem_grade_mult(self) -> float:
+        if not self.chemical_grades:
+            return 1.0
+        idx = min(len(self.chemical_grades) - 1, max(0, int(self.chem_grade_idx)))
+        return float(self.chemical_grades[idx].get("price_mult", 1.0))
+
+    def _jackson_special_cost(self) -> float:
+        base_sum = 0.0
+        for iid in self.jackson_cfg.get("special_items", []) or []:
+            if iid in self.item_index:
+                base_sum += float(self.items[self.item_index[iid]].get("base_wholesale_price", 50.0))
+        if self.day % 7 == 1 and self.jackson_level >= int(self.jackson_cfg.get("max_level", 2)):
+            return base_sum * float(self.jackson_cfg.get("monday_price_mult", 1.50))
+        return base_sum * float(self.jackson_cfg.get("sunday_discount", 0.85))
+
     def _obs(self) -> np.ndarray:
         obs = np.zeros(self.obs_size, dtype=np.float32)
         obs[0] = min(1.0, self.day / max(1, self.max_days))
@@ -503,6 +566,12 @@ class ProbablyStolenEnv(gym.Env):
             if self.active_wanted_npc is not None
             else 0.0
         )
+        obs[20] = min(1.0, max(0.0, self.investigation_progress / 100.0))
+        obs[21] = min(1.0, max(0.0, self.jackson_level / 2.0))
+        obs[22] = min(1.0, max(0.0, self.water_purity))
+        obs[23] = min(1.0, max(0.0, self.chem_grade_idx / 3.0))
+        obs[24] = 1.0 if self._display_value() >= self.display_high_value_threshold else 0.0
+        obs[25] = 1.0 if self.active_retired_npc is not None else 0.0
 
         for fi in range(self.n_factions):
             obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 100.0) / 200.0, 0.0, 1.0))
@@ -575,6 +644,16 @@ class ProbablyStolenEnv(gym.Env):
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
                         ):
                             mask[self.ACTION_JOE_SERVICE_START + si] = True
+                # Dr. Jackson: invest on Sat/Mon if not maxed; special stock on Sat (85% Sunday discount) or Mon (150% maxed)
+                max_lvl = int(self.jackson_cfg.get("max_level", 2))
+                invest_costs = self.jackson_cfg.get("invest_costs", [400.0, 800.0])
+                if self.jackson_level < max_lvl and (self.day % 7 in (1, 6)):
+                    icost = float(invest_costs[self.jackson_level])
+                    if self.cash + 1e-9 >= icost:
+                        mask[self.ACTION_JACKSON_INVEST] = True
+                is_jackson_open = (self.day % 7 == 6) or (self.day % 7 == 1 and self.jackson_level >= max_lvl)
+                if is_jackson_open and self.cash + 1e-9 >= self._jackson_special_cost():
+                    mask[self.ACTION_JACKSON_BUY_SPECIAL] = True
             mask[self.ACTION_PROCEED_TO_DAY] = True
 
         elif self.phase == PHASE_DAYTIME:
@@ -585,6 +664,12 @@ class ProbablyStolenEnv(gym.Env):
                 mask[self.ACTION_BULK_SELL] = True
             if self.active_wanted_npc is not None:
                 mask[self.ACTION_REPORT_WANTED] = True
+            if self.active_retired_npc is not None:
+                cost = float(self.active_retired_npc.get("qty", 1)) * float(
+                    self.items[self.item_index[self.active_retired_npc["item_id"]]].get("base_wholesale_price", 10.0)
+                ) * float(self.active_retired_npc.get("cost_mult", 0.75))
+                if self.cash + 1e-9 >= cost:
+                    mask[self.ACTION_ACCEPT_RETIRED] = True
 
         elif self.phase == PHASE_NIGHT:
             mask[self.ACTION_NIGHT_SCAVENGE] = True
@@ -629,9 +714,12 @@ class ProbablyStolenEnv(gym.Env):
         elif self.phase == PHASE_DAYTIME:
             if action == self.ACTION_REPORT_WANTED and self.active_wanted_npc is not None:
                 self._report_wanted_npc()
+            elif action == self.ACTION_ACCEPT_RETIRED and self.active_retired_npc is not None:
+                self._accept_retired_npc()
             else:
                 self._step_daytime(action)
                 self.active_wanted_npc = None
+                self.active_retired_npc = None
                 self.phase = PHASE_NIGHT
         elif self.phase == PHASE_NIGHT:
             self._step_night(action)
@@ -720,6 +808,23 @@ class ProbablyStolenEnv(gym.Env):
                         self.item_qty[idx] += float(qty)
                 if self.record_metrics:
                     self._metrics["joe_services_used"] += 1
+        elif action == self.ACTION_JACKSON_INVEST:
+            max_lvl = int(self.jackson_cfg.get("max_level", 2))
+            invest_costs = self.jackson_cfg.get("invest_costs", [400.0, 800.0])
+            if self.jackson_level < max_lvl:
+                icost = float(invest_costs[self.jackson_level])
+                if self.cash + 1e-9 >= icost:
+                    self.cash -= icost
+                    self.jackson_level += 1
+        elif action == self.ACTION_JACKSON_BUY_SPECIAL:
+            cost = self._jackson_special_cost()
+            if self.cash + 1e-9 >= cost:
+                self.cash -= cost
+                for iid in self.jackson_cfg.get("special_items", []) or []:
+                    if iid in self.item_index:
+                        idx = self.item_index[iid]
+                        self.item_qty[idx] += 1.0
+                        self.item_quality[idx] = 1.0
 
         if self.morning_actions_used >= MAX_MORNING_ACTIONS:
             self.phase = PHASE_DAYTIME
@@ -739,6 +844,22 @@ class ProbablyStolenEnv(gym.Env):
         if self.record_metrics:
             self._metrics["wanted_bounties_earned"] += bounty
             self._metrics["wanted_captured_count"] += 1
+
+    def _accept_retired_npc(self) -> None:
+        npc = self.active_retired_npc
+        if npc is None:
+            return
+        iid = npc["item_id"]
+        if iid in self.item_index:
+            idx = self.item_index[iid]
+            qty = float(npc.get("qty", 1.0))
+            cost = qty * float(self.items[idx].get("base_wholesale_price", 10.0)) * float(npc.get("cost_mult", 0.75))
+            if self.cash + 1e-9 >= cost:
+                self.cash -= cost
+                self.item_qty[idx] += qty
+                self.item_quality[idx] = 1.0
+                self._apply_rep(npc.get("rep_faction", "Lower Levels"), float(npc.get("rep_gain", 2.5)))
+        self.active_retired_npc = None
 
     def _step_daytime(self, action: int) -> None:
         if self.record_metrics:
@@ -764,6 +885,10 @@ class ProbablyStolenEnv(gym.Env):
         equip_retail = self._equip_effect("retail_price_mult", default=1.0, multiplicative=True)
         if self.sell_referral_days > 0:
             equip_retail *= 1.10
+        if self.jackson_level > 0:
+            equip_retail *= 1.0 + self.jackson_level * float(self.jackson_cfg.get("investment_retail_bonus_per_level", 0.06))
+        high_value_buyer = self._display_value() >= self.display_high_value_threshold
+        attract_mult = 1.0 + self._attractiveness_tier() * self.attractiveness_demand_per_tier
         equip_demand_bonus = self._equip_effect("daily_demand_bonus", default=0.0, multiplicative=False)
         water_retail = self._equip_effect("water_retail_mult", default=1.0, multiplicative=True)
 
@@ -790,9 +915,13 @@ class ProbablyStolenEnv(gym.Env):
                 * (0.65 + 0.35 * qual)
             )
             if item.get("category") == "water":
-                unit_price *= water_retail
+                unit_price *= water_retail * self._water_purity_mult()
+            elif item.get("category") == "contraband":
+                unit_price *= self._chem_grade_mult()
+            if high_value_buyer and base_price >= 50.0:
+                unit_price *= self.high_value_buyer_price_mult
 
-            demand = base_demand * demand_mult * diff_demand * (0.85 + 0.30 * market)
+            demand = base_demand * demand_mult * diff_demand * attract_mult * (0.85 + 0.30 * market)
             demand *= float(self._np_random.uniform(0.80, 1.20))
             sold = min(qty, max(0.0, demand))
             if sold <= 0.0:
@@ -1015,7 +1144,7 @@ class ProbablyStolenEnv(gym.Env):
             else:
                 self.joe_protection_active = False
 
-        if self.day >= prot_unlock:
+        if self.day >= prot_unlock and not self._has_burglary_immunity():
             burg_prob = float(self.joe_cfg.get("burglary_base_prob", 0.14))
             mit = float(self.joe_cfg.get("burglary_protection_mitigation", 0.85))
             if self._np_random.random() < burg_prob:
@@ -1034,6 +1163,21 @@ class ProbablyStolenEnv(gym.Env):
             self.buy_referral_days -= 1
         if self.sell_referral_days > 0:
             self.sell_referral_days -= 1
+
+        # Purifier & Chem Grade progression
+        if self._has_equip("water_purifier"):
+            target_purity = 0.9995 if self._has_equip("bottle_printer") else 0.992
+            self.water_purity = min(1.0, max(self.water_purity, target_purity))
+        if self.mods["chem_grade_bonus"] >= 1.0 and self._has_equip("hidden_stash"):
+            self.chem_grade_idx = 3  # Pharma Grade
+        elif self._has_equip("hidden_stash"):
+            self.chem_grade_idx = max(self.chem_grade_idx, 2)  # Starch Grade
+
+        # Security Investigation Progress
+        if self.suspicion >= 40.0:
+            self.investigation_progress = min(100.0, self.investigation_progress + (self.suspicion - 35.0) * 0.25)
+        elif self.suspicion < 25.0:
+            self.investigation_progress = max(0.0, self.investigation_progress - 2.0)
 
         if self.record_metrics:
             nw = self._net_worth()
@@ -1087,6 +1231,16 @@ class ProbablyStolenEnv(gym.Env):
                         self.active_wanted_npc = npc
                         break
 
+        # Roll Retired NPC visit
+        self.active_retired_npc = None
+        if self.retired_npcs:
+            shuffled_ret = list(self.retired_npcs)
+            self._np_random.shuffle(shuffled_ret)
+            for npc in shuffled_ret:
+                if self._np_random.random() < float(npc.get("visit_prob", 0.03)):
+                    self.active_retired_npc = npc
+                    break
+
         for ev in self.events:
             if self.day < int(ev.get("min_day", 1)):
                 continue
@@ -1131,9 +1285,9 @@ class ProbablyStolenEnv(gym.Env):
         self.reputation[idx] = float(np.clip(self.reputation[idx] + adj, -100.0, 100.0))
 
     def _check_global_termination(self) -> float:
-        if self.suspicion >= 100.0:
+        if self.suspicion >= 100.0 or self.investigation_progress >= 100.0:
             self.terminated = True
-            self.termination_reason = "arrested"
+            self.termination_reason = "arrested" if self.suspicion >= 100.0 else "investigation_complete"
             return -1000.0
         if np.any(self.reputation <= -100.0):
             self.terminated = True

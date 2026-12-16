@@ -85,6 +85,14 @@
         "disable_wanted_npcs": 1.0,
         "starting_cash_bonus": 100.0
       }
+    },
+    {
+      "id": "night_watch",
+      "name": "Night Watch",
+      "description": "Keeps guard overnight, preventing burglaries without needing Joe Wild's protection service.",
+      "effects": {
+        "night_watch_immunity": 1.0
+      }
     }
   ]
 }

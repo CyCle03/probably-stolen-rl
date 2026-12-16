@@ -134,5 +134,23 @@
       "security_rep_gain": 4.0,
       "visit_prob": 0.07
     }
+  ],
+  "dr_jackson": {
+    "invest_costs": [400.0, 800.0],
+    "max_level": 2,
+    "sunday_discount": 0.85,
+    "monday_price_mult": 1.50,
+    "investment_retail_bonus_per_level": 0.06,
+    "special_items": ["black_market_tech", "contraband_meds", "stolen_jewelry"]
+  },
+  "retired_npcs": [
+    {"id": "retired_aquafarmer", "name": "Retired Aquafarmer", "item_id": "purified_water", "qty": 6, "cost_mult": 0.75, "rep_faction": "Lower Levels", "rep_gain": 3.0, "visit_prob": 0.03},
+    {"id": "retired_chemist", "name": "Retired Chemist", "item_id": "contraband_meds", "qty": 3, "cost_mult": 0.80, "rep_faction": "Revolution", "rep_gain": 3.0, "visit_prob": 0.025},
+    {"id": "retired_farmer", "name": "Retired Farmer", "item_id": "canned_food", "qty": 5, "cost_mult": 0.70, "rep_faction": "Lower Levels", "rep_gain": 3.0, "visit_prob": 0.03},
+    {"id": "retired_gunsmith", "name": "Retired Gunsmith", "item_id": "black_market_tech", "qty": 2, "cost_mult": 0.85, "rep_faction": "Revolution", "rep_gain": 4.0, "visit_prob": 0.02},
+    {"id": "retired_junker", "name": "Retired Junker", "item_id": "scrap_metal", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "visit_prob": 0.035},
+    {"id": "retired_rancher", "name": "Retired Rancher", "item_id": "rat_meat", "qty": 8, "cost_mult": 0.65, "rep_faction": "Lower Levels", "rep_gain": 2.5, "visit_prob": 0.035},
+    {"id": "retired_water_merchant", "name": "Retired Water Merchant", "item_id": "purified_water", "qty": 8, "cost_mult": 0.70, "rep_faction": "Security", "rep_gain": 3.0, "visit_prob": 0.03},
+    {"id": "retired_winemaker", "name": "Retired Winemaker", "item_id": "canned_food", "qty": 4, "cost_mult": 0.75, "rep_faction": "Security", "rep_gain": 3.0, "visit_prob": 0.025}
   ]
 }

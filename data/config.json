@@ -1,6 +1,23 @@
 {
   "base_starting_cash": 600.0,
   "factions": ["Security", "Lower Levels", "Revolution"],
+  "display_high_value_threshold": 350.0,
+  "high_value_buyer_price_mult": 1.25,
+  "attractiveness_demand_per_tier": 0.05,
+  "water_purity_tiers": [
+    {"id": "gutterflow", "name": "Gutterflow", "min_purity": 0.0, "price_mult": 0.35},
+    {"id": "rustwater", "name": "Rustwater", "min_purity": 0.90, "price_mult": 0.55},
+    {"id": "ghostwater", "name": "Ghostwater", "min_purity": 0.96, "price_mult": 0.75},
+    {"id": "basewater", "name": "Basewater", "min_purity": 0.98, "price_mult": 1.00},
+    {"id": "high_quality_water", "name": "High-Quality Water", "min_purity": 0.99, "price_mult": 1.30},
+    {"id": "pure_water", "name": "Pure Water", "min_purity": 0.999, "price_mult": 1.65}
+  ],
+  "chemical_grades": [
+    {"id": "trash", "name": "Trash Grade", "price_mult": 0.30},
+    {"id": "junk", "name": "Junk Grade", "price_mult": 0.60},
+    {"id": "starch", "name": "Starch Grade", "price_mult": 1.00},
+    {"id": "pharma", "name": "Pharma Grade", "price_mult": 1.75}
+  ],
   "buyout": {
     "cash_base_price": 12000.0,
     "cash_escalation_start_day": 50,

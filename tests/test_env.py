@@ -44,7 +44,7 @@ def test_random_1000_episodes_speed_and_safety():
 
 def test_all_difficulties_and_specializations():
     for diff in ["Mark Up", "Thin Margins", "Red Ink"]:
-        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger"]:
+        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist"]:
             env = ProbablyStolenEnv(difficulty=diff, specialization=spec, perks=["vigilant", "diplomatic"], seed=1)
             obs, info = env.reset()
             assert obs.shape == env.observation_space.shape
@@ -156,3 +156,46 @@ def test_joe_wild_and_wanted_npcs():
     assert env.cash == pytest.approx(cash_before + 1500.0 * 1.5)
     assert env.phase == 1  # Stays in daytime to finish sales
     assert env.active_wanted_npc is None
+
+
+def test_advanced_mechanics_jackson_immunity_purity_chem_retired():
+    # Chemist cartel protection + Night Watch immunity + Security 100 immunity
+    chem_env = ProbablyStolenEnv(specialization="chemist", perks=["night_watch"], seed=10)
+    assert chem_env._has_burglary_immunity() is True
+    assert chem_env._chem_grade_mult() >= 1.0  # Starts at Starch Grade
+
+    sec_env = ProbablyStolenEnv(specialization="apprentice", seed=11)
+    assert sec_env._has_burglary_immunity() is False
+    sec_env.reputation[sec_env.faction_index["Security"]] = 100.0
+    assert sec_env._has_burglary_immunity() is True
+
+    # Dr. Jackson invest -> max level -> Monday 150% special stock
+    sec_env.day = 6
+    sec_env.phase = 0
+    sec_env.cash = 3000.0
+    assert sec_env.action_masks()[sec_env.ACTION_JACKSON_INVEST]
+    sec_env.step(sec_env.ACTION_JACKSON_INVEST)
+    assert sec_env.jackson_level == 1
+    sec_env.step(sec_env.ACTION_JACKSON_INVEST)
+    assert sec_env.jackson_level == 2
+
+    sec_env.day = 8  # Monday (8 % 7 == 1)
+    sec_env.phase = 0
+    sec_env.morning_actions_used = 0
+    assert sec_env.action_masks()[sec_env.ACTION_JACKSON_BUY_SPECIAL]
+    sec_env.step(sec_env.ACTION_JACKSON_BUY_SPECIAL)
+
+    # Display value >= 350 & Retired NPC
+    assert sec_env._display_value() >= 350.0
+    sec_env.phase = 1
+    sec_env.active_retired_npc = {
+        "id": "retired_aquafarmer",
+        "item_id": "purified_water",
+        "qty": 6,
+        "cost_mult": 0.75,
+        "rep_faction": "Lower Levels",
+        "rep_gain": 3.0,
+    }
+    assert sec_env.action_masks()[sec_env.ACTION_ACCEPT_RETIRED]
+    sec_env.step(sec_env.ACTION_ACCEPT_RETIRED)
+    assert sec_env.active_retired_npc is None

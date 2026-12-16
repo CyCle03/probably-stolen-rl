@@ -124,6 +124,33 @@
         "water_production_bonus": 0,
         "fence_sell_bonus": 1.05
       }
+    },
+    {
+      "id": "chemist",
+      "name": "Chemist",
+      "description": "Protected by the Cartel (no Joe Wild protection needed). Refines chemical goods to Pharma Grade for premium payouts.",
+      "starting_equipment_cost": 220.0,
+      "starting_items": {
+        "contraband_meds": 4,
+        "purified_water": 6
+      },
+      "starting_equipment": ["hidden_stash"],
+      "starting_reputation": {
+        "Security": -10.0,
+        "Lower Levels": 10.0,
+        "Revolution": 10.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 0.95,
+        "heat_gain_mult": 0.85,
+        "wholesale_discount": 0.05,
+        "retail_price_mult": 1.08,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.15,
+        "cartel_protection": 1.0,
+        "chem_grade_bonus": 1.0
+      }
     }
   ]
 }
