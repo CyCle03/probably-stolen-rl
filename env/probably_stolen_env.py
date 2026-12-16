@@ -140,8 +140,8 @@ class ProbablyStolenEnv(gym.Env):
         self.buyout_daily_inc = float(self.diff_cfg.get("buyout_daily_increase", buyout_cfg.get("cash_daily_increase", 50.0)))
         self.buyout_cap = self.buyout_base + float(self.diff_cfg.get("buyout_cap_bonus", 5000.0))
 
-        self.mortgage_min_cash = float(buyout_cfg.get("mortgage_min_cash", 4000.0))
         self.mortgage_down_payment = float(self.diff_cfg.get("mortgage_down_payment", buyout_cfg.get("mortgage_down_payment", 2000.0)))
+        self.mortgage_min_cash = 2.0 * self.mortgage_down_payment  # PlayerStore.CanBeOfferedMortgage: playerCash >= 2 * GetMortgageDownPayment()
         self.mortgage_weekly_payment = float(self.diff_cfg.get("mortgage_weekly_payment", buyout_cfg.get("mortgage_weekly_payment", 930.0)))
         self.mortgage_total_weeks = int(self.diff_cfg.get("mortgage_total_weeks", buyout_cfg.get("mortgage_total_weeks", 12)))
 
