@@ -44,7 +44,7 @@ def test_random_1000_episodes_speed_and_safety():
 
 def test_all_difficulties_and_specializations():
     for diff in ["Mark Up", "Thin Margins", "Red Ink"]:
-        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist"]:
+        for spec in ["rat_wrangler", "apprentice", "water_merchant", "fence", "scavenger", "chemist", "hydroponic_farmer", "aquafarmer"]:
             env = ProbablyStolenEnv(difficulty=diff, specialization=spec, perks=["vigilant", "diplomatic"], seed=1)
             obs, info = env.reset()
             assert obs.shape == env.observation_space.shape
@@ -199,3 +199,25 @@ def test_advanced_mechanics_jackson_immunity_purity_chem_retired():
     assert sec_env.action_masks()[sec_env.ACTION_ACCEPT_RETIRED]
     sec_env.step(sec_env.ACTION_ACCEPT_RETIRED)
     assert sec_env.active_retired_npc is None
+
+
+def test_breeding_butcher_and_weight_aging():
+    # Aquafarmer fish breeding + caviar butcher
+    aqua = ProbablyStolenEnv(specialization="aquafarmer", seed=55)
+    aqua.fish_population = 5.0
+    aqua.phase = 2
+    assert aqua.action_masks()[aqua.ACTION_NIGHT_BUTCHER]
+    aqua.step(aqua.ACTION_NIGHT_BUTCHER)
+    assert aqua.item_qty[aqua.item_index["fish_fillet"]] > 4.0
+    assert aqua.item_qty[aqua.item_index["caviar_jar"]] > 0.9
+    assert aqua.fish_population == pytest.approx(2.35)  # 2.0 breeding pair + 0.35 nightly breed
+
+    # Weight growth up to optimal age and aging weight loss after optimal age
+    rat = ProbablyStolenEnv(specialization="rat_wrangler", seed=57)
+    w0 = rat.rat_avg_weight
+    rat._phase_night_events_and_decay()
+    assert rat.rat_avg_weight > w0
+    rat.rat_avg_age = 10.0
+    w_peak = rat.rat_avg_weight
+    rat._phase_night_events_and_decay()
+    assert rat.rat_avg_weight < w_peak

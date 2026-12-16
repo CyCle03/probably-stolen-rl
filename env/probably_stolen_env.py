@@ -164,6 +164,7 @@ class ProbablyStolenEnv(gym.Env):
         self.display_high_value_threshold = float(cfg.get("display_high_value_threshold", 350.0))
         self.high_value_buyer_price_mult = float(cfg.get("high_value_buyer_price_mult", 1.25))
         self.attractiveness_demand_per_tier = float(cfg.get("attractiveness_demand_per_tier", 0.05))
+        self.breeding_cfg: Dict[str, Any] = dict(cfg.get("breeding", {}))
 
     def _aggregate_modifiers(self) -> Dict[str, float]:
         mods: Dict[str, float] = {
@@ -189,6 +190,8 @@ class ProbablyStolenEnv(gym.Env):
             "chem_grade_bonus": 0.0,
             "night_watch_immunity": 0.0,
             "no_night_sleep_penalty": 0.0,
+            "starting_rats": 0.0,
+            "starting_fish": 0.0,
         }
         mult_keys = {
             "scavenge_yield_mult",
@@ -244,6 +247,7 @@ class ProbablyStolenEnv(gym.Env):
         layout.append(("NIGHT_DESTROY_EVIDENCE", ""))
         layout.append(("NIGHT_REST", ""))
         layout.append(("NIGHT_PRODUCE_WATER", ""))
+        layout.append(("NIGHT_BUTCHER", ""))
 
         layout.append(("SUNDAY_PAY_RENT", ""))
         layout.append(("SUNDAY_BUYOUT_CASH", ""))
@@ -276,8 +280,9 @@ class ProbablyStolenEnv(gym.Env):
         self.ACTION_NIGHT_DESTROY_EVIDENCE = self.ACTION_NIGHT_SCAVENGE + 2
         self.ACTION_NIGHT_REST = self.ACTION_NIGHT_SCAVENGE + 3
         self.ACTION_NIGHT_WATER = self.ACTION_NIGHT_SCAVENGE + 4
+        self.ACTION_NIGHT_BUTCHER = self.ACTION_NIGHT_SCAVENGE + 5
 
-        self.ACTION_SUNDAY_PAY_RENT = self.ACTION_NIGHT_WATER + 1
+        self.ACTION_SUNDAY_PAY_RENT = self.ACTION_NIGHT_BUTCHER + 1
         self.ACTION_SUNDAY_BUYOUT = self.ACTION_SUNDAY_PAY_RENT + 1
         self.ACTION_SUNDAY_MORTGAGE = self.ACTION_SUNDAY_PAY_RENT + 2
         self.ACTION_SUNDAY_DEFAULT = self.ACTION_SUNDAY_PAY_RENT + 3
@@ -285,8 +290,8 @@ class ProbablyStolenEnv(gym.Env):
         assert self.ACTION_SUNDAY_DEFAULT == self.n_actions - 1
 
     def _build_observation_layout(self) -> None:
-        # 26 scalar features + n_factions + n_items * 4 + n_equip
-        self.obs_scalar_count = 26
+        # 30 scalar features + n_factions + n_items * 4 + n_equip
+        self.obs_scalar_count = 30
         self.obs_rep_start = self.obs_scalar_count
         self.obs_item_start = self.obs_rep_start + self.n_factions
         self.obs_equip_start = self.obs_item_start + self.n_items * 4
@@ -343,6 +348,12 @@ class ProbablyStolenEnv(gym.Env):
         self.water_purity = 0.985 if "water_purifier" in (self.specialization.get("starting_equipment", []) or []) else 0.96
         self.chem_grade_idx = 2 if self.mods["chem_grade_bonus"] >= 1.0 else 1
         self.next_day_customer_penalty = 0
+        self.rat_population = float(self.mods["starting_rats"])
+        self.rat_avg_weight = 1.0 if self.rat_population > 0 else 0.0
+        self.rat_avg_age = 1.0 if self.rat_population > 0 else 0.0
+        self.fish_population = float(self.mods["starting_fish"])
+        self.fish_avg_weight = 1.0 if self.fish_population > 0 else 0.0
+        self.fish_avg_age = 1.0 if self.fish_population > 0 else 0.0
         self.last_step_accounting: Dict[str, float] = {
             "revenue": 0.0,
             "expenses": 0.0,
@@ -397,6 +408,7 @@ class ProbablyStolenEnv(gym.Env):
                 "NIGHT_DESTROY_EVIDENCE": 0,
                 "NIGHT_REST": 0,
                 "NIGHT_PRODUCE_WATER": 0,
+                "NIGHT_BUTCHER": 0,
             },
             "margin_action_counts": {
                 "SELL_LOW_MARGIN": 0,
@@ -616,6 +628,10 @@ class ProbablyStolenEnv(gym.Env):
         obs[23] = min(1.0, max(0.0, self.chem_grade_idx / 3.0))
         obs[24] = 1.0 if self._display_value() >= self.display_high_value_threshold else 0.0
         obs[25] = 1.0 if self.active_retired_npc is not None else 0.0
+        obs[26] = min(1.0, max(0.0, self.rat_population / max(1.0, float(self.breeding_cfg.get("rat_max_pop", 12.0)))))
+        obs[27] = min(1.0, max(0.0, self.fish_population / max(1.0, float(self.breeding_cfg.get("fish_max_pop", 10.0)))))
+        obs[28] = min(1.0, max(0.0, self.rat_avg_weight / max(1.0, float(self.breeding_cfg.get("rat_max_weight", 2.2)))))
+        obs[29] = min(1.0, max(0.0, self.fish_avg_weight / max(1.0, float(self.breeding_cfg.get("fish_max_weight", 2.6)))))
 
         for fi in range(self.n_factions):
             obs[self.obs_rep_start + fi] = float(np.clip((self.reputation[fi] + 100.0) / 200.0, 0.0, 1.0))
@@ -691,6 +707,11 @@ class ProbablyStolenEnv(gym.Env):
                     mask[self.ACTION_JOE_TOGGLE_PROTECTION] = True
                 if self.day >= int(self.joe_cfg.get("network_unlock_day", 7)):
                     for si, srv in enumerate(self.joe_services):
+                        req_eq = srv.get("requires_equipment")
+                        if req_eq and not self._has_equip(req_eq):
+                            continue
+                        if srv.get("one_time", False) and srv["id"] in self.used_joe_services:
+                            continue
                         if (
                             self.cash + 1e-9 >= float(srv.get("cost_cash", 0.0))
                             and self.wild_favor + 1e-9 >= float(srv.get("cost_favor", 0.0))
@@ -730,6 +751,8 @@ class ProbablyStolenEnv(gym.Env):
             mask[self.ACTION_NIGHT_REST] = True
             if self._has_water_production():
                 mask[self.ACTION_NIGHT_WATER] = True
+            if self.rat_population >= 3.0 or self.fish_population >= 3.0:
+                mask[self.ACTION_NIGHT_BUTCHER] = True
 
         elif self.phase == PHASE_SUNDAY:
             required = self._sunday_required_payment()
@@ -842,6 +865,10 @@ class ProbablyStolenEnv(gym.Env):
                 self.cash -= cost
                 self.last_step_accounting["expenses"] += cost
                 self.owned_equipment[ei] = 1.0
+                if self.equipment[ei]["id"] == "aquaculture_tank" and self.fish_population < 2.0:
+                    self.fish_population = 2.0
+                    self.fish_avg_weight = 1.0
+                    self.fish_avg_age = 1.0
                 if self.record_metrics:
                     eid = self.equipment[ei]["id"]
                     rec = self._metrics["equipment_records"][eid]
@@ -1143,6 +1170,38 @@ class ProbablyStolenEnv(gym.Env):
             if self.mods["no_night_sleep_penalty"] < 0.5:
                 self.next_day_customer_penalty = 1
 
+        elif action == self.ACTION_NIGHT_BUTCHER and (self.rat_population >= 3.0 or self.fish_population >= 3.0):
+            # Butcher surplus animals while keeping 2.0 breeding pair; meat yield scales with weight
+            if self.rat_population >= 3.0:
+                butchered_rats = np.floor(self.rat_population - 2.0)
+                w_r = max(0.3, float(self.rat_avg_weight))
+                self.rat_population = max(0.0, self.rat_population - butchered_rats)
+                self.rat_avg_age = 2.0 if self.rat_population > 0 else 0.0
+                if "rat_meat" in self.item_index:
+                    r_idx = self.item_index["rat_meat"]
+                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                    self.item_qty[r_idx] += min(room, butchered_rats * 2.0 * w_r)
+                if "scrap_metal" in self.item_index:
+                    s_idx = self.item_index["scrap_metal"]
+                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                    self.item_qty[s_idx] += min(room, butchered_rats * 0.5)
+            if self.fish_population >= 3.0:
+                had_caviar = self.fish_population >= 4.0
+                butchered_fish = np.floor(self.fish_population - 2.0)
+                w_f = max(0.4, float(self.fish_avg_weight))
+                self.fish_population = max(0.0, self.fish_population - butchered_fish)
+                self.fish_avg_age = 2.0 if self.fish_population > 0 else 0.0
+                if "fish_fillet" in self.item_index:
+                    f_idx = self.item_index["fish_fillet"]
+                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                    self.item_qty[f_idx] += min(room, butchered_fish * 2.0 * w_f)
+                if had_caviar and "caviar_jar" in self.item_index:
+                    c_idx = self.item_index["caviar_jar"]
+                    room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+                    self.item_qty[c_idx] += min(room, 1.0)
+            if self.mods["no_night_sleep_penalty"] < 0.5:
+                self.next_day_customer_penalty = 1
+
     def _step_sunday(self, action: int) -> float:
         required = self._sunday_required_payment()
         buyout_price = self._buyout_price()
@@ -1204,6 +1263,58 @@ class ProbablyStolenEnv(gym.Env):
                     self._add_equip_profit(
                         "water_purifier", eq_water * float(self.items[w_idx].get("base_wholesale_price", 12.0))
                     )
+
+        # Passive hydroponic harvest & animal breeding
+        hydro_prod = self._equip_effect("daily_hydro_production", default=0.0)
+        if hydro_prod > 0 and "hydro_produce" in self.item_index:
+            h_idx = self.item_index["hydro_produce"]
+            room = max(0.0, self._storage_capacity() - self._total_inventory_units())
+            added = min(room, hydro_prod)
+            self.item_qty[h_idx] += added
+            if self.record_metrics and added > 0 and self._has_equip("hydroponic_system"):
+                self._add_equip_profit("hydroponic_system", added * float(self.items[h_idx].get("base_wholesale_price", 26.0)))
+
+        if self.rat_population > 0:
+            self.rat_avg_age += 1.0
+            opt_r = float(self.breeding_cfg.get("rat_optimal_age", 6.0))
+            max_age_r = float(self.breeding_cfg.get("rat_max_age", 14.0))
+            if self.rat_avg_age <= opt_r:
+                self.rat_avg_weight = min(
+                    float(self.breeding_cfg.get("rat_max_weight", 2.2)),
+                    self.rat_avg_weight + float(self.breeding_cfg.get("rat_growth_per_day", 0.22)),
+                )
+            else:
+                self.rat_avg_weight = max(
+                    float(self.breeding_cfg.get("rat_min_weight", 0.4)),
+                    self.rat_avg_weight - float(self.breeding_cfg.get("rat_aging_loss_per_day", 0.14)),
+                )
+            if self.rat_avg_age >= max_age_r and self.rat_population > 2.0:
+                self.rat_population = max(2.0, self.rat_population - 0.5)
+        if self.rat_population >= 2.0:
+            max_r = float(self.breeding_cfg.get("rat_max_pop", 12.0))
+            rate_r = float(self.breeding_cfg.get("rat_breed_rate", 0.45))
+            self.rat_population = min(max_r, self.rat_population + rate_r)
+
+        if self._has_equip("aquaculture_tank") and self.fish_population > 0:
+            self.fish_avg_age += 1.0
+            opt_f = float(self.breeding_cfg.get("fish_optimal_age", 7.0))
+            max_age_f = float(self.breeding_cfg.get("fish_max_age", 16.0))
+            if self.fish_avg_age <= opt_f:
+                self.fish_avg_weight = min(
+                    float(self.breeding_cfg.get("fish_max_weight", 2.6)),
+                    self.fish_avg_weight + float(self.breeding_cfg.get("fish_growth_per_day", 0.25)),
+                )
+            else:
+                self.fish_avg_weight = max(
+                    float(self.breeding_cfg.get("fish_min_weight", 0.5)),
+                    self.fish_avg_weight - float(self.breeding_cfg.get("fish_aging_loss_per_day", 0.16)),
+                )
+            if self.fish_avg_age >= max_age_f and self.fish_population > 2.0:
+                self.fish_population = max(2.0, self.fish_population - 0.4)
+        if self._has_equip("aquaculture_tank") and self.fish_population >= 2.0:
+            max_f = float(self.breeding_cfg.get("fish_max_pop", 10.0))
+            rate_f = float(self.breeding_cfg.get("fish_breed_rate", 0.35))
+            self.fish_population = min(max_f, self.fish_population + rate_f)
 
         # Passive suspicion decay & security camera rep
         susp_decay = float(self.mods["suspicion_decay_bonus"]) + self._equip_effect("daily_suspicion_decay", default=0.0)

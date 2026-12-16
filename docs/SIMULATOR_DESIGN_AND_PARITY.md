@@ -60,11 +60,12 @@
 
 | 카테고리 | 구현 항목 | 데이터 파일 |
 | :--- | :--- | :--- |
-| **시작 직업 (6종)** | `rat_wrangler`(600cr), `apprentice`(550cr), `water_merchant`(400cr), `fence`(450cr, Sec -30), `scavenger`(550cr), `chemist`(300cr, 카르텔 보호) | [specializations.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/specializations.json) |
+| **시작 직업 (8종)** | `rat_wrangler`(600cr, 쥐 4마리), `apprentice`(550cr), `water_merchant`(400cr), `fence`(450cr, Sec -30), `scavenger`(550cr), `chemist`(300cr, 카르텔 보호), `hydroponic_farmer`(450cr, 수경재배기), `aquafarmer`(150cr, 양식장·물고기 3마리) | [specializations.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/specializations.json) |
 | **시작 퍽 (11종)** | `short_sleeper`, `proficient_scavenger`, `vigilant`, `savings`(+150cr), `diplomatic`, `silver_tongue`, `shady_connections`, `thrifty_tenant`, `model_citizen`, `known_snitch`, `night_watch` | [perks.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/perks.json) |
-| **거래 품목 (8종)** | `purified_water`, `rat_meat`, `scrap_metal`, `canned_food`, `electronics_scrap`, `contraband_meds`, `stolen_jewelry`, `black_market_tech` | [items.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/items.json) |
-| **설비/업그레이드 (6종)** | `water_purifier`, `bottle_printer`, `cleaning_robot`, `hidden_stash`, `security_camera`, `decorative_neon`(`is_decorative: true` 제외 가능) | [config.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/config.json) |
+| **거래 품목 (11종)** | 기존 8종 + `fish_fillet`(생선 필레), `caviar_jar`(캐비어), `hydro_produce`(수경재배 작물) | [items.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/items.json) |
+| **설비/업그레이드 (8종)** | 기존 6종 + `aquaculture_tank`(양식 수조), `hydroponic_system`(수경재배기, 일일 작물 생산) | [config.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/config.json) |
 | **조 와일드 (Joe Wild)** | 야간 보호(4일 차~), Wild's Favor, `wild_fixer` / `buy_referral` / `sell_referral` / `hypertech_smuggler`(7일 차~) | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
+| **사육·번식·도축** | 쥐(`rat_population` 최대 12) 및 물고기(`fish_population` 최대 10) 야간 번식, 일령(`age`)에 따른 성장(최적 일령까지 무게 증가) 및 노화(최적 일령 초과 시 무게 감소), `NIGHT_BUTCHER` 시 **현재 무게에 비례한 고기 수율** + 부산물(`scrap_metal`, `caviar_jar`) 획득 | [probably_stolen_env.py](file:///c:/Users/yechan/git/probably-stolen-rl/env/probably_stolen_env.py) |
 | **현상수배 NPC (9명)** | `Lou`(1,500), `The Butcher`(450), `Li Bei Wen`(400), `James Bailey`(300), `Odin Haraldsson`(300), `Leroy`(300), `John Smith`(125), `Juan`(125), `Arthur Lafleur`(100) | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
 | **은퇴한 NPC (8종)** | `RetiredAquafarmer`, `RetiredChemist`, `RetiredFarmer`, `RetiredGunsmith`, `RetiredJunker`, `RetiredRancher`, `RetiredWaterMerchant`, `RetiredWinemaker` (분야별 해금 + 7일 주기) | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |
 | **잭슨 박사 (Dr. Jackson)** | 투자 1~2단계, 토요일 85% 특가, 최대 투자 시 월요일 오픈 및 150% 고급 품목 매입 | [npcs.json](file:///c:/Users/yechan/git/probably-stolen-rl/data/npcs.json) |

@@ -2,6 +2,24 @@
   "base_starting_cash": 600.0,
   "base_storage_capacity": 80.0,
   "stash_storage_bonus": 40.0,
+  "breeding": {
+    "rat_max_pop": 12.0,
+    "fish_max_pop": 10.0,
+    "rat_breed_rate": 0.45,
+    "fish_breed_rate": 0.35,
+    "rat_optimal_age": 6.0,
+    "rat_max_age": 14.0,
+    "rat_growth_per_day": 0.22,
+    "rat_aging_loss_per_day": 0.14,
+    "rat_min_weight": 0.4,
+    "rat_max_weight": 2.2,
+    "fish_optimal_age": 7.0,
+    "fish_max_age": 16.0,
+    "fish_growth_per_day": 0.25,
+    "fish_aging_loss_per_day": 0.16,
+    "fish_min_weight": 0.5,
+    "fish_max_weight": 2.6
+  },
   "factions": ["Security", "Lower Levels", "Revolution"],
   "display_high_value_threshold": 350.0,
   "high_value_buyer_price_mult": 1.25,
@@ -46,8 +64,8 @@
       "daily_upkeep": 0.0,
       "wholesale_price_mult": 1.00,
       "retail_price_mult": 1.00,
-      "suspicion_gain_mult": 1.35,
-      "customer_demand_mult": 0.95
+      "suspicion_gain_mult": 1.45,
+      "customer_demand_mult": 0.85
     },
     "Red Ink": {
       "base_weekly_rent": 250.0,
@@ -108,6 +126,24 @@
       "effects": {
         "retail_price_mult": 1.08,
         "security_rep_daily": 0.5
+      }
+    },
+    {
+      "id": "aquaculture_tank",
+      "name": "Aquaculture Tank",
+      "cost": 340.0,
+      "is_decorative": false,
+      "effects": {
+        "enables_fish_breeding": 1.0
+      }
+    },
+    {
+      "id": "hydroponic_system",
+      "name": "Hydroponic System",
+      "cost": 310.0,
+      "is_decorative": false,
+      "effects": {
+        "daily_hydro_production": 2.0
       }
     },
     {

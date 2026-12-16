@@ -22,7 +22,8 @@
         "retail_price_mult": 1.0,
         "suspicion_decay_bonus": 0.5,
         "water_production_bonus": 0,
-        "fence_sell_bonus": 1.0
+        "fence_sell_bonus": 1.0,
+        "starting_rats": 2.0
       }
     },
     {
@@ -150,6 +151,56 @@
         "fence_sell_bonus": 1.15,
         "cartel_protection": 1.0,
         "chem_grade_bonus": 1.0
+      }
+    },
+    {
+      "id": "hydroponic_farmer",
+      "name": "Hydroponic Farmer",
+      "description": "Starts with 450 cr and a Hydroponic System, ready to unlock Joe Wild's Gene Manipulator.",
+      "starting_equipment_cost": 150.0,
+      "starting_items": {
+        "hydro_produce": 5,
+        "purified_water": 4
+      },
+      "starting_equipment": ["hydroponic_system"],
+      "starting_reputation": {
+        "Security": 5.0,
+        "Lower Levels": 10.0,
+        "Revolution": 0.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.0,
+        "heat_gain_mult": 0.9,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.05,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0
+      }
+    },
+    {
+      "id": "aquafarmer",
+      "name": "Aquafarmer",
+      "description": "Starts with 150 cr and an Aquaculture Tank for breeding fish and harvesting caviar.",
+      "starting_equipment_cost": 450.0,
+      "starting_items": {
+        "fish_fillet": 4
+      },
+      "starting_equipment": ["aquaculture_tank"],
+      "starting_reputation": {
+        "Security": 5.0,
+        "Lower Levels": 10.0,
+        "Revolution": 0.0
+      },
+      "passive_bonuses": {
+        "scavenge_yield_mult": 1.0,
+        "heat_gain_mult": 0.9,
+        "wholesale_discount": 0.0,
+        "retail_price_mult": 1.05,
+        "suspicion_decay_bonus": 0.5,
+        "water_production_bonus": 0,
+        "fence_sell_bonus": 1.0,
+        "starting_fish": 3.0
       }
     }
   ]

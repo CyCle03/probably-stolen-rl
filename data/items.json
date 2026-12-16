@@ -119,6 +119,51 @@
       "min_day_available": 7,
       "factions_liked": ["Revolution"],
       "factions_disliked": ["Security"]
+    },
+    {
+      "id": "fish_fillet",
+      "name": "Fish Fillet",
+      "category": "consumable",
+      "base_wholesale_price": 18.0,
+      "base_retail_price": 36.0,
+      "base_heat": 1.0,
+      "spoilage_rate": 0.10,
+      "is_illegal": false,
+      "daily_demand": 4.0,
+      "scarcity_volatility": 0.22,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Security"],
+      "factions_disliked": []
+    },
+    {
+      "id": "caviar_jar",
+      "name": "Caviar Jar",
+      "category": "luxury",
+      "base_wholesale_price": 75.0,
+      "base_retail_price": 150.0,
+      "base_heat": 4.0,
+      "spoilage_rate": 0.03,
+      "is_illegal": false,
+      "daily_demand": 1.8,
+      "scarcity_volatility": 0.30,
+      "min_day_available": 3,
+      "factions_liked": ["Security"],
+      "factions_disliked": []
+    },
+    {
+      "id": "hydro_produce",
+      "name": "Hydroponic Produce",
+      "category": "crop",
+      "base_wholesale_price": 26.0,
+      "base_retail_price": 52.0,
+      "base_heat": 2.0,
+      "spoilage_rate": 0.06,
+      "is_illegal": false,
+      "daily_demand": 3.8,
+      "scarcity_volatility": 0.25,
+      "min_day_available": 1,
+      "factions_liked": ["Lower Levels", "Security"],
+      "factions_disliked": []
     }
   ]
 }
