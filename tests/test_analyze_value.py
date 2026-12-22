@@ -1,0 +1,91 @@
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pandas as pd
+
+from evaluate.analyze_value import _detect_path_closure_risks, generate_report
+
+
+def _make_episode_log(
+    specialization: str,
+    perks: List[str],
+    win: int,
+    final_day: int = 20,
+) -> Dict[str, Any]:
+    return {
+        "specialization": specialization,
+        "perks": perks,
+        "win": win,
+        "final_day": final_day,
+        "starting_net_worth": 500.0,
+        "week1_net_worth": 2500.0 if win else 600.0,
+        "week1_end_cash": 1500.0 if win else 100.0,
+        "final_net_worth": 15000.0 if win else 400.0,
+        "avg_cash_ratio": 0.6 if win else 0.2,
+        "inventory_turnover": 0.5,
+        "max_suspicion": 10.0,
+        "min_reputation": {"Security": 5.0, "Lower Levels": 5.0, "Revolution": 5.0},
+        "event_records": [],
+        "margin_action_counts": {"BULK_SELL_BEST": 0, "SELL_LOW_MARGIN": 1, "SELL_HIGH_MARGIN": 2},
+        "night_action_ratios": {"NIGHT_SCAVENGE": 0.2, "NIGHT_JACKSON_VISIT": 0.1, "NIGHT_REST": 0.7},
+        "equipment_records": {
+            "water_purifier": {
+                "purchase_day": 3 if win else None,
+                "purchase_cost": 250.0,
+                "cumulative_net_profit": 500.0 if win else 0.0,
+                "breakeven_day": 6 if win else None,
+            }
+        },
+    }
+
+
+def test_detect_path_closure_risks_filters_zero_win_rate():
+    df = pd.DataFrame(
+        [
+            {"build": "apprentice | savings", "episodes": 10, "win_rate": 0.8, "mean_clear_day": 18.0},
+            {"build": "rock_bottom | none", "episodes": 10, "win_rate": 0.0, "mean_clear_day": 45.0},
+        ]
+    )
+    risks = _detect_path_closure_risks(df)
+    assert len(risks) == 1
+    assert risks[0]["build"] == "rock_bottom | none"
+    assert risks[0]["win_rate"] == 0.0
+    assert risks[0]["episodes"] == 10
+
+    assert _detect_path_closure_risks(pd.DataFrame()) == []
+
+
+def test_generate_report_warns_on_zero_clear_rate_build(tmp_path: Path):
+    logs = [
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=18),
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=20),
+        _make_episode_log("rock_bottom", ["convict"], win=0, final_day=42),
+        _make_episode_log("rock_bottom", ["convict"], win=0, final_day=50),
+    ]
+    report_path = Path(generate_report(logs, output_dir=str(tmp_path)))
+    assert report_path.exists()
+
+    content = report_path.read_text(encoding="utf-8")
+    assert "경고 (경로 폐쇄 위험 신호)" in content
+    assert "rock_bottom | convict" in content
+    assert "클리어율 0.0%" in content
+    assert "apprentice | savings" in content
+    # Only the 0% build should be listed in the warning bullets
+    warning_section = content.split("## 1.")[0]
+    assert "rock_bottom | convict" in warning_section
+    assert "apprentice | savings" not in warning_section
+
+
+def test_generate_report_no_warning_when_all_builds_clear(tmp_path: Path):
+    logs = [
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=18),
+        _make_episode_log("apprentice", ["savings"], win=0, final_day=30),
+        _make_episode_log("fence", ["vigilant"], win=1, final_day=21),
+    ]
+    report_path = Path(generate_report(logs, output_dir=str(tmp_path)))
+    assert report_path.exists()
+
+    content = report_path.read_text(encoding="utf-8")
+    warning_section = content.split("## 1.")[0]
+    assert "경고" not in warning_section
+    assert "경로 폐쇄" not in warning_section

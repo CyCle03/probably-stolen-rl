@@ -111,6 +111,24 @@ def _build_tier_table(logs: List[Dict[str, Any]]) -> pd.DataFrame:
     return res
 
 
+def _detect_path_closure_risks(build_df: pd.DataFrame) -> List[Dict[str, Any]]:
+    """Detect builds or strategies with a 0% clear rate as path closure risk signals."""
+    if build_df.empty:
+        return []
+    zero_clear = build_df[build_df["win_rate"] <= 0.0]
+    risks: List[Dict[str, Any]] = []
+    for _, row in zero_clear.iterrows():
+        risks.append(
+            {
+                "build": str(row["build"]),
+                "episodes": int(row["episodes"]),
+                "win_rate": float(row["win_rate"]),
+                "mean_clear_day": float(row["mean_clear_day"]),
+            }
+        )
+    return risks
+
+
 def _equipment_roi_table(logs: List[Dict[str, Any]]) -> pd.DataFrame:
     equip_stats: Dict[str, List[Dict[str, Any]]] = {}
     for m in logs:
@@ -356,6 +374,7 @@ def generate_report(
     total_eps = len(logs)
     total_wins = sum(1 for m in logs if m["win"])
     win_rate = total_wins / max(1, total_eps)
+    path_closure_risks = _detect_path_closure_risks(build_df)
 
     report_path = os.path.join(output_dir, "report.md")
     lines = [
@@ -363,6 +382,17 @@ def generate_report(
         "",
         f"- **총 시뮬레이션 에피소드:** {total_eps:,}회 (클리어 {total_wins:,}회 / 생존율 {win_rate:.1%})",
         f"- **차트:** [analysis_charts.png](file:///{os.path.abspath(chart_path).replace(os.sep, '/')})",
+    ]
+    if path_closure_risks:
+        lines.append(
+            f"- **경고 (경로 폐쇄 위험 신호):** 엔딩 달성률 0% 빌드 {len(path_closure_risks)}건 감지 (Path Closure Risk)"
+        )
+        for risk in path_closure_risks:
+            lines.append(
+                f"  - `{risk['build']}`: 클리어율 {risk['win_rate']:.1%} "
+                f"({risk['episodes']}회 시뮬레이션, 평균 종료일 {risk['mean_clear_day']:.1f}일) — 경로 폐쇄(path closure) 위험 점검 필요"
+            )
+    lines.extend([
         "",
         "## 1. 시작 빌드(직업 + 특전) 티어 및 효율 분석",
         _df_to_markdown(build_df),
@@ -379,7 +409,7 @@ def generate_report(
         "## 5. 머신러닝(Random Forest) 기반 클리어 일수 단축 핵심 변수 Top 15",
         _df_to_markdown(imp_df),
         "",
-    ]
+    ])
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
