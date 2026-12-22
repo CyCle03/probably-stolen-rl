@@ -111,22 +111,21 @@ def _build_tier_table(logs: List[Dict[str, Any]]) -> pd.DataFrame:
     return res
 
 
-def _detect_path_closure_risks(build_df: pd.DataFrame) -> List[Dict[str, Any]]:
-    """Detect builds or strategies with a 0% clear rate as path closure risk signals."""
-    if build_df.empty:
+def detect_path_closure_warnings(build_df: pd.DataFrame) -> List[Dict[str, Any]]:
+    """Return builds/strategies with 0% clear rate as path-closure risk signals."""
+    if build_df.empty or "win_rate" not in build_df.columns:
         return []
-    zero_clear = build_df[build_df["win_rate"] <= 0.0]
-    risks: List[Dict[str, Any]] = []
-    for _, row in zero_clear.iterrows():
-        risks.append(
+    zero_df = build_df[build_df["win_rate"] <= 0.0]
+    warnings: List[Dict[str, Any]] = []
+    for _, row in zero_df.iterrows():
+        warnings.append(
             {
                 "build": str(row["build"]),
                 "episodes": int(row["episodes"]),
                 "win_rate": float(row["win_rate"]),
-                "mean_clear_day": float(row["mean_clear_day"]),
             }
         )
-    return risks
+    return warnings
 
 
 def _equipment_roi_table(logs: List[Dict[str, Any]]) -> pd.DataFrame:
@@ -374,7 +373,7 @@ def generate_report(
     total_eps = len(logs)
     total_wins = sum(1 for m in logs if m["win"])
     win_rate = total_wins / max(1, total_eps)
-    path_closure_risks = _detect_path_closure_risks(build_df)
+    closure_warnings = detect_path_closure_warnings(build_df)
 
     report_path = os.path.join(output_dir, "report.md")
     lines = [
@@ -383,14 +382,13 @@ def generate_report(
         f"- **총 시뮬레이션 에피소드:** {total_eps:,}회 (클리어 {total_wins:,}회 / 생존율 {win_rate:.1%})",
         f"- **차트:** [analysis_charts.png](file:///{os.path.abspath(chart_path).replace(os.sep, '/')})",
     ]
-    if path_closure_risks:
+    if closure_warnings:
         lines.append(
-            f"- **경고 (경로 폐쇄 위험 신호):** 엔딩 달성률 0% 빌드 {len(path_closure_risks)}건 감지 (Path Closure Risk)"
+            f"- **경고 — 경로 폐쇄(Path Closure) 위험 신호:** 엔딩 달성률 `0%` 빌드/전략 {len(closure_warnings)}건 감지"
         )
-        for risk in path_closure_risks:
+        for w in closure_warnings:
             lines.append(
-                f"  - `{risk['build']}`: 클리어율 {risk['win_rate']:.1%} "
-                f"({risk['episodes']}회 시뮬레이션, 평균 종료일 {risk['mean_clear_day']:.1f}일) — 경로 폐쇄(path closure) 위험 점검 필요"
+                f"  - `{w['build']}` (에피소드 {w['episodes']}회, 클리어율 {w['win_rate']:.1%}) — 경로 폐쇄 위험"
             )
     lines.extend([
         "",

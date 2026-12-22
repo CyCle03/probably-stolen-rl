@@ -3,7 +3,7 @@ from typing import Any, Dict, List
 
 import pandas as pd
 
-from evaluate.analyze_value import _detect_path_closure_risks, generate_report
+from evaluate.analyze_value import detect_path_closure_warnings, generate_report
 
 
 def _make_episode_log(
@@ -46,13 +46,14 @@ def test_detect_path_closure_risks_filters_zero_win_rate():
             {"build": "rock_bottom | none", "episodes": 10, "win_rate": 0.0, "mean_clear_day": 45.0},
         ]
     )
-    risks = _detect_path_closure_risks(df)
+    risks = detect_path_closure_warnings(df)
     assert len(risks) == 1
     assert risks[0]["build"] == "rock_bottom | none"
     assert risks[0]["win_rate"] == 0.0
     assert risks[0]["episodes"] == 10
 
-    assert _detect_path_closure_risks(pd.DataFrame()) == []
+    assert detect_path_closure_warnings(pd.DataFrame()) == []
+    assert detect_path_closure_warnings(pd.DataFrame([{"build": "x", "episodes": 1}])) == []
 
 
 def test_generate_report_warns_on_zero_clear_rate_build(tmp_path: Path):
@@ -66,7 +67,7 @@ def test_generate_report_warns_on_zero_clear_rate_build(tmp_path: Path):
     assert report_path.exists()
 
     content = report_path.read_text(encoding="utf-8")
-    assert "경고 (경로 폐쇄 위험 신호)" in content
+    assert "경고 — 경로 폐쇄(Path Closure) 위험 신호" in content
     assert "rock_bottom | convict" in content
     assert "클리어율 0.0%" in content
     assert "apprentice | savings" in content

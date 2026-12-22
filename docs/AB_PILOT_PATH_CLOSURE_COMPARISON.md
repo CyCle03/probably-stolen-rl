@@ -1,19 +1,19 @@
 # `probably-stolen-rl` A/B 비교 및 후속 검증 가이드 (`A 전체` vs `B 코드 + A 테스트`)
 
-> **현재 반영 상태 (2026-12-22):**
-> 메인 워킹트리(`c:\Users\yechan\git\probably-stolen-rl`, 기준 `HEAD` `72d5eea`)에는 **A 전체**가 반영되었으며, 전체 `pytest` 15건 통과(`151.12s`)를 확인했습니다.
+> **현재 반영 상태 (2026-12-23):**
+> 메인 워킹트리(`c:\Users\yechan\git\probably-stolen-rl`)에는 **`B 코드 + A 테스트` 조합**이 반영되었으며, 실제 의존성 환경(`worktree-a\.venv`) 기준 전체 `pytest` **15건 통과(`157.06s`)**를 확인했습니다. (이전 `47fee7f` 기준 `A 전체` 15건 통과 `151.12s` 대비 동일하게 스텁 부작용 없이 통과)
 
 ---
 
 ## 1. A 전체 vs B+A 조합 비교
 
-| 비교 항목 | A 전체 (현재 반영됨) | B 코드 + A 테스트 조합 (추후 비교 대상) |
+| 비교 항목 | A 전체 (이전 기준선, `47fee7f`) | B 코드 + A 테스트 조합 (현재 반영·검증됨) |
 | --- | --- | --- |
-| **적용 파일** | `evaluate/analyze_value.py` (A), `tests/test_analyze_value.py` (A) | `evaluate/analyze_value.py` (B), `tests/test_analyze_value.py` (A 기반 2줄 정합성 수정) |
+| **적용 파일** | `evaluate/analyze_value.py` (A), `tests/test_analyze_value.py` (A) | `evaluate/analyze_value.py` (B), `tests/test_analyze_value.py` (A 기반 심볼·헤더 정합성 + 누락 컬럼 가드 추가) |
 | **컬럼 방어 안전성** | `build_df.empty`만 체크 (`"win_rate"` 컬럼 누락 시 `KeyError` 가능) | `build_df.empty or "win_rate" not in build_df.columns` 체크로 스키마 예외 방지 |
 | **함수 설계** | 내부 헬퍼 `_detect_path_closure_risks` | 공개 헬퍼 `detect_path_closure_warnings` |
 | **리포트 출력 정보** | `클리어율`, `시뮬레이션 횟수`, **`평균 종료일(mean_clear_day)`** 표시 | `에피소드 수`, `클리어율` 중심으로 간결 표시 |
-| **테스트 신뢰성** | 스텁 없이 실제 의존성(`torch`, `gymnasium` 등)으로 **15/15 통과** | A 테스트 기반이므로 동일하게 스텁 부작용 없이 실제 환경 검증 가능 |
+| **테스트 신뢰성** | 스텁 없이 실제 의존성(`torch`, `gymnasium` 등)으로 **15/15 통과** (`151.12s`) | 스텁 없이 실제 의존성 환경(`worktree-a\.venv`)으로 **15/15 통과** (`157.06s`) |
 
 ---
 
