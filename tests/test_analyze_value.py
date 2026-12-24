@@ -3,7 +3,12 @@ from typing import Any, Dict, List
 
 import pandas as pd
 
-from evaluate.analyze_value import detect_path_closure_warnings, generate_report
+from evaluate.analyze_value import (
+    compare_distributions,
+    detect_path_closure_warnings,
+    generate_ab_comparison_report,
+    generate_report,
+)
 
 
 def _make_episode_log(
@@ -90,3 +95,44 @@ def test_generate_report_no_warning_when_all_builds_clear(tmp_path: Path):
     warning_section = content.split("## 1.")[0]
     assert "경고" not in warning_section
     assert "경로 폐쇄" not in warning_section
+
+
+def test_compare_distributions_separates_axes_and_flags_path_closure_regression(tmp_path: Path):
+    baseline = [
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=18),
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=22),
+        _make_episode_log("fence", ["vigilant"], win=1, final_day=24),
+        _make_episode_log("fence", ["vigilant"], win=0, final_day=45),
+    ]
+    candidate = [
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=16),
+        _make_episode_log("apprentice", ["savings"], win=1, final_day=20),
+        _make_episode_log("fence", ["vigilant"], win=0, final_day=50),
+        _make_episode_log("fence", ["vigilant"], win=0, final_day=55),
+    ]
+
+    df = compare_distributions(baseline, candidate)
+    app_row = df[df["build"] == "apprentice | savings"].iloc[0]
+    assert app_row["base_win_rate"] == 1.0
+    assert app_row["cand_win_rate"] == 1.0
+    assert app_row["delta_clear_day"] == -2.0
+    assert bool(app_row["path_closure_regression"]) is False
+
+    fence_row = df[df["build"] == "fence | vigilant"].iloc[0]
+    assert fence_row["base_win_rate"] == 0.5
+    assert fence_row["cand_win_rate"] == 0.0
+    assert bool(fence_row["path_closure_regression"]) is True
+
+    report_path = Path(
+        generate_ab_comparison_report(
+            baseline,
+            candidate,
+            output_dir=str(tmp_path),
+            seed_range_label="seeds 5000..5001",
+        )
+    )
+    assert report_path.exists()
+    content = report_path.read_text(encoding="utf-8")
+    assert "경고 — 경로 폐쇄 회귀 감지" in content
+    assert "fence | vigilant" in content
+    assert "seeds 5000..5001" in content

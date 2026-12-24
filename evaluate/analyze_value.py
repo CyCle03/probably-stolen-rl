@@ -414,6 +414,100 @@ def generate_report(
     return report_path
 
 
+def compare_distributions(
+    baseline_logs: List[Dict[str, Any]],
+    candidate_logs: List[Dict[str, Any]],
+) -> pd.DataFrame:
+    """Compare baseline vs candidate episode distributions across separate axes per build."""
+    def _summarize(logs: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+        grouped: Dict[str, List[Dict[str, Any]]] = {}
+        for m in logs:
+            key = f"{m['specialization']} | {'+'.join(m['perks']) if m['perks'] else 'none'}"
+            grouped.setdefault(key, []).append(m)
+        summary: Dict[str, Dict[str, Any]] = {}
+        for key, items in grouped.items():
+            wins = [int(x["final_day"]) for x in items if int(x["win"]) == 1]
+            win_rate = len(wins) / max(1, len(items))
+            summary[key] = {
+                "episodes": len(items),
+                "win_rate": win_rate,
+                "mean_clear_day": float(np.mean(wins)) if wins else float("nan"),
+                "p50_clear_day": float(np.percentile(wins, 50)) if wins else float("nan"),
+                "p90_clear_day": float(np.percentile(wins, 90)) if wins else float("nan"),
+            }
+        return summary
+
+    base_map = _summarize(baseline_logs)
+    cand_map = _summarize(candidate_logs)
+    all_builds = sorted(set(base_map.keys()) | set(cand_map.keys()))
+
+    rows = []
+    for build in all_builds:
+        b = base_map.get(build, {"episodes": 0, "win_rate": 0.0, "mean_clear_day": float("nan"), "p50_clear_day": float("nan"), "p90_clear_day": float("nan")})
+        c = cand_map.get(build, {"episodes": 0, "win_rate": 0.0, "mean_clear_day": float("nan"), "p50_clear_day": float("nan"), "p90_clear_day": float("nan")})
+        delta_wr = c["win_rate"] - b["win_rate"]
+        delta_clear = (
+            c["mean_clear_day"] - b["mean_clear_day"]
+            if not (np.isnan(b["mean_clear_day"]) or np.isnan(c["mean_clear_day"]))
+            else float("nan")
+        )
+        closure_reg = (b["episodes"] > 0 and b["win_rate"] > 0.0 and c["episodes"] > 0 and c["win_rate"] <= 0.0)
+        rows.append(
+            {
+                "build": build,
+                "base_win_rate": b["win_rate"],
+                "cand_win_rate": c["win_rate"],
+                "delta_win_rate": delta_wr,
+                "base_mean_clear_day": b["mean_clear_day"],
+                "cand_mean_clear_day": c["mean_clear_day"],
+                "delta_clear_day": delta_clear,
+                "base_p50_clear_day": b["p50_clear_day"],
+                "cand_p50_clear_day": c["p50_clear_day"],
+                "base_p90_clear_day": b["p90_clear_day"],
+                "cand_p90_clear_day": c["p90_clear_day"],
+                "path_closure_regression": closure_reg,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def generate_ab_comparison_report(
+    baseline_logs: List[Dict[str, Any]],
+    candidate_logs: List[Dict[str, Any]],
+    output_dir: str = "evaluate/output",
+    seed_range_label: str = "same-seed",
+) -> str:
+    """Write a markdown A/B distribution comparison report separating win rate, clear-day distribution, and path closure."""
+    os.makedirs(output_dir, exist_ok=True)
+    comp_df = compare_distributions(baseline_logs, candidate_logs)
+    regressions = comp_df[comp_df["path_closure_regression"]] if not comp_df.empty else comp_df
+
+    report_path = os.path.join(output_dir, "ab_comparison_report.md")
+    lines = [
+        "# Probably Stolen RL — 동일 시드 분포 비교(A/B) 리포트",
+        "",
+        f"- **비교 기준:** `{seed_range_label}` (기준선 {len(baseline_logs)}회 vs 후보 {len(candidate_logs)}회)",
+    ]
+    if not regressions.empty:
+        lines.append(
+            f"- **경고 — 경로 폐쇄 회귀 감지:** 기준선에서 클리어 가능했으나 후보에서 `0.0%`로 하락한 빌드 {len(regressions)}건"
+        )
+        for _, row in regressions.iterrows():
+            lines.append(
+                f"  - `{row['build']}` ({row['base_win_rate']:.1%} → {row['cand_win_rate']:.1%})"
+            )
+    lines.extend([
+        "",
+        "## 빌드별 분포 비교 (승률·평균·p50·p90 분리)",
+        _df_to_markdown(comp_df),
+        "",
+    ])
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+    return report_path
+
+
 def main():
     parser = argparse.ArgumentParser(description="Deep value analysis for Probably Stolen RL simulations")
     parser.add_argument("--results-csv", type=str, default="models/build_search_results.csv")
